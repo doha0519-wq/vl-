@@ -117,10 +117,10 @@
   var zm={z:1,x:0,y:0};
   function zApply(){lb.classList.toggle('zoomed',zm.z>1.01);lbImg.style.transform=zm.z>1.01?'translate('+zm.x+'px,'+zm.y+'px) scale('+zm.z+')':''}
   function zr(){zm.z=1;zm.x=0;zm.y=0;zApply()}
-  function zTo(z,cx,cy){var r=lbImg.getBoundingClientRect(),ox=cx-(r.left+r.width/2),oy=cy-(r.top+r.height/2),nz=Math.max(1,Math.min(4,z)),k=nz/zm.z;
+  function zTo(z,cx,cy){var r=lbImg.getBoundingClientRect(),ox=cx-(r.left+r.width/2),oy=cy-(r.top+r.height/2),nz=Math.max(1,Math.min(3,z)),k=nz/zm.z;
     zm.x=zm.x+(1-k)*(ox);zm.y=zm.y+(1-k)*(oy);if(nz<=1.01){zm.x=0;zm.y=0}zm.z=nz;zApply()}
-  lbImg.addEventListener('wheel',function(e){e.preventDefault();zTo(zm.z*(e.deltaY<0?1.18:1/1.18),e.clientX,e.clientY)},{passive:false});
-  lbImg.addEventListener('dblclick',function(e){zTo(zm.z>1.01?1:2.2,e.clientX,e.clientY)});
+  lbImg.addEventListener('wheel',function(e){e.preventDefault();zTo(zm.z*(e.deltaY<0?1.08:1/1.08),e.clientX,e.clientY)},{passive:false});
+  lbImg.addEventListener('dblclick',function(e){zTo(zm.z>1.01?1:1.8,e.clientX,e.clientY)});
   var drag=null;
   lbImg.addEventListener('pointerdown',function(e){if(zm.z<=1.01||e.pointerType==='touch')return;e.preventDefault();drag={x:e.clientX-zm.x,y:e.clientY-zm.y};lbImg.setPointerCapture(e.pointerId)});
   lbImg.addEventListener('pointermove',function(e){if(!drag)return;zm.x=e.clientX-drag.x;zm.y=e.clientY-drag.y;zApply()});
@@ -129,9 +129,9 @@
   lb.addEventListener('touchstart',function(e){var t=e.touches;
     if(t.length===2){pin={d:Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),z:zm.z,cx:(t[0].clientX+t[1].clientX)/2,cy:(t[0].clientY+t[1].clientY)/2};pan=null}
     else if(t.length===1&&zm.z>1.01){pan={x:t[0].clientX-zm.x,y:t[0].clientY-zm.y}}
-    if(t.length===1&&e.target===lbImg){var n=Date.now();if(n-tapT<300){zTo(zm.z>1.01?1:2.2,t[0].clientX,t[0].clientY);tapT=0}else tapT=n}},{passive:true});
+    if(t.length===1&&e.target===lbImg){var n=Date.now();if(n-tapT<300){zTo(zm.z>1.01?1:1.8,t[0].clientX,t[0].clientY);tapT=0}else tapT=n}},{passive:true});
   lb.addEventListener('touchmove',function(e){var t=e.touches;
-    if(pin&&t.length===2){var d=Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);zTo(pin.z*d/pin.d,pin.cx,pin.cy)}
+    if(pin&&t.length===2){var d=Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);zTo(pin.z*(1+(d/pin.d-1)*.5),pin.cx,pin.cy)}
     else if(pan&&t.length===1){zm.x=t[0].clientX-pan.x;zm.y=t[0].clientY-pan.y;zApply()}},{passive:true});
   lb.addEventListener('touchend',function(e){if(e.touches.length<2)setTimeout(function(){pin=null},0);if(!e.touches.length)pan=null});
   function show(i,first){zr();idx=(i+list.length)%list.length;var it=list[idx];
@@ -216,6 +216,7 @@
   window.addEventListener('touchcancel',function(){touching=false},{passive:true});
   function queueSnap(ms){clearTimeout(snapT);snapT=setTimeout(snap,ms||220)}
   function snap(){
+    if(touchDev)return;
     if(reduce||moving||touching||nav.classList.contains('on')||lb.classList.contains('on'))return;
     var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
     var h=window.innerHeight,y=window.scrollY,top=null,prev=null;
@@ -231,8 +232,8 @@
   // 식단표·프로그램표: 화면 가운데로 올수록 커지는 스크롤 확대
   var zs=$$('.board img[data-full]');
   function zScroll(){var vh=innerHeight;zs.forEach(function(im){var r=im.getBoundingClientRect();if(!r.height)return;
-    var p=1-Math.min(1,Math.abs(r.top+r.height/2-vh/2)/(vh/2+r.height/2));im.style.transform='scale('+(.84+.16*Math.min(1,p*1.6)).toFixed(4)+')'})}
-  if(!reduce&&zs.length){addEventListener('scroll',function(){requestAnimationFrame(zScroll)},{passive:true});addEventListener('resize',zScroll);
+    var p=1-Math.min(1,Math.abs(r.top+r.height/2-vh/2)/(vh/2+r.height/2));im.style.transform='scale('+(.96+.04*Math.min(1,p*1.6)).toFixed(4)+')'})}
+  if(!reduce&&!touchDev&&zs.length){addEventListener('scroll',function(){requestAnimationFrame(zScroll)},{passive:true});addEventListener('resize',zScroll);
     $$('.tabs [role=tab]').forEach(function(t){t.addEventListener('click',function(){setTimeout(zScroll,30)})});zScroll()}
   onScroll();
 })();
@@ -260,7 +261,7 @@
   var VM=false;
   function srcOf(id){if(VM)return 'https://player.vimeo.com/video/'+id+'?autoplay=1&muted=1&loop=1&playsinline=1&title=0&byline=0&portrait=0&dnt=1';return 'https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)}
   var mq=window.matchMedia('(min-width:901px)');
-  function vpost(m,v){try{f.contentWindow.postMessage(JSON.stringify(v===undefined?{method:m}:{method:m,value:v}),'*')}catch(e){}}
+  function vpost(m,v){if(!f)return;try{f.contentWindow.postMessage(JSON.stringify(v===undefined?{method:m}:{method:m,value:v}),'*')}catch(e){}}
   function cmd(fn,args){if(!f)return;
     if(VM){if(fn==='playVideo')vpost('play');else if(fn==='mute'){vpost('setMuted',true);vpost('setVolume',0)}else if(fn==='unMute'){vpost('setMuted',false);vpost('setVolume',1)}return}
     try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:args||[]}),'*')}catch(e){}}

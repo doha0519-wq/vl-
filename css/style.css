@@ -1241,3 +1241,11 @@ body.past .orbit.o2{bottom:243px}
 }
 #calc .cq-info small span{font-size:inherit;font-weight:inherit;color:inherit}
 @media (min-width:1001px){#calc .calc{align-items:start}#calc .calc .form{position:sticky;top:90px;border-bottom:1px solid rgba(226,191,120,.25)}}
+/* ===== v32: 휴대폰 화면 흔들림 줄이기 — 스크롤 중 움직이는 효과 최소화 ===== */
+@media (hover:none){
+  .rv{transform:none!important;transition-property:opacity}
+  .reveal img{transform:none!important}
+  .board img[data-full]{transform:none!important;transition:none;will-change:auto}
+  html,body{overscroll-behavior-y:none}
+}
+.board img[data-full]{transition:transform .4s ease-out}
