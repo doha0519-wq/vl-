@@ -230,3 +230,17 @@
     $$('.tabs [role=tab]').forEach(function(t){t.addEventListener('click',function(){setTimeout(zScroll,30)})});zScroll()}
   onScroll();
 })();
+
+/* 영상 속 좌측 상단 로고 위에 선명도·빛 효과를 맞춰 올림 (PC) */
+(function(){
+  var lg=document.querySelector('.vlogo'),hero=document.querySelector('.hero'),v=document.getElementById('heroVid');
+  if(!lg||!hero)return;
+  var X0=.012,X1=.086,Y0=.018,Y1=.125;
+  function place(){
+    var W=hero.clientWidth,H=hero.clientHeight,vw=(v&&v.videoWidth)||1920,vh=(v&&v.videoHeight)||1080;
+    var k=Math.max(W/vw,H/vh),dw=vw*k,dh=vh*k,ox=(W-dw)/2,oy=(H-dh)/2;
+    lg.style.left=(ox+X0*dw)+'px';lg.style.top=(oy+Y0*dh)+'px';
+    lg.style.width=((X1-X0)*dw)+'px';lg.style.height=((Y1-Y0)*dh)+'px';
+  }
+  place();window.addEventListener('resize',place);if(v)v.addEventListener('loadedmetadata',place);
+})();

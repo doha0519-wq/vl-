@@ -1027,3 +1027,13 @@ body.past .orbit.o2{bottom:243px}
 /* ===== v21: 식단표 이미지 한 장 (화살표 없음), 목록 아래 간격 ===== */
 .hm-d ul+.hm-sl{margin-top:8px}
 .hm-sl.hm-one{padding:0}
+/* ===== v22: PC 좌측 상단 로고(영상 속) 선명하게 + 빛이 지나가는 효과 ===== */
+.vlogo{display:none;position:absolute;z-index:3;pointer-events:none;
+  -webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);
+  -webkit-backdrop-filter:brightness(1.2) contrast(1.3) saturate(2.2);backdrop-filter:brightness(1.2) contrast(1.3) saturate(2.2);
+  animation:vlg 4.8s ease-in-out infinite}
+.vlogo i{position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,rgba(214,170,90,.75) 50%,transparent 62%);background-size:300% 100%;background-position:120% 0;mix-blend-mode:color-dodge;animation:vls 4.8s ease-in-out infinite}
+@keyframes vlg{0%,100%{-webkit-backdrop-filter:brightness(1.12) contrast(1.28) saturate(2);backdrop-filter:brightness(1.12) contrast(1.28) saturate(2)}50%{-webkit-backdrop-filter:brightness(1.35) contrast(1.35) saturate(2.6);backdrop-filter:brightness(1.35) contrast(1.35) saturate(2.6)}}
+@keyframes vls{0%,30%{background-position:120% 0}70%,100%{background-position:-20% 0}}
+@media (min-width:901px){.vlogo{display:block}}
+@media (prefers-reduced-motion:reduce){.vlogo,.vlogo i{animation:none}}
