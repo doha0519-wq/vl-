@@ -1249,3 +1249,10 @@ body.past .orbit.o2{bottom:243px}
   html,body{overscroll-behavior-y:none}
 }
 .board img[data-full]{transition:transform .4s ease-out}
+/* ===== v33: 우측 버튼 2개 — 항상 같이 나타나고 같이 사라짐, 스크롤 중 깜빡임 방지 ===== */
+.orbit,.orbit.o2{transition:opacity 1s var(--ease) 1.9s,transform 1.1s var(--ease) 1.9s}
+body.seen .orbit,body.seen .orbit.o2{transition:opacity .35s ease 0s,transform .35s ease 0s,bottom .35s var(--ease) 0s}
+body.past .orbit,body.past .orbit.o2{opacity:1}
+@media (hover:none){
+  .orbit,.orbit.o2{-webkit-backdrop-filter:none;backdrop-filter:none;background:radial-gradient(circle,rgba(24,21,18,.78) 0 60%,rgba(24,21,18,.55) 100%)}
+}
