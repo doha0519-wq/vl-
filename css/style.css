@@ -1103,3 +1103,35 @@ body.past .orbit.o2{bottom:243px}
 /* ===== v27: 식단표·프로그램표 글씨를 더 진하게 (회색 글씨 → 짙은 검정에 가깝게) ===== */
 #hm1 .hm-sl-v img,#hm2 .hm-sl-v img,.lb img[src*="menu-vl"],.lb img[src*="program-vl"]{filter:contrast(1.45) brightness(.93) saturate(1.05)}
 #hm1 .hm-sl-v,#hm2 .hm-sl-v{background:#f3eee4}
+/* ===== v28: 식단표·프로그램표 크게 — 어르신도 잘 보이게 ===== */
+/* PC: 박스 오른쪽 큰 패널 (영상 배너는 그 오른쪽) */
+.vpanel{display:none}
+@media (min-width:901px){
+  .vpanel{position:absolute;z-index:5;top:88px;box-sizing:border-box}
+  .vpanel.on{display:block;animation:vbin .5s var(--ease)}
+  .vpanel .hm-sl{margin:0!important;padding:0!important;height:100%;display:flex;flex-direction:column}
+  .vpanel .hm-sl-v{flex:1;height:auto!important;min-height:0;background:#f3eee4;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .vpanel .hm-sl-c{flex:none;margin-top:8px;font-size:15px}
+  .vpanel .hm-sl-c em{font-size:15px}
+  .vpanel .hm-ar{top:50%!important;width:44px;height:64px;margin-top:-32px;z-index:4;background:rgba(26,23,20,.55);border-radius:4px}
+  .vpanel .hm-ar.pv{left:6px}.vpanel .hm-ar.nx{right:6px}
+  .vpanel .hm-sl-v::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;padding:2px;
+    background:conic-gradient(from var(--ang),rgba(226,191,120,0) 0 55%,rgba(226,191,120,.55) 66%,#f3dca4 74%,rgba(226,191,120,.55) 82%,rgba(226,191,120,0) 92% 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4s linear infinite}
+  .vpanel .hm-sl-v img{filter:contrast(1.45) brightness(.93) saturate(1.05)}
+}
+/* 모바일: 박스 폭 전체 + 화면 높이에 맞춰 세로로 크게 */
+@media (max-width:900px){
+  #hm1 .hm-sl,#hm2 .hm-sl{margin-left:0!important;padding:0!important}
+  #hm1 .hm-sl-v,#hm2 .hm-sl-v{width:100%;height:min(calc(100vh - 470px),calc((100vw - 64px)*1.25))!important;height:min(calc(100svh - 470px),calc((100vw - 64px)*1.25))!important;min-height:250px;flex:none}
+  #hm2 .hm-ar{top:50%!important;width:38px;height:56px;margin-top:-28px;z-index:4;background:rgba(26,23,20,.55);border-radius:4px}
+  #hm2 .hm-ar.pv{left:4px}#hm2 .hm-ar.nx{right:4px}
+  #hm1 .hm-sl-c,#hm2 .hm-sl-c{font-size:14px}
+}
+/* v28 보완: 모바일 — 메뉴를 펼치면 첫 화면이 내용만큼 늘어나 큰 표와 아래 메뉴가 잘리지 않음 */
+@media (max-width:900px){
+  body.hm-open .hero{height:auto;min-height:100vh;min-height:100svh}
+  body.hm-open .hero .in{position:relative;inset:auto;min-height:100vh;min-height:100svh;padding-bottom:72px}
+  #hm1 .hm-sl-v,#hm2 .hm-sl-v{height:auto!important;aspect-ratio:4/5;min-height:0}
+}
+@media (max-width:900px){#hm2 .hm-ar{width:28px;height:48px;margin-top:-24px;background:rgba(26,23,20,.4)}#hm2 .hm-ar.pv{left:2px}#hm2 .hm-ar.nx{right:2px}}
