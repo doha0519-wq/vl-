@@ -9,9 +9,9 @@
   if(reduce){ready()}else{setTimeout(ready,900)}
 
   // 헤더: 스크롤하면 아이보리로
-  var hd=$('.hd'),dock=$('.dock'),fsz=$('.fsz'),hero=$('.hero');
+  var hd=$('.hd'),hero=$('.hero');
   var HH=hero.offsetHeight,tick=false,touchDev=window.matchMedia('(hover: none)').matches,hv=document.getElementById('heroVid');
-  function onScroll(){tick=false;var y=window.scrollY,h=HH;hd.classList.toggle('solid',y>h-120);dock.classList.toggle('on',y>h*.6);fsz.classList.toggle('on',y>h*.6);body.classList.toggle('past',y>h*.6);
+  function onScroll(){tick=false;var y=window.scrollY,h=HH;hd.classList.toggle('solid',y>h-120);body.classList.toggle('past',y>h*.6);
     if(!touchDev)par()}
   // 스크롤 이벤트마다 계산하지 않고 화면 1프레임에 한 번만 → 끊김 방지
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
@@ -181,8 +181,6 @@
 
   // 글자 크게 (기억)
   var root=document.documentElement;
-  try{if(localStorage.getItem('vl-big')==='1')root.classList.add('big')}catch(e){}
-  $$('.fsz button').forEach(function(b){b.addEventListener('click',function(){var on=b.dataset.s==='up';root.classList.toggle('big',on);try{localStorage.setItem('vl-big',on?'1':'0')}catch(e){}})});
   // 쇼츠: 누르면 카드 안에서 바로 재생
   $$('[data-short]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();a.classList.add('playing');
     a.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+a.dataset.short+'?autoplay=1&rel=0&playsinline=1" title="VL르웨스트 쇼츠 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'})});
