@@ -240,7 +240,7 @@
     var W=hero.clientWidth,H=hero.clientHeight,vw=(v&&v.videoWidth)||1920,vh=(v&&v.videoHeight)||1080;
     var k=Math.max(W/vw,H/vh),dw=vw*k,dh=vh*k,ox=(W-dw)/2,oy=(H-dh)/2;
     lg.style.left=(ox+X0*dw)+'px';lg.style.top=(oy+Y0*dh)+'px';
-    lg.style.width=((X1-X0)*dw)+'px';lg.style.height=((Y1-Y0)*dh)+'px';
+    lg.style.width=((X1-X0)*dw)+'px';lg.style.height=((Y1-Y0)*dh)+'px';lg.style.setProperty('--h',((Y1-Y0)*dh)+'px');
   }
   place();window.addEventListener('resize',place);if(v)v.addEventListener('loadedmetadata',place);
 })();

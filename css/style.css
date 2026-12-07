@@ -1082,3 +1082,14 @@ body.past .orbit.o2{bottom:243px}
 .vbanner.on{display:block;animation:vbin .5s var(--ease)}
 @keyframes vbin{from{transform:translateY(18px)}to{transform:none}}
 @media (max-width:900px){.vbanner.on{transform:translate(-50%,-50%);animation:vbinm .5s var(--ease)}@keyframes vbinm{from{transform:translate(-50%,-44%)}to{transform:translate(-50%,-50%)}}}
+/* ===== v25: 좌측 상단 로고 — 과한 효과 제거, 선명한 VL 글자가 흰색↔황금색으로 천천히 변함 ===== */
+.vlogo{-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask-image:none;mask-image:none;animation:none;
+  display:none;flex-direction:column;align-items:center;justify-content:center;line-height:1;text-align:center}
+@media (min-width:901px){.vlogo{display:flex}}
+.vlogo::before{content:"";position:absolute;inset:-12% -10%;background:radial-gradient(closest-side,rgba(12,10,8,.72) 0%,rgba(12,10,8,.5) 55%,rgba(12,10,8,0) 100%)}
+.vlogo i{display:none}
+.vl-m,.vl-w{position:relative;color:#fff;animation:vlc 6s ease-in-out infinite;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.45)}
+.vl-m{font-family:var(--lat);font-weight:600;font-size:calc(var(--h,80px)*.56);letter-spacing:-.02em}
+.vl-w{font-family:var(--lat);font-weight:600;font-size:calc(var(--h,80px)*.16);letter-spacing:.22em;padding-left:.22em;margin-top:calc(var(--h,80px)*.04)}
+@keyframes vlc{0%,100%{color:#ffffff}45%,60%{color:#e2bf78}}
+@media (prefers-reduced-motion:reduce){.vl-m,.vl-w{animation:none;color:#f3e2bc}}
