@@ -1300,3 +1300,13 @@ body.past .orbit.o2{bottom:calc(134px + env(safe-area-inset-bottom))}
   #calc .cq-info output{grid-column:2;grid-row:1;text-align:right;font-size:20px}
   #calc .cq-info small{grid-column:1/3;grid-row:2;margin-top:2px}
 }
+/* ===== v35: 섹션 위쪽 여백 줄이기 — 섹션별로 한 화면에 더 많이 보이게 (자동 고정 시 머리글 바로 아래에 첫 줄) ===== */
+.sec{padding-top:96px}
+.sec.tight{padding-top:88px}
+.head::before{top:-30px}
+@media (max-width:900px){
+  .sec,.sec.tight{padding-top:40px;padding-bottom:72px}
+  .head{margin-bottom:28px}
+  .head::before{top:-18px}
+  #calc .calc-head{margin-bottom:22px}
+}

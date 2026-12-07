@@ -238,14 +238,14 @@ window.VLG=(function(){
   window.addEventListener('touchcancel',function(){touching=false},{passive:true});
   function queueSnap(ms){clearTimeout(snapT);snapT=setTimeout(snap,ms||220)}
   function snap(){
-    if(touchDev)return;
-    if(reduce||moving||touching||nav.classList.contains('on')||lb.classList.contains('on'))return;
+    if(reduce||moving||touching||nav.classList.contains('on')||lb.classList.contains('on')||document.body.classList.contains('hm-open'))return;
     var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
-    var h=window.innerHeight,y=window.scrollY,top=null,prev=null;
-    if(y<4||y+h>=document.documentElement.scrollHeight-4)return;
-    for(var i=0;i<secs.length;i++){var t=secs[i].getBoundingClientRect().top;if(t>6&&t<h-6){top=t;prev=secs[i-1];break}}
+    // 위쪽 고정 머리글 아래에 섹션 첫 줄이 딱 맞게
+    var off=hd?hd.offsetHeight:0,h=window.innerHeight-off,y=window.scrollY,top=null;
+    if(y<4||y+window.innerHeight>=document.documentElement.scrollHeight-4)return;
+    for(var i=0;i<secs.length;i++){var t=secs[i].getBoundingClientRect().top-off;if(t>6&&t<h-6){top=t;break}}
     if(top===null)return;
-    // 절반 이상 넘어왔을 때만 다음 화면으로 맞춤. 덜 넘어왔으면 그대로 둠(되돌리지 않음 → 스크롤이 막히는 느낌 제거)
+    // 다음 섹션이 화면 절반 이상 올라왔을 때만 그 섹션 맨 위로 맞춤 (덜 올라왔으면 읽는 중이므로 그대로)
     if(top<=h*.5){glide(y+top,Math.min(620,260+top*.9))}
   }
   window.addEventListener('scroll',function(){if(moving||touching)return;queueSnap(touchDev?320:220)},{passive:true});
