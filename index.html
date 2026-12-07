@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="vl-build" content="80b36622b3">
+<meta name="vl-build" content="969d25078e">
 <script>
 /* 카카오톡 안에서 열면 크롬(안드로이드) / 기본 브라우저(아이폰)로 바로 넘김 — 하단 새로고침 바·주소창 흔들림 없이 보기 위함 */
 (function(){try{
@@ -58,7 +58,6 @@
 <nav class="nav" id="nav" aria-label="페이지 메뉴">
   <div class="pic" style="background-image:url('img/full/vl-lewest-02.jpg')"></div>
   <ol>
-    <li><a href="#residence">레지던스 · 타입별 비용</a></li>
     <li><a href="#calc">실제 비용 계산기</a></li>
     <li><a href="#unit">세대 내부</a></li>
     <li><a href="#facility">공용 시설</a></li>
@@ -109,7 +108,7 @@
       </div>
     </div>
   </div>
-  <a class="orbit o2" href="#residence" aria-label="입주 비용 바로가기 (타입별 보증금과 월 이용료)">
+  <a class="orbit o2" href="#calc" aria-label="입주 비용 바로가기 (실제 생활비용 계산)">
     <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="orbP2" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
       <g class="ring"><text><textPath href="#orbP2" textLength="506" lengthAdjust="spacing">RESIDENCE RATES · VL LE WEST · RATES · </textPath></text></g>
       <circle class="arc" cx="100" cy="100" r="64"/></svg>
@@ -158,25 +157,6 @@
     <div><b>215</b><sup>만원~</sup><span>1인 월 이용료</span></div>
     <div><b>810</b><sup>세대</sup><span>4개동</span></div>
     <div><b>3</b><sup>노선</sup><span>5·9호선·공항철도</span></div>
-  </div>
-</section>
-
-<section class="sec tight" id="residence" aria-labelledby="res-t" style="background:var(--ivory)">
-  <div class="wrap">
-    <div class="head">
-      <div><span class="kick rv">RESIDENCES &amp; RATES</span><h2 class="ttl rv d1" id="res-t">다섯 가지 <em>Residence</em>,<br>타입별 보증금과 월 이용료</h2></div>
-      <p class="lede rv d2">2026년 신규 계약은 고보증금·저월세 방식입니다. 월 이용료에는 1인 월 30식의 의무식이 들어 있어요. 층·향에 따라 보증금이 달라집니다.</p>
-    </div>
-    <div class="toggle rv" role="group" aria-label="월 이용료 인원 선택"><button type="button" data-k="p1" aria-pressed="true">혼자 입주 (1인)</button><button type="button" data-k="p2" aria-pressed="false">부부 입주 (2인)</button></div>
-    <p class="swipe-hint">← 옆으로 밀어서 다른 타입 보기 →</p>
-    <div class="suites">
-<article class="suite rv d0"><span class="best">446실 · 가장 많은 타입</span><div class="ph gl"><img src="img/full/vl-lewest-22.jpg" alt="VL르웨스트 세대 내부 예시" loading="lazy" width="720" height="960"></div><span class="no">RESIDENCE 01</span><h3>51<small>타입</small></h3><p class="sz">실사용 18.77평<br>룸1 · 드레스룸1</p><dl><div><dt>보증금</dt><dd class="num">7억 5,800만원~</dd></div><div><dt class="mlabel">월 이용료 1인</dt><dd class="num" data-p1="215만원" data-p2="290만원">215만원</dd></div></dl></article>
-<article class="suite rv d1"><div class="ph gl"><img src="img/full/vl-lewest-24.jpg" alt="VL르웨스트 세대 내부 예시" loading="lazy" width="720" height="960"></div><span class="no">RESIDENCE 02</span><h3>79<small>타입</small></h3><p class="sz">실사용 28.61평<br>룸2 · 욕실2</p><dl><div><dt>보증금</dt><dd class="num">11억 7,200만원~</dd></div><div><dt class="mlabel">월 이용료 1인</dt><dd class="num" data-p1="315만원" data-p2="390만원">315만원</dd></div></dl></article>
-<article class="suite rv d2"><div class="ph gl"><img src="img/full/vl-lewest-21.jpg" alt="VL르웨스트 세대 내부 예시" loading="lazy" width="720" height="960"></div><span class="no">RESIDENCE 03</span><h3>97<small>타입</small></h3><p class="sz">실사용 33.38~35.26평<br>룸2 · 알파룸1</p><dl><div><dt>보증금</dt><dd class="num">14억 5,100만원~</dd></div><div><dt class="mlabel">월 이용료 1인</dt><dd class="num" data-p1="350만원" data-p2="425만원">350만원</dd></div></dl></article>
-<article class="suite rv d3"><div class="ph gl"><img src="img/full/vl-lewest-25.jpg" alt="VL르웨스트 세대 내부 예시" loading="lazy" width="720" height="960"></div><span class="no">RESIDENCE 04</span><h3>103<small>타입</small></h3><p class="sz">실사용 36.70평<br>룸2 · 알파룸1 · 드레스룸1</p><dl><div><dt>보증금</dt><dd class="num">15억 5,500만원~</dd></div><div><dt class="mlabel">월 이용료 1인</dt><dd class="num" data-p1="360만원" data-p2="435만원">360만원</dd></div></dl></article>
-<article class="suite rv d0"><span class="best">최대 평형</span><div class="ph gl"><img src="img/full/vl-lewest-23.jpg" alt="VL르웨스트 세대 내부 예시" loading="lazy" width="720" height="960"></div><span class="no">RESIDENCE 05</span><h3>149<small>타입</small></h3><p class="sz">실사용 56.25평<br>룸2 · 알파룸1 · 드레스룸1</p><dl><div><dt>보증금</dt><dd class="num">22억 5,300만원~</dd></div><div><dt class="mlabel">월 이용료 1인</dt><dd class="num" data-p1="425만원" data-p2="500만원">425만원</dd></div></dl></article>
-    </div>
-    <p class="suites-note">81타입(보증금 12억 1,000만원~)도 있으며 월 이용료는 상담으로 안내합니다. 사진은 세대 내부 예시입니다. 공개 자료·시설 제공 자료(2026년 12월) 기준.</p>
   </div>
 </section>
 
