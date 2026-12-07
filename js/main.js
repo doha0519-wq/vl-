@@ -139,6 +139,8 @@ window.VLG=(function(){
 
   // 사진 확대 (라이트박스)
   var lb=$('.lb'), lbImg=$('.lb img'), lbCap=$('.lb p'), list=[], idx=0;
+  // PC에서는 식단표·프로그램표·체험숙박표를 16:9로 새로 만든 표로 크게 보여줌
+  var mqPC=window.matchMedia('(min-width:901px)');
   var lbT;
   // 크게 보기에서 휠·두 손가락·더블클릭으로 확대, 확대 중에는 끌어서 이동
   var zm={z:1,x:0,y:0};
@@ -163,10 +165,10 @@ window.VLG=(function(){
   lb.addEventListener('touchend',function(e){if(e.touches.length<2)setTimeout(function(){pin=null},0);if(!e.touches.length)pan=null});
   function show(i,first){zr();idx=(i+list.length)%list.length;var it=list[idx];
     $('.lb .cnt').textContent=String(idx+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');$('.lb .bar i').style.width=((idx+1)/list.length*100)+'%';
-    function swap(){lbImg.onload=function(){lbImg.classList.remove('sw')};lbImg.src=it.full;lbImg.alt=it.cap;lbCap.textContent=it.cap;if(lbImg.complete)lbImg.classList.remove('sw')}
+    function swap(){lbImg.onload=function(){lbImg.classList.remove('sw')};var src=(it.wide&&mqPC.matches)?it.wide:it.full;lb.classList.toggle('wide',src!==it.full);lbImg.src=src;lbImg.alt=it.cap;lbCap.textContent=it.cap;if(lbImg.complete)lbImg.classList.remove('sw')}
     clearTimeout(lbT);if(first||reduce){swap();return}lbImg.classList.add('sw');lbT=setTimeout(swap,260)}
   function items(g){return $$('[data-full][data-g="'+g+'"]').filter(function(e){return !e.hidden})}
-  function open(g,el){lb.classList.toggle('big',!!(el&&el.closest('.hero')));var a=items(g);list=a.map(function(e){return{full:e.dataset.full,cap:e.dataset.cap}});show(a.indexOf(el),true);lb.classList.add('on');body.style.overflow='hidden';$('.lb .x').focus();
+  function open(g,el){lb.classList.toggle('big',!!(el&&el.closest('.hero')));var a=items(g);list=a.map(function(e){return{full:e.dataset.full,wide:e.dataset.wide,cap:e.dataset.cap}});show(a.indexOf(el),true);lb.classList.add('on');body.style.overflow='hidden';$('.lb .x').focus();
     // 휴대폰 뒤로가기를 누르면 사이트를 나가지 않고 크게 보기만 닫히도록 기록을 하나 남김
     VLG.open('lb')}
   function shutLb(){zr();lb.classList.remove('on');body.style.overflow=nav.classList.contains('on')?'hidden':''}
@@ -236,7 +238,7 @@ window.VLG=(function(){
   // ===== 섹션 자동 고정 =====
   // 스크롤이 멈췄을 때만 동작. 다음 섹션이 화면의 절반 이상 올라와 있으면 그 섹션 맨 위로 맞춤.
   // 절반이 안 되면: 한 화면짜리 섹션(첫 화면·사진 띠·쇼츠)일 때만 되돌리고, 긴 섹션은 읽는 중이므로 건드리지 않음.
-  var secs=$$('main > section, .ft'),snapT,touching=false;
+  var secs=$$('main > section, .ft'),snapT,touching=false,snapY=window.scrollY;
   window.addEventListener('touchstart',function(){touching=true;clearTimeout(snapT)},{passive:true});
   window.addEventListener('touchend',function(){touching=false;queueSnap(420)},{passive:true});
   window.addEventListener('touchcancel',function(){touching=false},{passive:true});
@@ -248,9 +250,13 @@ window.VLG=(function(){
     var off=hd?hd.offsetHeight:0,h=window.innerHeight-off,y=window.scrollY,top=null;
     if(y<4||y+window.innerHeight>=document.documentElement.scrollHeight-4)return;
     for(var i=0;i<secs.length;i++){var t=secs[i].getBoundingClientRect().top-(secs[i].classList.contains('hero')?0:off);if(t>6&&t<h-6){top=t;break}}
-    if(top===null)return;
+    if(top===null){snapY=y;return}
+    if(!touchDev){var cur=secs[i-1],dir=y-snapY;
+      if(cur&&(cur.classList.contains('hero')||cur.classList.contains('band'))&&Math.abs(dir)>2){
+        var ct=cur.getBoundingClientRect().top-(cur.classList.contains('hero')?0:off);
+        var to=dir>0?y+top:y+ct;snapY=to;glide(to,Math.min(700,320+Math.abs(to-y)*.5));return}}
     // 다음 섹션이 화면 절반 이상 올라왔을 때만 그 섹션 맨 위로 맞춤 (덜 올라왔으면 읽는 중이므로 그대로)
-    if(top<=h*.5){glide(y+top,Math.min(620,260+top*.9))}
+    if(top<=h*.5){snapY=y+top;glide(y+top,Math.min(620,260+top*.9))}else snapY=y;
   }
   window.addEventListener('scroll',function(){if(moving||touching)return;queueSnap(touchDev?320:220)},{passive:true});
 

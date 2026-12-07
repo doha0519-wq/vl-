@@ -1369,3 +1369,11 @@ body.hm-open .hero2.hm-on .figbar{position:absolute}
 .lb.big{padding:0}
 .lb.big img{width:98vw;max-width:98vw;max-height:92vh;height:auto;object-fit:contain}
 @media (max-width:900px){.lb.big img{width:100vw;max-width:100vw;max-height:86vh}}
+/* ===== v40: PC 크게 보기 — 16:9 표는 화면 가득 / PC 스냅 ===== */
+@media (min-width:901px){
+  .lb.wide{padding:0}
+  .lb.wide img{width:min(94vw,calc(84vh * 16 / 9));max-width:none;max-height:none;height:auto}
+  .lb.wide p{margin-top:12px;font-size:16px}
+  .lb.wide .zhint{bottom:14px;font-size:12.5px}
+  .lb.wide .cnt{top:12px}
+}
