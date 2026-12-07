@@ -1000,3 +1000,8 @@ body.past .orbit.o2{bottom:243px}
   .hm-d ul{padding-left:25px}.hm-go{margin-left:25px}.hm-sl{margin-left:25px}
   body.hm-open .hero-glass{width:calc(100vw - 40px);max-width:none}
 }
+/* 모바일 박스 살짝 위로, 왼쪽으로 (우측 버튼과 선 간격 확보) */
+@media (max-width:900px){
+  .hero .in{padding-top:max(96px,calc(100vh - 420px));padding-top:max(96px,calc(100svh - 420px))}
+  .hero-glass{margin-left:-8px}
+}
