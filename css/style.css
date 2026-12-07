@@ -1397,3 +1397,14 @@ body.hm-open .hero2.hm-on .figbar{position:absolute}
 .reel-card::after{z-index:6;padding:3px;opacity:1!important;inset:0!important}
 .vb-x,.vb-snd{z-index:4}
 @media (prefers-reduced-motion:reduce){.hm-short::after,.hm-short-m::after,.vbanner::after,.reel-card::after{animation:none;background:rgba(226,191,120,.7)}}
+
+/* v42: 휴대폰 세대 둘러보기 사진 가로 꽉 차게 (잘려도 무방, cover) */
+@media (max-width:900px){
+  #hm5 .hm-sl{margin:8px -12px 0!important;padding:0!important}
+  #hm5 .hm-sl-v{height:min(250px,calc(100svh - 590px));min-height:236px;border-left:0;border-right:0}
+  #hm5 .hm-sl-v img{object-fit:cover}
+  #hm5 .hm-ar{top:50%!important;margin-top:-26px;width:34px;height:52px;z-index:4;background:rgba(26,23,20,.5);border-radius:4px}
+  #hm5 .hm-ar.pv{left:6px}#hm5 .hm-ar.nx{right:6px}
+  #hm5 .hm-sl-c{position:absolute;left:0;right:0;bottom:8px;margin:0;z-index:4;pointer-events:none;font-size:13px}
+  #hm5 .hm-sl-c b,#hm5 .hm-sl-c em{text-shadow:0 1px 6px rgba(0,0,0,.85)}
+}
