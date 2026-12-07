@@ -872,3 +872,6 @@ body.past .orbit:hover,body.past .orbit:focus-visible{opacity:1}
 /* 제목: 같은 글꼴, 두께는 조금 두껍게 · 자간은 촘촘하게 */
 .hero h1{font-weight:400;letter-spacing:.01em}
 .hero h1 em{font-weight:600;letter-spacing:.01em}
+/* 제목 글꼴을 메뉴 글씨(주간 식단표 등)와 같은 명조체로 */
+.hero h1,.hero h1 em{font-family:var(--ser);font-weight:500;letter-spacing:-.01em}
+.hero h1 em{font-style:normal}
