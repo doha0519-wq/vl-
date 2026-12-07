@@ -1024,3 +1024,6 @@ body.past .orbit.o2{bottom:243px}
 .hm-row:hover .hm-t,.open>.hm-row .hm-t{letter-spacing:-.01em}
 /* ===== v20: 메뉴 박스 배경 — 먹색(--ink) 투명도 80% ===== */
 .hero-glass{background:rgba(26,23,20,.20)}
+/* ===== v21: 식단표 이미지 한 장 (화살표 없음), 목록 아래 간격 ===== */
+.hm-d ul+.hm-sl{margin-top:8px}
+.hm-sl.hm-one{padding:0}

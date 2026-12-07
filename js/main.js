@@ -45,7 +45,7 @@
     d.setAttribute('aria-hidden',!o);$$('a,button',d).forEach(function(x){x.tabIndex=o?0:-1})}
   hmRows.forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';hmRows.forEach(function(x){hmSet(x,false)});hmSet(b,o);document.body.classList.toggle('hm-open',o)})});
   // 식단표·프로그램은 본문의 사진 확대 창으로 바로 열기
-  $$('.hm-sl').forEach(function(s){var im=$$('.hm-sl-v img',s),k=0,c=$('.hm-sl-c b',s);
+  $$('.hm-sl').forEach(function(s){var im=$$('.hm-sl-v img',s),k=0,c=$('.hm-sl-c b',s);if(im.length<2)return;
     function go(n,dir){if(n===k)return;var a=im[k],b=im[n];s.dataset.dir=dir;a.classList.remove('on');a.classList.add(dir>0?'outl':'outr');b.classList.remove('outl','outr');b.classList.add('on');
       setTimeout(function(){a.classList.remove('outl','outr')},650);k=n;c.textContent=String(k+1).padStart(2,'0')}
     $('.hm-ar.pv',s).addEventListener('click',function(){go((k-1+im.length)%im.length,-1)});
