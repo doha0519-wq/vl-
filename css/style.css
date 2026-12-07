@@ -1400,13 +1400,13 @@ body.hm-open .hero2.hm-on .figbar{position:absolute}
 
 /* v42: 휴대폰 세대 둘러보기 사진 가로 꽉 차게 (잘려도 무방, cover) */
 @media (max-width:900px){
-  #hm5 .hm-sl{margin:8px -12px 0!important;padding:0!important}
-  #hm5 .hm-sl-v{height:min(250px,calc(100svh - 590px));min-height:236px;border-left:0;border-right:0}
-  #hm5 .hm-sl-v img{object-fit:cover}
-  #hm5 .hm-ar{top:50%!important;margin-top:-26px;width:34px;height:52px;z-index:4;background:rgba(26,23,20,.5);border-radius:4px}
-  #hm5 .hm-ar.pv{left:6px}#hm5 .hm-ar.nx{right:6px}
-  #hm5 .hm-sl-c{position:absolute;left:0;right:0;bottom:8px;margin:0;z-index:4;pointer-events:none;font-size:13px}
-  #hm5 .hm-sl-c b,#hm5 .hm-sl-c em{text-shadow:0 1px 6px rgba(0,0,0,.85)}
+  #hm5 .hm-sl,#hm6 .hm-sl,#hm7 .hm-sl{margin:8px -12px 0!important;padding:0!important}
+  #hm5 .hm-sl-v,#hm6 .hm-sl-v,#hm7 .hm-sl-v{height:min(250px,calc(100svh - 590px));min-height:236px;border-left:0;border-right:0}
+  #hm5 .hm-sl-v img,#hm6 .hm-sl-v img,#hm7 .hm-sl-v img{object-fit:cover}
+  #hm5 .hm-ar,#hm6 .hm-ar,#hm7 .hm-ar{top:50%!important;margin-top:-26px;width:34px;height:52px;z-index:4;background:rgba(26,23,20,.5);border-radius:4px}
+  #hm5 .hm-ar.pv,#hm6 .hm-ar.pv,#hm7 .hm-ar.pv{left:6px}#hm5 .hm-ar.nx,#hm6 .hm-ar.nx,#hm7 .hm-ar.nx{right:6px}
+  #hm5 .hm-sl-c,#hm6 .hm-sl-c,#hm7 .hm-sl-c{position:absolute;left:0;right:0;bottom:8px;margin:0;z-index:4;pointer-events:none;font-size:13px}
+  #hm5 .hm-sl-c b,#hm6 .hm-sl-c b,#hm7 .hm-sl-c b,#hm5 .hm-sl-c em,#hm6 .hm-sl-c em,#hm7 .hm-sl-c em{text-shadow:0 1px 6px rgba(0,0,0,.85)}
 }
 
 /* v43: 메뉴 상자 세부 설명 글자 흰색 */
