@@ -88,10 +88,10 @@
       $('#cWellN').hidden=!(p===2&&st.well>0);
       put('oDep',won(D));put('dLo',won(t.lo));put('dHi',won(t.hi));
       put('oMand',st.mand?'월 '+MAND*p+'식 포함':'정지 · − '+won(mandM));
-      put('mealLbl',st.mand?'의무식 외 추가 식사':'드시는 식사 횟수');put('oMeal',meals?meals+'식 · '+wonF(mealM):'없음');
+      put('mealLbl',st.mand?'추가 식사':'드시는 식사');put('oMeal',meals?meals+'식 · '+wonF(mealM):'없음');
       put('oWell',st.well?'연 '+won(wellY)+(wn>1?' ('+wn+'명)':''):'없음');
       put('oUtil','월 약 '+wonF(util));
-      put('utilHint',(UTIL[t.t]&&+t.t<=97?t.t:'97')+'타입 평균 월 '+u[0]+'만 ~ '+u[1]+'만원의 중간값입니다. 세대별 실사용량대로 내기 때문에 계절·생활 습관에 따라 더 나오거나 덜 나올 수 있습니다.'+(+t.t>97?' 이 타입은 평균 자료가 없어 97타입 기준을 넣었으니, 실제로는 더 나올 수 있습니다.':''));
+      put('utilHint',(+t.t>97?'97':t.t)+'타입 평균 월 '+u[0]+'만~'+u[1]+'만원 (계절마다 달라요)');
       put('fType',t.t+'타입 · '+(p===1?'1인':'2인 (부부)'));
       put('tMonth',(Math.round(sum*10)/10).toLocaleString('ko-KR'));
       put('rBaseN','의무식 '+(p===1?'1인 30식':'2인 60식')+' 포함');put('rBase',won(base));
@@ -101,7 +101,7 @@
       put('rUtilN',u[0]+'만 ~ '+u[1]+'만원의 중간값');put('rUtil',wonF(util));
       put('rSum',wonF(sum));
       put('yNote',st.well?'웰니스 회원권 연 '+won(wellY)+' 포함':'');
-      put('y1',wonF(sum*12));put('y2',wonF(sum*24));put('y5',wonF(sum*60));
+      put('y1',wonF(sum*12));put('y2',wonF(sum*24));
       var s1=1000,s2=Math.max(0,Math.round(D*.1)-s1),s3=D-s1-s2;put('s1',won(s1));put('s2',won(s2));put('s3',won(s3));
     }
     $('#cMeal').addEventListener('input',calc);
