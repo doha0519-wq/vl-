@@ -245,21 +245,39 @@
   place();window.addEventListener('resize',place);if(v)v.addEventListener('loadedmetadata',place);
 })();
 
-/* 주간 식단표를 펼치면 쇼츠 자동재생 (PC: 박스 옆, 모바일: 식단표 이미지 옆) */
+/* 주간 식단표를 펼치면 쇼츠를 단독 배너로 자동재생 + 소리 켜기 (막히면 무음 재생 후 소리 켜기 버튼 강조) */
 (function(){
-  var ID='mQUDBXPU_vo',row=document.querySelector('[aria-controls="hm1"]'),pc=document.querySelector('.hm-short'),mo=document.querySelector('.hm-short-m');
-  if(!row||!pc||!mo)return;
+  var ID='mQUDBXPU_vo',row=document.querySelector('[aria-controls="hm1"]'),bn=document.querySelector('.vbanner'),glass=document.querySelector('.hero-glass');
+  if(!row||!bn)return;
+  var box=bn.querySelector('.vb-v'),snd=bn.querySelector('.vb-snd'),x=bn.querySelector('.vb-x'),f=null,loud=true,closed=false,tries=0,st=-1,tm=[];
   var src='https://www.youtube.com/embed/'+ID+'?autoplay=1&mute=1&loop=1&playlist='+ID+'&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
-  function cmd(f,fn){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:[]}),'*')}catch(e){}}
-  function kick(f){function go(){cmd(f,'mute');cmd(f,'playVideo')}f.addEventListener('load',function(){[300,1000,2000,3500].forEach(function(ms){setTimeout(go,ms)})})}
-  function frame(){return '<iframe src="'+src+'" title="VL르웨스트 식사 쇼츠 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'}
   var mq=window.matchMedia('(min-width:901px)');
-  function sync(){
-    var on=row.getAttribute('aria-expanded')==='true',tgt=mq.matches?pc:mo,other=mq.matches?mo:pc;
-    other.innerHTML='';other.classList.remove('on');
-    if(on){if(!tgt.firstChild){tgt.innerHTML=frame();kick(tgt.firstChild)}tgt.classList.add('on')}
-    else{tgt.classList.remove('on');tgt.innerHTML=''}
+  function cmd(fn,args){if(!f)return;try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:args||[]}),'*')}catch(e){}}
+  function label(){snd.textContent=loud?'소리 끄기':'소리 켜기';snd.setAttribute('aria-pressed',loud);snd.classList.toggle('hint',!loud)}
+  function wantSound(){loud=true;cmd('unMute');cmd('setVolume',[100]);cmd('playVideo');label()}
+  function silent(){loud=false;cmd('mute');cmd('playVideo');label()}
+  window.addEventListener('message',function(e){
+    if(!f||e.source!==f.contentWindow)return;var d;try{d=JSON.parse(e.data)}catch(_){return}
+    if(!d||!d.info||d.info.playerState===undefined)return;st=d.info.playerState;
+    if(loud&&(st===2||st===-1||st===5)&&tries>0){silent()}
+  });
+  function place(){if(!mq.matches||!glass){bn.style.left='';return}var r=glass.getBoundingClientRect();bn.style.left=Math.round(r.right+28)+'px'}
+  function open(){
+    place();bn.classList.add('on');
+    if(!f){box.innerHTML='<iframe src="'+src+'" title="VL르웨스트 식사 쇼츠 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';f=box.firstChild;loud=true;tries=0;label();
+      f.addEventListener('load',function(){
+        try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'vb'}),'*')}catch(e){}
+        cmd('playVideo');tm.push(setTimeout(function(){cmd('playVideo')},500));
+        tm.push(setTimeout(function(){tries=1;wantSound()},900));
+        tm.push(setTimeout(function(){if(loud&&st!==1)silent()},3200));
+        tm.push(setTimeout(function(){if(st!==1)cmd('playVideo')},4500));
+      })}
+    setTimeout(place,700);
   }
-  document.querySelectorAll('.hm-row').forEach(function(b){b.addEventListener('click',function(){setTimeout(sync,0)})});
-  if(mq.addEventListener)mq.addEventListener('change',sync);
+  function shut(){tm.forEach(clearTimeout);tm=[];bn.classList.remove('on');box.innerHTML='';f=null;st=-1}
+  function sync(){var on=row.getAttribute('aria-expanded')==='true';if(on&&!closed)open();else shut();if(!on)closed=false}
+  document.querySelectorAll('.hm-row').forEach(function(b){b.addEventListener('click',function(){closed=false;setTimeout(sync,0)})});
+  x.addEventListener('click',function(){closed=true;shut()});
+  snd.addEventListener('click',function(){if(loud)silent();else{tries=0;wantSound()}});
+  window.addEventListener('resize',place);
 })();
