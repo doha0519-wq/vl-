@@ -8,7 +8,9 @@
 /* 카카오톡 안에서 열면 크롬(안드로이드) / 기본 브라우저(아이폰)로 바로 넘김 — 하단 새로고침 바·주소창 흔들림 없이 보기 위함 */
 (function(){try{
   var ua=navigator.userAgent||'',u=location.href;
-  if(!/KAKAOTALK/i.test(ua)||/[?&]ext=1/.test(u))return;
+  // 카카오톡 밖(크롬·사파리)에서는 주소창의 ext=1을 지워서, 링크를 복사하면 원래 주소가 나오게
+  if(!/KAKAOTALK/i.test(ua)){if(/[?&]ext=1/.test(u)&&history.replaceState){history.replaceState(history.state,'',u.replace(/([?&])ext=1(&|(?=#)|$)/,function(m,p1,p2){return p2?p1:''}).replace(/\?(?=#|$)/,''))}return}
+  if(/[?&]ext=1/.test(u))return;
   var h=u.indexOf('#'),base=h<0?u:u.slice(0,h),hs=h<0?'':u.slice(h),fb=base+(base.indexOf('?')<0?'?':'&')+'ext=1'+hs;
   if(/Android/i.test(ua)){
     location.href='intent://'+base.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(fb)+';end';

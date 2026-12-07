@@ -1342,3 +1342,7 @@ body.hm-open .hero2.hm-on .figbar{position:absolute}
 .hero2 .hero-glass{width:var(--w,auto);max-width:100%}
 @media (min-width:901px){body.hm-open .hero2.hm-on .in{padding-top:100px}.hero2 .vpanel{top:100px}}
 @media (max-width:900px){.figbar{padding-right:88px}.figbar b{font-size:18px}.figbar span{font-size:11px}}
+/* ===== v37: 상단 메뉴 바 — 스크롤 후에도 비치는 반투명 유리 느낌 ===== */
+.hd.solid{background:rgba(251,248,242,.5);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);box-shadow:0 1px 0 rgba(176,141,87,.25)}
+.hd.solid{background:rgba(251,248,242,.6)}
+.hd.solid .brand b{background-image:linear-gradient(100deg,#6b4f20 0%,#94713a 30%,#c4a05e 46%,#94713a 62%,#6b4f20 100%)}
