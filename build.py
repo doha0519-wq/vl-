@@ -136,6 +136,9 @@ for k, v in {'%%SUITES%%': suites, **{f'%%{k}%%': reel(*v) for k, v in SHORTS.it
              '%%PHONE%%': PHONE, '%%APPLY%%': APPLY, '%%CHANNEL%%': CHANNEL, '%%URL%%': SITE_URL, '%%UPDATED%%': UPDATED}.items():
     page = page.replace(k, v)
 assert '%%' not in page and '809137' not in page
+import hashlib  # 캐시 무효화: 파일이 바뀌면 주소 뒤 버전이 바뀜
+for f in ('css/style.css', 'js/main.js'):
+    page = page.replace(f'"{f}"', f'"{f}?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}"')
 open('index.html', 'w', encoding='utf-8').write(page)
 open('sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}</loc><changefreq>monthly</changefreq></url></urlset>\n')
 open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n')

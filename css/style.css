@@ -773,3 +773,34 @@ body.ready .orbit{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){.hm-ar span,.lb .pv,.lb .nx{animation:none}}
 @media (max-width:900px){.orbit{transition:opacity .4s}body.hm-open .orbit{opacity:0!important;pointer-events:none}}
+
+/* ===== v10: 흰빛이 많은 황금 글씨 + 입주 비용 배지 + 로고 금빛 모션 + 이미지 확대 ===== */
+/* 메뉴 글씨: 바탕은 밝은 흰색, 금빛이 천천히 훑고 지나감 */
+.gold{background-image:linear-gradient(100deg,#fffdf7 0%,#ffffff 30%,#f7e3b4 42%,#e2bf78 48%,#fff4d6 54%,#ffffff 66%,#fffdf7 100%);background-size:250% 100%;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.9)) drop-shadow(0 0 8px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(236,205,140,.25));animation:goldflow 5.5s linear infinite}
+.hm-no{color:#f6e4bb}
+.hm-en{color:#fffaf0}
+/* 입주 비용 배지 (관심고객 등록 위) */
+.orbit.o2{bottom:242px;transition-delay:2.15s}
+.orbit.o2 .ring{animation-direction:reverse}
+.orbit.o2 .arc{animation-delay:-4.5s;stroke:#f1d9a3}
+.orbit.o2 .c b{color:#fff6dc}
+@media (max-height:820px) and (min-width:901px){.orbit{bottom:84px}.orbit.o2{bottom:232px}}
+@media (max-width:900px){.orbit.o2{bottom:176px}}
+/* 로고: 첫 화면에서도 보이게, 금빛이 흐르는 효과 */
+.hd .brand,.hd:not(.solid) .brand{opacity:1;pointer-events:auto}
+.brand b{background-image:linear-gradient(100deg,#fffdf7 0%,#ffffff 30%,#f7e3b4 42%,#d9b46c 48%,#fff4d6 54%,#ffffff 66%,#fffdf7 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.85)) drop-shadow(0 0 10px rgba(0,0,0,.45));animation:goldflow 6s linear infinite}
+.brand small{color:#f6e4bb;opacity:1;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.hd.solid .brand b{background-image:linear-gradient(100deg,#8a6a32 0%,#b8924f 30%,#e7cf98 46%,#b8924f 62%,#8a6a32 100%);filter:none}
+.hd.solid .brand small{color:inherit;opacity:.8;text-shadow:none}
+.hd:not(.solid) .menu-btn span{color:#fff6dc;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+/* 식단표·프로그램표: 스크롤하면 점점 커짐 (JS가 크기를 정함) */
+.board img[data-full]{transform-origin:center top;transition:transform .25s linear;will-change:transform}
+/* 사진 크게 보기: 휠·두 손가락으로 확대 */
+.lb.zoomed img{transition:transform .12s ease-out;cursor:grab}
+.lb.zoomed img:active{cursor:grabbing}
+.lb .zhint{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);font-size:13.5px;color:#cdbf9f;letter-spacing:.02em;pointer-events:none}
+.lb.zoomed .zhint{opacity:0}
+@media (prefers-reduced-motion:reduce){.brand b{animation:none}.board img[data-full]{transform:none!important}}
