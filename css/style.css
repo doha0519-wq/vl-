@@ -1019,3 +1019,6 @@ body.past .orbit.o2{bottom:243px}
   .hm-t{font-size:min(22px,5.5vw);overflow:hidden;text-overflow:ellipsis}
   .hm-d ul{padding-left:19px}.hm-go{margin-left:19px}.hm-sl{margin-left:19px}
 }
+/* ===== v19: 메뉴 글씨 — 반짝임·자간 움직임 없이 흰색 고정 ===== */
+.hmenu .gold,.hmenu .hm-t{animation:none;background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#fff;color:#fff}
+.hm-row:hover .hm-t,.open>.hm-row .hm-t{letter-spacing:-.01em}
