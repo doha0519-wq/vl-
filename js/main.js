@@ -91,7 +91,8 @@
       put('mealLbl',st.mand?'추가 식사':'드시는 식사');put('oMeal',meals?meals+'식 · '+wonF(mealM):'없음');
       put('oWell',st.well?'연 '+won(wellY)+(wn>1?' ('+wn+'명)':''):'없음');
       put('oUtil','월 약 '+wonF(util));
-      put('utilHint',(+t.t>97?'97':t.t)+'타입 평균 월 '+u[0]+'만~'+u[1]+'만원 (계절마다 달라요)');
+      put('utilHint','평균 월 '+u[0]+'만~'+u[1]+'만원의 중간');
+      put('vType',t.t+'타입');put('vPpl',p===1?'1인 (혼자)':'2인 (부부)');
       put('fType',t.t+'타입 · '+(p===1?'1인':'2인 (부부)'));
       put('tMonth',(Math.round(sum*10)/10).toLocaleString('ko-KR'));
       put('rBaseN','의무식 '+(p===1?'1인 30식':'2인 60식')+' 포함');put('rBase',won(base));
@@ -324,4 +325,15 @@
   document.querySelectorAll('.hm-row').forEach(function(b){b.addEventListener('click',function(){setTimeout(sync,0)})});
   window.addEventListener('resize',function(){sync();lay()});
   if(mq.addEventListener)mq.addEventListener('change',sync);
+})();
+
+/* 비용 계산기: 항목을 누르면 고르는 칸이 펼쳐짐 (한 번에 하나), 고르면 자동으로 접힘 */
+(function(){
+  var qs=[].slice.call(document.querySelectorAll('#calc .cq'));if(!qs.length)return;
+  function set(c,o){c.classList.toggle('open',o);c.querySelector('.cq-h').setAttribute('aria-expanded',o)}
+  qs.forEach(function(c){
+    c.querySelector('.cq-h').addEventListener('click',function(){var o=!c.classList.contains('open');qs.forEach(function(x){set(x,false)});set(c,o)});
+    c.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
+      setTimeout(function(){var n=c.querySelector('#cWellN');if(n&&!n.hidden&&b.parentNode.id==='cWell')return;set(c,false)},350)})});
+  });
 })();

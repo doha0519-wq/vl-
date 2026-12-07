@@ -147,19 +147,31 @@
     </div>
     <div class="calc rv">
       <div class="form">
-        <div class="fld"><div class="lbl"><span>① 타입</span></div><div class="seg" id="cType"></div></div>
-        <div class="fld"><div class="lbl"><span>② 입주 인원</span></div><div class="seg" id="cPpl"><button type="button" data-v="1" aria-pressed="true"><b>1</b>인 (혼자)</button><button type="button" data-v="2" aria-pressed="false"><b>2</b>인 (부부)</button></div></div>
-        <div class="fld"><div class="lbl"><span>③ 의무식 <small>(1인 월 30식)</small></span><output id="oMand"></output></div>
-          <div class="seg" id="cMand"><button type="button" data-v="1" aria-pressed="true">이용</button><button type="button" data-v="0" aria-pressed="false">정지</button></div></div>
-        <div class="fld"><div class="lbl"><span>④ <span id="mealLbl">추가 식사</span> <small>(1식 15,000원)</small></span><output id="oMeal"></output></div>
-          <div class="step-row"><div class="step"><button type="button" data-step="cMeal" data-d="-1" aria-label="식사 1식 줄이기">−</button><input id="cMeal" type="number" inputmode="numeric" min="0" max="180" step="1" value="0" aria-label="한 달 식사 횟수 (세대 전체)"><button type="button" data-step="cMeal" data-d="1" aria-label="식사 1식 늘리기">+</button></div><span class="unit">식 / 한 달</span></div></div>
-        <div class="fld"><div class="lbl"><span>⑤ 웰니스클럽 <small>(입주민 50% 할인)</small></span><output id="oWell"></output></div>
-          <div class="seg" id="cWell"><button type="button" data-v="0" aria-pressed="true">이용 안 함</button><button type="button" data-v="120" aria-pressed="false">헬스·사우나</button><button type="button" data-v="170" aria-pressed="false">골프·헬스·사우나</button></div>
-          <div class="seg" id="cWellN" style="margin-top:10px" hidden><button type="button" data-v="1" aria-pressed="false">1명만</button><button type="button" data-v="2" aria-pressed="true">2명 모두</button></div></div>
-        <div class="fld info"><div class="lbl"><span>보증금</span><output id="oDep"></output></div>
-          <p class="fhint"><span id="dLo"></span> ~ <span id="dHi"></span> 중 중간 금액</p></div>
-        <div class="fld info"><div class="lbl"><span>난방·전기료</span><output id="oUtil"></output></div>
-          <p class="fhint" id="utilHint"></p></div>
+        <p class="cq-guide">항목을 누르면 고르실 수 있어요</p>
+        <div class="cq">
+          <button type="button" class="cq-h" aria-expanded="false"><span class="cq-n">01</span><span class="cq-t">타입</span><output class="cq-v" id="vType"></output><i aria-hidden="true"></i></button>
+          <div class="cq-b"><div><div class="seg" id="cType"></div></div></div>
+        </div>
+        <div class="cq">
+          <button type="button" class="cq-h" aria-expanded="false"><span class="cq-n">02</span><span class="cq-t">입주 인원</span><output class="cq-v" id="vPpl"></output><i aria-hidden="true"></i></button>
+          <div class="cq-b"><div><div class="seg" id="cPpl"><button type="button" data-v="1" aria-pressed="true"><b>1</b>인 (혼자)</button><button type="button" data-v="2" aria-pressed="false"><b>2</b>인 (부부)</button></div></div></div>
+        </div>
+        <div class="cq">
+          <button type="button" class="cq-h" aria-expanded="false"><span class="cq-n">03</span><span class="cq-t">의무식 <small>1인 월 30식</small></span><output class="cq-v" id="oMand"></output><i aria-hidden="true"></i></button>
+          <div class="cq-b"><div><div class="seg" id="cMand"><button type="button" data-v="1" aria-pressed="true">이용</button><button type="button" data-v="0" aria-pressed="false">정지</button></div></div></div>
+        </div>
+        <div class="cq">
+          <button type="button" class="cq-h" aria-expanded="false"><span class="cq-n">04</span><span class="cq-t"><span id="mealLbl">추가 식사</span></span><output class="cq-v" id="oMeal"></output><i aria-hidden="true"></i></button>
+          <div class="cq-b"><div><div class="step-row"><div class="step"><button type="button" data-step="cMeal" data-d="-1" aria-label="식사 1식 줄이기">−</button><input id="cMeal" type="number" inputmode="numeric" min="0" max="180" step="1" value="0" aria-label="한 달 식사 횟수 (세대 전체)"><button type="button" data-step="cMeal" data-d="1" aria-label="식사 1식 늘리기">+</button></div><span class="unit">식 / 한 달 · 1식 15,000원</span></div></div></div>
+        </div>
+        <div class="cq">
+          <button type="button" class="cq-h" aria-expanded="false"><span class="cq-n">05</span><span class="cq-t">웰니스클럽</span><output class="cq-v" id="oWell"></output><i aria-hidden="true"></i></button>
+          <div class="cq-b"><div><div class="seg" id="cWell"><button type="button" data-v="0" aria-pressed="true">이용 안 함</button><button type="button" data-v="120" aria-pressed="false">헬스·사우나</button><button type="button" data-v="170" aria-pressed="false">골프·헬스·사우나</button></div><div class="seg" id="cWellN" style="margin-top:10px" hidden><button type="button" data-v="1" aria-pressed="false">1명만</button><button type="button" data-v="2" aria-pressed="true">2명 모두</button></div><p class="fhint">입주민 50% 할인가 · 1년 단위</p></div></div>
+        </div>
+        <div class="cq-info">
+          <div><span>보증금</span><output id="oDep"></output><small><span id="dLo"></span> ~ <span id="dHi"></span> 중 중간</small></div>
+          <div><span>난방·전기료</span><output id="oUtil"></output><small id="utilHint"></small></div>
+        </div>
       </div>
 
       <div class="folio" aria-live="polite">

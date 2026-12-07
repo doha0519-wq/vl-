@@ -1187,3 +1187,57 @@ body.past .orbit.o2{bottom:243px}
   #calc #cWell{grid-template-columns:1fr}
   #calc .fld .lbl{font-size:21px}
 }
+/* ===== v31: 비용 계산기 — 고급스럽게, 항목을 누르면 펼쳐지는 한 페이지 구성 ===== */
+#calc .calc{border:1px solid rgba(226,191,120,.35);background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0));box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#calc .calc .form{padding:36px 40px;border-right:1px solid rgba(226,191,120,.25)}
+#calc .cq-guide{margin:0 0 14px;font-size:16px;color:rgba(255,255,255,.7);letter-spacing:.02em}
+#calc .cq{border-top:1px solid rgba(226,191,120,.28)}
+#calc .cq:last-of-type{border-bottom:1px solid rgba(226,191,120,.28)}
+#calc .cq-h{width:100%;display:grid;grid-template-columns:44px 1fr auto 22px;align-items:center;gap:10px;min-height:76px;padding:10px 4px;background:none;border:0;color:#fff;text-align:left;cursor:pointer;transition:background .3s}
+#calc .cq-h:hover{background:rgba(226,191,120,.06)}
+#calc .cq-h:focus-visible{outline:2px solid var(--ch2);outline-offset:2px}
+#calc .cq-n{font-family:var(--lat);font-size:20px;color:var(--ch2);letter-spacing:.06em}
+#calc .cq-t{font-size:21px;font-weight:700;color:#fff;line-height:1.3}
+#calc .cq-t small{display:block;font-size:14.5px;font-weight:500;color:rgba(255,255,255,.65)}
+#calc .cq-v{font-family:var(--ser);font-size:21px;font-weight:600;color:var(--ch2);white-space:nowrap;text-align:right}
+#calc .cq-h i{width:12px;height:12px;border-right:2px solid var(--ch2);border-bottom:2px solid var(--ch2);transform:rotate(45deg) translateY(-4px);transition:transform .35s var(--ease);justify-self:center}
+#calc .cq.open .cq-h i{transform:rotate(-135deg) translateY(-2px)}
+#calc .cq-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+#calc .cq-b>div{overflow:hidden;min-height:0}
+#calc .cq.open .cq-b{grid-template-rows:1fr}
+#calc .cq.open .cq-b>div{padding:4px 0 22px}
+#calc .cq .seg{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+#calc .cq .seg button{min-height:62px;border:1px solid rgba(226,191,120,.55);border-radius:2px;background:rgba(255,255,255,.03)}
+#calc .cq .seg button:hover{border-color:var(--ch2);background:rgba(226,191,120,.08)}
+#calc .cq .seg button[aria-pressed=true]{background:linear-gradient(180deg,#e2c487,#c9a464);border-color:#e2c487;color:#1a1714}
+#calc .cq .step{border:1px solid rgba(226,191,120,.55);border-radius:2px}
+#calc .cq .step input{border-color:rgba(226,191,120,.55)}
+#calc .cq .fhint{font-size:16px}
+#calc .cq-info{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:22px;background:rgba(226,191,120,.25);border:1px solid rgba(226,191,120,.25)}
+#calc .cq-info div{background:#1d1a17;padding:16px 16px 14px;display:flex;flex-direction:column;gap:4px}
+#calc .cq-info span{font-size:17px;font-weight:700;color:#fff}
+#calc .cq-info output{font-family:var(--ser);font-size:21px;font-weight:600;color:var(--ch2)}
+#calc .cq-info small{font-size:14.5px;color:rgba(255,255,255,.65)}
+#calc .calc .folio{padding:36px 40px;background:linear-gradient(180deg,#26211c,#191613)}
+#calc .folio .fh b{color:var(--ch2)}
+#calc .folio .total{padding:22px 0 18px}
+#calc .folio .total strong{color:#fff}
+#calc .rows{padding:8px 0}
+#calc .rows li{padding:7px 0}
+#calc .sched{grid-template-columns:repeat(3,1fr)}
+#calc .sched div{padding:12px 10px}
+#calc .sched small{font-size:14.5px}
+#calc .sched b{font-size:19px}
+@media (max-width:1000px){
+  #calc .calc .form,#calc .calc .folio{padding:22px 16px}
+  #calc .cq-h{grid-template-columns:34px 1fr auto 18px;min-height:70px;gap:8px}
+  #calc .cq-t{font-size:20px}#calc .cq-v{font-size:19px}
+  #calc .cq .seg{grid-template-columns:1fr 1fr}
+  #calc .cq #cWell{grid-template-columns:1fr}
+  #calc .cq-info{grid-template-columns:1fr 1fr}
+  #calc .cq-info output{font-size:18px}
+  #calc .sched{grid-template-columns:repeat(3,1fr)}
+  #calc .sched b{font-size:16px}#calc .sched small{font-size:13px}#calc .sched span{font-size:12.5px}
+}
+#calc .cq-info small span{font-size:inherit;font-weight:inherit;color:inherit}
+@media (min-width:1001px){#calc .calc{align-items:start}#calc .calc .form{position:sticky;top:90px;border-bottom:1px solid rgba(226,191,120,.25)}}
