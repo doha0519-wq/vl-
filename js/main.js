@@ -244,3 +244,20 @@
   }
   place();window.addEventListener('resize',place);if(v)v.addEventListener('loadedmetadata',place);
 })();
+
+/* 주간 식단표를 펼치면 쇼츠 자동재생 (PC: 박스 옆, 모바일: 식단표 이미지 옆) */
+(function(){
+  var ID='mQUDBXPU_vo',row=document.querySelector('[aria-controls="hm1"]'),pc=document.querySelector('.hm-short'),mo=document.querySelector('.hm-short-m');
+  if(!row||!pc||!mo)return;
+  var src='https://www.youtube-nocookie.com/embed/'+ID+'?autoplay=1&mute=1&loop=1&playlist='+ID+'&playsinline=1&rel=0&modestbranding=1';
+  function frame(){return '<iframe src="'+src+'" title="VL르웨스트 식사 쇼츠 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'}
+  var mq=window.matchMedia('(min-width:901px)');
+  function sync(){
+    var on=row.getAttribute('aria-expanded')==='true',tgt=mq.matches?pc:mo,other=mq.matches?mo:pc;
+    other.innerHTML='';other.classList.remove('on');
+    if(on){if(!tgt.firstChild)tgt.innerHTML=frame();tgt.classList.add('on')}
+    else{tgt.classList.remove('on');tgt.innerHTML=''}
+  }
+  document.querySelectorAll('.hm-row').forEach(function(b){b.addEventListener('click',function(){setTimeout(sync,0)})});
+  if(mq.addEventListener)mq.addEventListener('change',sync);
+})();
