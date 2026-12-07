@@ -5,13 +5,13 @@
   var body=document.body;
 
   // 인트로 커튼 → 화면 열림
-  function ready(){body.classList.add('ready')}
+  function ready(){body.classList.add('ready');setTimeout(function(){body.classList.add('seen')},3800)}
   if(reduce){ready()}else{setTimeout(ready,900)}
 
   // 헤더: 스크롤하면 아이보리로
   var hd=$('.hd'),dock=$('.dock'),fsz=$('.fsz'),hero=$('.hero');
   var HH=hero.offsetHeight,tick=false,touchDev=window.matchMedia('(hover: none)').matches,hv=document.getElementById('heroVid');
-  function onScroll(){tick=false;var y=window.scrollY,h=HH;hd.classList.toggle('solid',y>h-120);dock.classList.toggle('on',y>h*.6);fsz.classList.toggle('on',y>h*.6);
+  function onScroll(){tick=false;var y=window.scrollY,h=HH;hd.classList.toggle('solid',y>h-120);dock.classList.toggle('on',y>h*.6);fsz.classList.toggle('on',y>h*.6);body.classList.toggle('past',y>h*.6);
     if(!touchDev)par()}
   // 스크롤 이벤트마다 계산하지 않고 화면 1프레임에 한 번만 → 끊김 방지
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
