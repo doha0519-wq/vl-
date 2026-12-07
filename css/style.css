@@ -1256,3 +1256,47 @@ body.past .orbit,body.past .orbit.o2{opacity:1}
 @media (hover:none){
   .orbit,.orbit.o2{-webkit-backdrop-filter:none;backdrop-filter:none;background:radial-gradient(circle,rgba(24,21,18,.78) 0 60%,rgba(24,21,18,.55) 100%)}
 }
+/* ===== v34: 우측 버튼 — 스크롤하면 화면 맨 아래로, 테두리 선만 흐리게 / 계산기 제목 테두리 효과 / 납부 일정 정렬 ===== */
+body.past .orbit{bottom:calc(24px + env(safe-area-inset-bottom))}
+body.past .orbit.o2{bottom:calc(134px + env(safe-area-inset-bottom))}
+@media (max-width:900px){
+  body.past .orbit{bottom:calc(14px + env(safe-area-inset-bottom))}
+  body.past .orbit.o2{bottom:calc(98px + env(safe-area-inset-bottom))}
+}
+.orbit .arc,.orbit.o2 .arc{stroke-opacity:.2}
+/* 계산기 제목: 실제 생활비용 + 금색 회전 테두리 */
+#calc .calc-head{grid-template-columns:1fr;margin-bottom:48px}
+#calc .calc-head .ttl{margin:0}
+#calc .cframe{position:relative;display:inline-block;padding:.3em .85em .36em;isolation:isolate;line-height:1.2}
+#calc .cframe::before{content:"";position:absolute;inset:0;border:1px solid rgba(226,191,120,.3);pointer-events:none}
+#calc .cframe::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;padding:2px;
+  background:conic-gradient(from var(--ang),rgba(226,191,120,0) 0 55%,rgba(226,191,120,.55) 66%,#f3dca4 74%,rgba(226,191,120,.55) 82%,rgba(226,191,120,0) 92% 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:spin 4s linear infinite}
+@media (prefers-reduced-motion:reduce){#calc .cframe::after{animation:none;background:rgba(226,191,120,.6)}}
+@media (max-width:900px){#calc .calc-head{margin-bottom:30px}#calc .cframe{padding:.28em .7em .34em}}
+/* 납부 일정: 위 월 납부 목록과 같은 줄맞춤 (항목 왼쪽 · 금액 오른쪽) */
+#calc .folio .grp{font-family:var(--lat);font-size:15px;letter-spacing:.3em;color:var(--ch2);margin:22px 0 4px;font-weight:500}
+#calc .folio .grp::after{display:none}
+#calc .sched{display:block;background:none;margin:0;border-bottom:1px solid var(--lineL)}
+#calc .sched div{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;background:none;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
+#calc .sched div:first-child{border-top:0}
+#calc .sched small{grid-column:1;grid-row:1;font-size:19px;font-weight:600;color:#fff;line-height:1.35}
+#calc .sched small i{display:block;font-style:normal;font-weight:400;font-size:15px;color:rgba(255,255,255,.7)}
+#calc .sched span{grid-column:1;grid-row:2;font-size:15px;color:rgba(255,255,255,.6);line-height:1.4}
+#calc .sched b{grid-column:2;grid-row:1/3;font-family:inherit;font-weight:700;font-size:22px;color:#fff;text-align:right;white-space:nowrap}
+#calc .folio .acts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:24px}
+#calc .folio .acts .btn{width:100%;justify-content:center;min-height:62px}
+#calc .calc-note{margin-top:18px;line-height:1.75}
+@media (max-width:1000px){
+  #calc .sched small{font-size:18px}#calc .sched small i,#calc .sched span{font-size:14.5px}
+  #calc .sched b{font-size:20px}
+}
+/* 보증금·난방전기료 안내: 휴대폰에서는 한 줄씩 (항목 왼쪽 · 금액 오른쪽) */
+@media (max-width:600px){
+  #calc .cq-info{grid-template-columns:1fr}
+  #calc .cq-info div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline;padding:14px 14px 12px}
+  #calc .cq-info div>span{grid-column:1;grid-row:1}
+  #calc .cq-info output{grid-column:2;grid-row:1;text-align:right;font-size:20px}
+  #calc .cq-info small{grid-column:1/3;grid-row:2;margin-top:2px}
+}
