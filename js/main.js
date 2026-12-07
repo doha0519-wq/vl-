@@ -247,10 +247,11 @@
 
 /* 주간 식단표를 펼치면 쇼츠를 단독 배너로 자동재생 + 소리 켜기 (막히면 무음 재생 후 소리 켜기 버튼 강조) */
 (function(){
-  var ID='mQUDBXPU_vo',row=document.querySelector('[aria-controls="hm1"]'),bn=document.querySelector('.vbanner'),glass=document.querySelector('.hero-glass');
-  if(!row||!bn)return;
+  var VIDS={hm1:{id:'mQUDBXPU_vo',t:'VL르웨스트 식사 쇼츠 영상'},hm2:{id:'zeIvoH2NBT0',t:'VL르웨스트 12월 프로그램 쇼츠 영상'}};
+  var ID='',cur=null,bn=document.querySelector('.vbanner'),glass=document.querySelector('.hero-glass');
+  if(!bn)return;
   var box=bn.querySelector('.vb-v'),snd=bn.querySelector('.vb-snd'),x=bn.querySelector('.vb-x'),f=null,loud=true,closed=false,tries=0,st=-1,tm=[];
-  var src='https://www.youtube.com/embed/'+ID+'?autoplay=1&mute=1&loop=1&playlist='+ID+'&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+  function srcOf(id){return 'https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)}
   var mq=window.matchMedia('(min-width:901px)');
   function cmd(fn,args){if(!f)return;try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:args||[]}),'*')}catch(e){}}
   function label(){snd.textContent=loud?'소리 끄기':'소리 켜기';snd.setAttribute('aria-pressed',loud);snd.classList.toggle('hint',!loud)}
@@ -262,9 +263,11 @@
     if(loud&&(st===2||st===-1||st===5)&&tries>0){silent()}
   });
   function place(){if(!mq.matches||!glass){bn.style.left='';return}var r=glass.getBoundingClientRect();bn.style.left=Math.round(r.right+28)+'px'}
-  function open(){
+  function open(k){
+    if(f&&cur!==k)shut();
+    cur=k;ID=VIDS[k].id;bn.setAttribute('aria-label',VIDS[k].t);
     place();bn.classList.add('on');
-    if(!f){box.innerHTML='<iframe src="'+src+'" title="VL르웨스트 식사 쇼츠 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';f=box.firstChild;loud=true;tries=0;label();
+    if(!f){box.innerHTML='<iframe src="'+srcOf(ID)+'" title="'+VIDS[k].t+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';f=box.firstChild;loud=true;tries=0;label();
       f.addEventListener('load',function(){
         try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'vb'}),'*')}catch(e){}
         cmd('playVideo');tm.push(setTimeout(function(){cmd('playVideo')},500));
@@ -274,8 +277,9 @@
       })}
     setTimeout(place,700);
   }
-  function shut(){tm.forEach(clearTimeout);tm=[];bn.classList.remove('on');box.innerHTML='';f=null;st=-1}
-  function sync(){var on=row.getAttribute('aria-expanded')==='true';if(on&&!closed)open();else shut();if(!on)closed=false}
+  function shut(){tm.forEach(clearTimeout);tm=[];bn.classList.remove('on');box.innerHTML='';f=null;st=-1;cur=null}
+  function sync(){var k=null;Object.keys(VIDS).forEach(function(c){var r=document.querySelector('[aria-controls="'+c+'"]');if(r&&r.getAttribute('aria-expanded')==='true')k=c});
+    if(k&&!closed)open(k);else shut();if(!k)closed=false}
   document.querySelectorAll('.hm-row').forEach(function(b){b.addEventListener('click',function(){closed=false;setTimeout(sync,0)})});
   x.addEventListener('click',function(){closed=true;shut()});
   snd.addEventListener('click',function(){if(loud)silent();else{tries=0;wantSound()}});
