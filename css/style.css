@@ -869,3 +869,6 @@ body.past .orbit:hover,body.past .orbit:focus-visible{opacity:1}
 .hero h1{font-family:"Noto Sans KR",var(--sans);font-weight:200;letter-spacing:.06em}
 .hero h1 em{font-family:"Noto Sans KR",var(--sans);font-style:normal;font-weight:500;letter-spacing:.06em;color:#f1dcaa}
 .hero h1 i.by{font-size:1em;letter-spacing:0;margin:0 .14em 0 .1em}
+/* 제목: 같은 글꼴, 두께는 조금 두껍게 · 자간은 촘촘하게 */
+.hero h1{font-weight:400;letter-spacing:.01em}
+.hero h1 em{font-weight:600;letter-spacing:.01em}
