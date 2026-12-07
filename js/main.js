@@ -32,8 +32,12 @@ window.VLG=(function(){
   // 헤더: 스크롤하면 아이보리로
   var hd=$('.hd'),hero=$('.hero');
   var HH=hero.offsetHeight,tick=false,touchDev=window.matchMedia('(hover: none)').matches,hv=document.getElementById('heroVid');
-  function onScroll(){tick=false;var y=window.scrollY,h=HH;hd.classList.toggle('solid',y>h-120);body.classList.toggle('past',y>h*.6);
+  function onScroll(){tick=false;var y=window.scrollY,h=HH;hd.classList.toggle('solid',y>h-120);hdDark();body.classList.toggle('past',y>h*.6);
     if(!touchDev)par()}
+  // 휴대폰: 메뉴 바 배경이 투명하므로 아래 화면이 어두우면 글씨를 밝게
+  var dkSecs=$$('.hero,.sec.dark,.band,.cta,.ft'),mqM=window.matchMedia('(max-width:900px)');
+  function hdDark(){if(!mqM.matches){hd.classList.remove('ondk');return}var p=hd.offsetHeight/2,dk=false;
+    for(var i=0;i<dkSecs.length;i++){var r=dkSecs[i].getBoundingClientRect();if(r.top<=p&&r.bottom>p){dk=true;break}}hd.classList.toggle('ondk',dk)}
   // 스크롤 이벤트마다 계산하지 않고 화면 1프레임에 한 번만 → 끊김 방지
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
 
@@ -162,7 +166,7 @@ window.VLG=(function(){
     function swap(){lbImg.onload=function(){lbImg.classList.remove('sw')};lbImg.src=it.full;lbImg.alt=it.cap;lbCap.textContent=it.cap;if(lbImg.complete)lbImg.classList.remove('sw')}
     clearTimeout(lbT);if(first||reduce){swap();return}lbImg.classList.add('sw');lbT=setTimeout(swap,260)}
   function items(g){return $$('[data-full][data-g="'+g+'"]').filter(function(e){return !e.hidden})}
-  function open(g,el){var a=items(g);list=a.map(function(e){return{full:e.dataset.full,cap:e.dataset.cap}});show(a.indexOf(el),true);lb.classList.add('on');body.style.overflow='hidden';$('.lb .x').focus();
+  function open(g,el){lb.classList.toggle('big',!!(el&&el.closest('.hero')));var a=items(g);list=a.map(function(e){return{full:e.dataset.full,cap:e.dataset.cap}});show(a.indexOf(el),true);lb.classList.add('on');body.style.overflow='hidden';$('.lb .x').focus();
     // 휴대폰 뒤로가기를 누르면 사이트를 나가지 않고 크게 보기만 닫히도록 기록을 하나 남김
     VLG.open('lb')}
   function shutLb(){zr();lb.classList.remove('on');body.style.overflow=nav.classList.contains('on')?'hidden':''}

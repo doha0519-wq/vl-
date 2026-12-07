@@ -1347,8 +1347,7 @@ body.hm-open .hero2.hm-on .figbar{position:absolute}
 .hd.solid{background:rgba(251,248,242,.6)}
 .hd.solid .brand b{background-image:linear-gradient(100deg,#6b4f20 0%,#94713a 30%,#c4a05e 46%,#94713a 62%,#6b4f20 100%)}
 /* ===== v38: 우측 원형 버튼 — 마우스를 올리면 반투명 흰색으로 ===== */
-.orbit{transition:opacity .35s ease,transform .35s ease,bottom .35s var(--ease),background-color .35s ease,color .35s ease}
-@media (hover:hover){
+@media all{
   .orbit::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.55);opacity:0;transition:opacity .35s ease;pointer-events:none}
   .orbit:hover::before,.orbit:focus-visible::before{opacity:1}
   .orbit .c,.orbit svg{position:absolute;z-index:1}
@@ -1356,3 +1355,17 @@ body.hm-open .hero2.hm-on .figbar{position:absolute}
   .orbit:hover text,.orbit:focus-visible text{fill:#1a1714}
   .orbit:hover .arc,.orbit:focus-visible .arc{stroke:#1a1714}
 }
+/* ===== v39: 우측 버튼 동시 표시·눌러도 흰색 / 휴대폰 2페이지부터 메뉴 바 배경 완전 투명 / 세부메뉴 사진 가로 꽉 차게 ===== */
+.orbit:active::before{opacity:1}
+.orbit:active .c b{color:#1a1714;text-shadow:none}
+.orbit:active text{fill:#1a1714}
+@media (max-width:900px){
+  .hd.solid{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+  .hd.solid.ondk{color:var(--ivory)}
+  .hd.solid.ondk .brand b{background-image:linear-gradient(100deg,#e7cf98 0%,#fff3d6 46%,#e7cf98 100%)}
+  .hd.solid.ondk .brand small{color:#f4eee3}
+  .hd.solid.ondk .brand,.hd.solid.ondk .hd-tel,.hd.solid.ondk .menu-btn{filter:drop-shadow(0 1px 4px rgba(0,0,0,.45))}
+}
+.lb.big{padding:0}
+.lb.big img{width:98vw;max-width:98vw;max-height:92vh;height:auto;object-fit:contain}
+@media (max-width:900px){.lb.big img{width:100vw;max-width:100vw;max-height:86vh}}
