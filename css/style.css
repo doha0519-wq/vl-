@@ -952,3 +952,13 @@ body.past .orbit:hover,body.past .orbit:focus-visible{opacity:1}
   .hm-d li{font-size:16px}
   .hero .in{padding-top:max(96px,calc(50svh - 190px))}
 }
+/* ===== v14: PC 메뉴를 화면 아래쪽(티커 위)으로 내리고 행간 줄이기 ===== */
+@media (min-width:901px){
+  .hm-row{padding:6px 2px}
+  .hmenu{margin-top:10px}
+  .hero .in{padding-top:max(96px,calc(100vh - 440px))}
+}
+@media (min-width:901px) and (max-height:820px){
+  .hm-row{padding:3px 2px}
+  .hero .in{padding-top:max(88px,calc(100vh - 385px))}
+}
