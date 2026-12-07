@@ -1100,3 +1100,6 @@ body.past .orbit.o2{bottom:243px}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
   animation:spin 4s linear infinite}
 @media (prefers-reduced-motion:reduce){#hm1 .hm-sl-v::after,#hm2 .hm-sl-v::after{animation:none;background:rgba(226,191,120,.7)}}
+/* ===== v27: 식단표·프로그램표 글씨를 더 진하게 (회색 글씨 → 짙은 검정에 가깝게) ===== */
+#hm1 .hm-sl-v img,#hm2 .hm-sl-v img,.lb img[src*="menu-vl"],.lb img[src*="program-vl"]{filter:contrast(1.45) brightness(.93) saturate(1.05)}
+#hm1 .hm-sl-v,#hm2 .hm-sl-v{background:#f3eee4}
