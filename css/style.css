@@ -96,12 +96,12 @@ body.ready .hero .bars::before{transform:translateY(-100%)}body.ready .hero .bar
 .hero .in{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 150px}
 .hero .wrap{width:100%;max-width:1440px}
 .hero .tag{font-family:var(--lat);letter-spacing:.42em;font-size:14px;color:var(--ch2);display:block;margin-bottom:24px}
-.hero h1{font-family:var(--ser);font-weight:300;font-size:clamp(38px,5.6vw,82px);line-height:1.24;letter-spacing:-.045em;max-width:900px}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
-.hero h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.4s var(--ease)}
-body.ready .hero h1 .ln>span{transform:none;transition-delay:1.35s}
-body.ready .hero h1 .ln:nth-child(2)>span{transition-delay:1.5s}
-.hero h1 em{font-family:var(--lat);font-style:italic;font-weight:400;color:var(--ch2);letter-spacing:-.01em}
+.hero :is(h1,.h2t){font-family:var(--ser);font-weight:300;font-size:clamp(38px,5.6vw,82px);line-height:1.24;letter-spacing:-.045em;max-width:900px}
+.hero :is(h1,.h2t) .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hero :is(h1,.h2t) .ln>span{display:block;transform:translateY(105%);transition:transform 1.4s var(--ease)}
+body.ready .hero :is(h1,.h2t) .ln>span{transform:none;transition-delay:1.35s}
+body.ready .hero :is(h1,.h2t) .ln:nth-child(2)>span{transition-delay:1.5s}
+.hero :is(h1,.h2t) em{font-family:var(--lat);font-style:italic;font-weight:400;color:var(--ch2);letter-spacing:-.01em}
 .hero .sub{max-width:520px;margin-top:24px;font-size:19px;color:#e7dfd2;opacity:0;transform:translateY(14px);transition:1.2s var(--ease) 1.85s}
 body.ready .hero .sub{opacity:1;transform:none}
 .hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;opacity:0;transition:opacity 1.2s 2.05s}
@@ -438,17 +438,17 @@ html.big .list li,html.big .checks li,html.big .dist b,html.big .faq details>div
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv,.reveal,.reveal img,.hero h1 .ln>span,.hero .sub,.hero .acts,.loc-card{opacity:1!important;transform:none!important;clip-path:none!important}
+  .rv,.reveal,.reveal img,.hero :is(h1,.h2t) .ln>span,.hero .sub,.hero .acts,.loc-card{opacity:1!important;transform:none!important;clip-path:none!important}
   .curtain,.hero .bars{display:none}
 }
 @media print{.hd,.dock,.fsz,.lb,.curtain,.hero video,.nav{display:none!important}.rv,.reveal{opacity:1;transform:none;clip-path:none}}
 /* 숫자는 모두 가지런한 정렬 숫자로 */
 .fig b,.suite h3,.folio .total strong,.rows li b,.sched b,.fld .lbl output,.step input,.rng-ends,.hd-tel,.cta .tel,.loc-card,.checks .n,.faq summary::before,.nav a::before,.seg button b{font-variant-numeric:lining-nums tabular-nums}
 .hero .tag{color:var(--ch3);text-shadow:0 1px 12px rgba(0,0,0,.6)}
-.hero h1,.hero .sub{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero :is(h1,.h2t),.hero .sub{text-shadow:0 2px 24px rgba(0,0,0,.35)}
 @media (max-width:900px){
   .hero .tag{letter-spacing:.26em;font-size:12.5px;margin-bottom:16px}
-  .hero .in{padding-top:104px}.hero h1{font-size:36px}.hero .sub{margin-top:16px;font-size:17px;line-height:1.75}
+  .hero .in{padding-top:104px}.hero :is(h1,.h2t){font-size:36px}.hero .sub{margin-top:16px;font-size:17px;line-height:1.75}
   .hero .acts{margin-top:20px}.hero .acts .b-ln{display:none}
   .hero .shade{background:linear-gradient(180deg,rgba(10,9,8,.7) 0%,rgba(10,9,8,.35) 45%,rgba(10,9,8,.55) 70%,rgba(10,9,8,.9) 100%)}
   .loc-card{bottom:72px;padding-top:12px}.loc-card .geo{display:none}.loc-card .en{font-size:21px;margin:6px 0 2px}
@@ -583,8 +583,8 @@ body.ready .hero-glass{opacity:1;transform:none}
 .hero-glass::after{content:"";position:absolute;left:46px;right:46px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);background-size:40% 100%;background-repeat:no-repeat;animation:gline 4.5s linear infinite;opacity:.9}
 @keyframes gline{from{background-position:-70% 0}to{background-position:170% 0}}
 .hero .tag{font-size:13px;letter-spacing:.34em;margin-bottom:18px;color:#ecdcb8;text-shadow:none;font-weight:500}
-.hero h1{font-weight:400;font-size:clamp(32px,3.9vw,58px);line-height:1.3;letter-spacing:-.03em;text-shadow:0 1px 14px rgba(0,0,0,.35);color:#fff}
-.hero h1 em{color:#ecd9ad}
+.hero :is(h1,.h2t){font-weight:400;font-size:clamp(32px,3.9vw,58px);line-height:1.3;letter-spacing:-.03em;text-shadow:0 1px 14px rgba(0,0,0,.35);color:#fff}
+.hero :is(h1,.h2t) em{color:#ecd9ad}
 .hero .rot{position:relative;height:1.7em;margin-top:20px;padding-top:0;font-size:18.5px;font-weight:500;letter-spacing:.01em;color:#f3ece0;overflow:hidden;border-top:0}
 .hero .rot::before{content:"";position:absolute;left:0;top:.78em;width:26px;height:1px;background:#ecd9ad}
 .hero .rot span{position:absolute;left:40px;top:0;white-space:nowrap;opacity:0;transform:translateY(110%);transition:transform .9s var(--ease),opacity .7s}
@@ -620,7 +620,7 @@ body.ready .orbit{opacity:1;transform:none}
   .hero-glass{display:block;padding:24px 22px 22px}
   .hero-glass::after{left:22px;right:22px}
   .hero .tag{font-size:11.5px;letter-spacing:.24em;margin-bottom:12px}
-  .hero h1{font-size:31px}
+  .hero :is(h1,.h2t){font-size:31px}
   .hero .rot{font-size:16.5px;margin-top:14px}
   .hero .acts{margin-top:16px}.hero .acts .btn{min-height:56px;width:100%}
   .orbit{right:16px;bottom:84px;width:132px;height:132px}
@@ -634,7 +634,7 @@ body.ready .orbit{opacity:1;transform:none}
   backdrop-filter:blur(5px) saturate(1.15);-webkit-backdrop-filter:blur(5px) saturate(1.15);
   border-color:rgba(255,255,255,.16);border-top-color:rgba(230,213,179,.6);box-shadow:0 24px 60px rgba(0,0,0,.18)}
 .hero-glass::after{left:40px;right:40px}
-.hero h1{font-size:clamp(30px,3.3vw,50px);text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.hero :is(h1,.h2t){font-size:clamp(30px,3.3vw,50px);text-shadow:0 2px 18px rgba(0,0,0,.55)}
 /* 금빛 글씨가 천천히 흐르는 효과 */
 .gold{background:linear-gradient(100deg,#d4b27a 0%,#f0dfb8 22%,#fffaf0 30%,#e8cf9c 38%,#c9a56a 58%,#f0dfb8 80%,#d4b27a 100%);background-size:260% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
@@ -685,7 +685,7 @@ body.ready .orbit{opacity:1;transform:none}
 @media (max-height:820px) and (min-width:901px){
   .hero .in{justify-content:flex-start;padding:84px 0 0}
   .hero-glass{padding:20px 34px 14px}.hero-glass::after{left:34px;right:34px}
-  .hero h1{font-size:clamp(30px,2.9vw,40px)}
+  .hero :is(h1,.h2t){font-size:clamp(30px,2.9vw,40px)}
   .hmenu{margin-top:12px}
   .hm-row{padding:8px 2px}.hm-t{font-size:19.5px}
   .hm-d li{padding:2px 0 2px 16px;font-size:15.5px}
@@ -694,7 +694,7 @@ body.ready .orbit{opacity:1;transform:none}
 @media (max-width:900px){
   .hero-glass{padding:22px 18px 14px}
   .hero-glass::after{left:18px;right:18px}
-  .hero h1{font-size:29px}
+  .hero :is(h1,.h2t){font-size:29px}
   .hmenu{margin-top:14px}
   .hm-k{font-size:11.5px;letter-spacing:.28em}
   .hm-row{gap:10px;padding:11px 0}
@@ -717,7 +717,7 @@ body.ready .orbit{opacity:1;transform:none}
   backdrop-filter:blur(3px) saturate(1.1);-webkit-backdrop-filter:blur(3px) saturate(1.1);
   border-color:rgba(255,255,255,.12);border-top-color:rgba(230,213,179,.5);box-shadow:0 18px 44px rgba(0,0,0,.12)}
 .hero-glass::after{left:28px;right:28px}
-.hero h1{font-size:clamp(28px,2.7vw,40px);text-shadow:0 2px 16px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.5)}
+.hero :is(h1,.h2t){font-size:clamp(28px,2.7vw,40px);text-shadow:0 2px 16px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.5)}
 .hmenu{margin-top:14px}
 .hm-k{font-size:11.5px;letter-spacing:.34em;margin-bottom:2px}
 .hm-row{gap:11px;padding:9px 2px}
@@ -753,7 +753,7 @@ body.ready .orbit{opacity:1;transform:none}
 .lb .nx{animation:arNx 1.4s ease-in-out infinite}.lb .pv{animation:arPv 1.4s ease-in-out infinite}
 @media (max-height:820px) and (min-width:901px){
   .hero-glass{padding:16px 26px 8px}.hero-glass::after{left:26px;right:26px}
-  .hero h1{font-size:clamp(26px,2.5vw,34px)}
+  .hero :is(h1,.h2t){font-size:clamp(26px,2.5vw,34px)}
   .hmenu{margin-top:8px}.hm-row{padding:6px 2px}.hm-t{font-size:17.5px}
   .hm-d li{font-size:14.5px;padding:1px 0 1px 15px}
   .hm-sl-v{height:190px}.hm-ar{top:95px}
@@ -761,7 +761,7 @@ body.ready .orbit{opacity:1;transform:none}
 }
 @media (max-width:900px){
   .hero-glass{padding:18px 16px 10px}.hero-glass::after{left:16px;right:16px}
-  .hero h1{font-size:27px}
+  .hero :is(h1,.h2t){font-size:27px}
   .hm-row{padding:9px 0}.hm-t{font-size:17.5px}.hm-en{font-size:13px}
   .hm-d ul,.hm-sl{margin-left:0}.hm-d ul{padding-left:30px}.hm-go{margin-left:30px}
   .hm-sl{margin-left:0}.hm-sl-v{height:240px}.hm-ar{top:120px}
@@ -825,7 +825,7 @@ body.past .orbit:hover,body.past .orbit:focus-visible{opacity:1}
 /* ===== v12: 메뉴 박스 크기 축소 ===== */
 .hero-glass{max-width:min(400px,100%);padding:18px 22px 8px}
 .hero-glass::after{left:22px;right:22px}
-.hero h1{font-size:clamp(24px,2.3vw,34px)}
+.hero :is(h1,.h2t){font-size:clamp(24px,2.3vw,34px)}
 .hmenu{margin-top:10px}
 .hm-k{font-size:10.5px;letter-spacing:.3em}
 .hm-row{gap:9px;padding:7px 2px}
@@ -838,14 +838,14 @@ body.past .orbit:hover,body.past .orbit:focus-visible{opacity:1}
 .hm-sl-v{height:220px}.hm-ar{top:110px}
 @media (max-height:820px) and (min-width:901px){
   .hero-glass{padding:14px 20px 6px}.hero-glass::after{left:20px;right:20px}
-  .hero h1{font-size:clamp(23px,2.2vw,30px)}
+  .hero :is(h1,.h2t){font-size:clamp(23px,2.2vw,30px)}
   .hm-row{padding:5px 2px}.hm-t{font-size:16px}
   .hm-sl-v{height:185px}.hm-ar{top:92px}
 }
 @media (max-width:900px){
   .hero-glass{display:inline-block;width:min(300px,78vw);padding:14px 14px 6px}
   .hero-glass::after{left:14px;right:14px}
-  .hero h1{font-size:23px}
+  .hero :is(h1,.h2t){font-size:23px}
   .hm-k{font-size:10px;letter-spacing:.2em;gap:8px}
   .hm-row{gap:8px;padding:8px 0}
   .hm-t{font-size:16px}
@@ -856,37 +856,37 @@ body.past .orbit:hover,body.past .orbit:focus-visible{opacity:1}
 /* 모바일: 메뉴 박스를 화면 가운데쯤으로 내림 (메뉴를 펼치면 위로 올라가 화면 안에 들어오게) */
 @media (max-width:900px){
   .hero .in{justify-content:flex-start;padding-top:max(96px,calc(50vh - 170px));padding-top:max(96px,calc(50svh - 170px));transition:padding-top .55s var(--ease)}
-  body.hm-open .hero .in{padding-top:96px}
+  body.hm-open .hero.hm-on .in{padding-top:96px}
 }
 /* 첫 화면 제목: 도심 속 호텔 by VL르웨스트 */
-.hero h1 .by{font-size:.62em;letter-spacing:.02em;margin-top:.25em}
-.hero h1 .by i{font-family:var(--lat);font-style:italic;font-weight:400;color:#ecd9ad;margin-right:.18em}
+.hero :is(h1,.h2t) .by{font-size:.62em;letter-spacing:.02em;margin-top:.25em}
+.hero :is(h1,.h2t) .by i{font-family:var(--lat);font-style:italic;font-weight:400;color:#ecd9ad;margin-right:.18em}
 /* 제목 한 줄로: 도심 속 호텔 by VL르웨스트 */
-.hero h1{white-space:nowrap;font-size:clamp(22px,2vw,28px)}
-.hero h1 i.by{font-family:var(--lat);font-style:italic;font-weight:400;font-size:.82em;color:#ecd9ad;margin:0 .08em}
-@media (max-width:900px){.hero h1{font-size:20px}}
+.hero :is(h1,.h2t){white-space:nowrap;font-size:clamp(22px,2vw,28px)}
+.hero :is(h1,.h2t) i.by{font-family:var(--lat);font-style:italic;font-weight:400;font-size:.82em;color:#ecd9ad;margin:0 .08em}
+@media (max-width:900px){.hero :is(h1,.h2t){font-size:20px}}
 /* 제목 글꼴: 세련된 가는 고딕 + 넓은 자간, 'by'만 우아한 이탤릭 */
-.hero h1{font-family:"Noto Sans KR",var(--sans);font-weight:200;letter-spacing:.06em}
-.hero h1 em{font-family:"Noto Sans KR",var(--sans);font-style:normal;font-weight:500;letter-spacing:.06em;color:#f1dcaa}
-.hero h1 i.by{font-size:1em;letter-spacing:0;margin:0 .14em 0 .1em}
+.hero :is(h1,.h2t){font-family:"Noto Sans KR",var(--sans);font-weight:200;letter-spacing:.06em}
+.hero :is(h1,.h2t) em{font-family:"Noto Sans KR",var(--sans);font-style:normal;font-weight:500;letter-spacing:.06em;color:#f1dcaa}
+.hero :is(h1,.h2t) i.by{font-size:1em;letter-spacing:0;margin:0 .14em 0 .1em}
 /* 제목: 같은 글꼴, 두께는 조금 두껍게 · 자간은 촘촘하게 */
-.hero h1{font-weight:400;letter-spacing:.01em}
-.hero h1 em{font-weight:600;letter-spacing:.01em}
+.hero :is(h1,.h2t){font-weight:400;letter-spacing:.01em}
+.hero :is(h1,.h2t) em{font-weight:600;letter-spacing:.01em}
 /* 제목 글꼴을 메뉴 글씨(주간 식단표 등)와 같은 명조체로 */
-.hero h1,.hero h1 em{font-family:var(--ser);font-weight:500;letter-spacing:-.01em}
-.hero h1 em{font-style:normal}
+.hero :is(h1,.h2t),.hero :is(h1,.h2t) em{font-family:var(--ser);font-weight:500;letter-spacing:-.01em}
+.hero :is(h1,.h2t) em{font-style:normal}
 /* 제목 by VL르웨스트 가운데 정렬 */
-.hero h1{text-align:center}
+.hero :is(h1,.h2t){text-align:center}
 /* PC도 모바일과 같은 배치: 메뉴 박스를 화면 세로 가운데쯤, 메뉴를 펼치면 위로 올라감 */
 @media (min-width:901px){
   .hero .in{justify-content:flex-start;padding:max(96px,calc(50vh - 160px)) 0 0;transition:padding-top .55s var(--ease)}
-  body.hm-open .hero .in{padding-top:88px}
+  body.hm-open .hero.hm-on .in{padding-top:88px}
 }
 /* PC만: 큰 화면에 맞게 메뉴 박스를 조금 키움 (낮은 노트북 화면은 살짝만) */
 @media (min-width:901px){
   .hero-glass{max-width:min(440px,100%);padding:26px 32px 12px}
   .hero-glass::after{left:32px;right:32px}
-  .hero h1{font-size:clamp(28px,2.4vw,36px)}
+  .hero :is(h1,.h2t){font-size:clamp(28px,2.4vw,36px)}
   .hmenu{margin-top:14px}
   .hm-k{font-size:11.5px}
   .hm-row{gap:12px;padding:10px 2px}
@@ -898,21 +898,21 @@ body.past .orbit:hover,body.past .orbit:focus-visible{opacity:1}
   .hm-d li{font-size:15.5px}
   .hm-sl-v{height:240px}.hm-ar{top:120px}
   .hero .in{padding-top:max(96px,calc(50vh - 190px))}
-  body.hm-open .hero .in{padding-top:88px}
+  body.hm-open .hero.hm-on .in{padding-top:88px}
 }
 @media (min-width:901px) and (max-height:820px){
   .hero-glass{max-width:min(410px,100%);padding:18px 26px 8px}
   .hero-glass::after{left:26px;right:26px}
-  .hero h1{font-size:28px}
+  .hero :is(h1,.h2t){font-size:28px}
   .hm-row{padding:6px 2px}.hm-t{font-size:17.5px}
   .hm-sl-v{height:185px}.hm-ar{top:92px}
   .hero .in{padding-top:max(88px,calc(50vh - 165px))}
-  body.hm-open .hero .in{padding-top:80px}
+  body.hm-open .hero.hm-on .in{padding-top:80px}
 }
 /* ===== v13: 투명 박스 제거 + 글씨 크게·또렷하게 + 점선 짧게 ===== */
 .hero-glass{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
 .hero-glass::after{display:none}
-.hero h1{font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.65)}
+.hero :is(h1,.h2t){font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.65)}
 .hm-k{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.6)}
 .hm-t{font-weight:600}
 .hm-no,.hm-en{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.7)}
@@ -925,7 +925,7 @@ body.past .orbit:hover,body.past .orbit:focus-visible{opacity:1}
 .hm-d li{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.7)}
 @media (min-width:901px){
   .hero-glass{max-width:min(470px,100%)}
-  .hero h1{font-size:clamp(32px,2.8vw,42px)}
+  .hero :is(h1,.h2t){font-size:clamp(32px,2.8vw,42px)}
   .hm-k{font-size:12.5px}
   .hm-row{padding:12px 2px}
   .hm-no{font-size:17px;width:28px}
@@ -935,12 +935,12 @@ body.past .orbit:hover,body.past .orbit:focus-visible{opacity:1}
   .hm-d li{font-size:16.5px}
 }
 @media (min-width:901px) and (max-height:820px){
-  .hero h1{font-size:32px}
+  .hero :is(h1,.h2t){font-size:32px}
   .hm-row{padding:8px 2px}.hm-t{font-size:21px}
 }
 @media (max-width:900px){
   .hero-glass{width:auto;max-width:calc(100vw - 40px);padding:0}
-  .hero h1{font-size:28px}
+  .hero :is(h1,.h2t){font-size:28px}
   .hmenu{margin-top:12px}
   .hm-k{font-size:11.5px;letter-spacing:.24em}
   .hm-row{gap:10px;padding:12px 0}
@@ -988,7 +988,7 @@ body.past .orbit.o2{bottom:243px}
 /* ===== v17: 모바일 박스 — 화면 아래쪽(하단 띠 위), 우측 버튼 앞까지 폭, 영문·간격 축소 ===== */
 @media (max-width:900px){
   .hero .in{padding-top:max(96px,calc(100vh - 390px));padding-top:max(96px,calc(100svh - 390px))}
-  body.hm-open .hero .in{padding-top:88px}
+  body.hm-open .hero.hm-on .in{padding-top:88px}
   .hero-glass{width:calc(100vw - 112px);max-width:300px;padding:12px 12px 4px}
   .hmenu{margin-top:6px}
   .hm-k{font-size:9.5px;letter-spacing:.2em;margin-bottom:2px}
@@ -998,7 +998,7 @@ body.past .orbit.o2{bottom:243px}
   .hm-en{font-size:11px;letter-spacing:0}
   .hm-ic{width:12px;height:12px}.hm-ic::before,.hm-ic::after{width:12px}
   .hm-d ul{padding-left:25px}.hm-go{margin-left:25px}.hm-sl{margin-left:25px}
-  body.hm-open .hero-glass{width:calc(100vw - 40px);max-width:none}
+  body.hm-open .hm-on .hero-glass{width:calc(100vw - 40px);max-width:none}
 }
 /* 모바일 박스 살짝 위로, 왼쪽으로 (우측 버튼과 선 간격 확보) */
 @media (max-width:900px){
@@ -1130,8 +1130,8 @@ body.past .orbit.o2{bottom:243px}
 }
 /* v28 보완: 모바일 — 메뉴를 펼치면 첫 화면이 내용만큼 늘어나 큰 표와 아래 메뉴가 잘리지 않음 */
 @media (max-width:900px){
-  body.hm-open .hero{height:auto;min-height:100vh;min-height:100svh}
-  body.hm-open .hero .in{position:relative;inset:auto;min-height:100vh;min-height:100svh;padding-bottom:72px}
+  body.hm-open .hero.hm-on{height:auto;min-height:100vh;min-height:100svh}
+  body.hm-open .hero.hm-on .in{position:relative;inset:auto;min-height:100vh;min-height:100svh;padding-bottom:72px}
   #hm1 .hm-sl-v,#hm2 .hm-sl-v{height:auto!important;aspect-ratio:4/5;min-height:0}
 }
 @media (max-width:900px){#hm2 .hm-ar{width:28px;height:48px;margin-top:-24px;background:rgba(26,23,20,.4)}#hm2 .hm-ar.pv{left:2px}#hm2 .hm-ar.nx{right:2px}}
@@ -1310,3 +1310,35 @@ body.past .orbit.o2{bottom:calc(134px + env(safe-area-inset-bottom))}
   .head::before{top:-18px}
   #calc .calc-head{margin-bottom:22px}
 }
+/* ===== v36: 2페이지 '살아 볼 공간' — 첫 화면과 같은 글 박스·메뉴, 배경은 중정 정원 사진, 아래 숫자 띠 ===== */
+.hero2 .poster{position:absolute;inset:0;transform:scale(1.04);transition:transform 12s linear}
+.hero2.hm-on .poster{transform:scale(1.1)}
+/* 사진은 그대로 보이게 (문서 이미지용 진하게 필터 빼고, 꽉 차게) */
+.hero2 .hm-sl-v{background:#14110e;border-color:rgba(226,191,120,.45);isolation:isolate}
+.hero2 .hm-sl-v img{object-fit:cover;filter:none!important}
+.hero2 .hm-sl-v::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;padding:2px;
+  background:conic-gradient(from var(--ang),rgba(226,191,120,0) 0 55%,rgba(226,191,120,.55) 66%,#f3dca4 74%,rgba(226,191,120,.55) 82%,rgba(226,191,120,0) 92% 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4s linear infinite}
+.hero2 .vpanel .hm-sl-v{background:#14110e}
+.hero2 .vpanel .hm-sl-v img{filter:none!important}
+@media (max-width:900px){.hero2 .hm-sl-v{height:auto!important;aspect-ratio:4/3;min-height:0}.hero2 .hm-ar{top:50%!important;margin-top:-20px}}
+@media (prefers-reduced-motion:reduce){.hero2 .poster{transition:none;transform:none}.hero2 .hm-sl-v::after{animation:none;background:rgba(226,191,120,.6)}}
+/* 아래 숫자 띠 (첫 화면 아래 글자 띠와 같은 높이·바탕) */
+.figbar{position:absolute;z-index:5;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,64px);background:rgba(12,11,10,.55);border-top:1px solid rgba(244,238,227,.16);color:#ddd3c3;font-size:16px;white-space:nowrap}
+.figbar div{display:flex;align-items:baseline;gap:6px}
+.figbar b{font-family:var(--lat);font-weight:500;font-size:28px;color:#fff;line-height:1}
+.figbar sup{font-size:14px;color:#ecd9ad;vertical-align:baseline;margin-right:4px}
+@media (max-width:900px){
+  .figbar{height:54px;gap:0;justify-content:space-around;font-size:12px;padding:0 6px}
+  .figbar div{flex-direction:column;align-items:center;gap:0;line-height:1.25}
+  .figbar b{font-size:19px}.figbar sup{font-size:11px;margin:0}
+  .figbar div{display:grid;grid-template-columns:auto auto;column-gap:2px;align-items:baseline;justify-items:center}
+  .figbar span{grid-column:1/3;font-size:11.5px;color:#cfc4b2}
+}
+body.hm-open .hero2.hm-on .figbar{position:absolute}
+/* 2페이지 박스 폭은 첫 화면처럼 제목·메뉴 줄로만 정해지게 (펼친 내용은 그 폭 안에서 줄바꿈) */
+.hero2 .hm-d>div{width:0;min-width:100%}
+.hero2 .poster{filter:brightness(.82)}
+.hero2 .hero-glass{width:var(--w,auto);max-width:100%}
+@media (min-width:901px){body.hm-open .hero2.hm-on .in{padding-top:100px}.hero2 .vpanel{top:100px}}
+@media (max-width:900px){.figbar{padding-right:88px}.figbar b{font-size:18px}.figbar span{font-size:11px}}

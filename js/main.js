@@ -65,8 +65,8 @@ window.VLG=(function(){
   var hmRows=$$('.hm-row');
   function hmSet(b,o){var d=$('#'+b.getAttribute('aria-controls'));b.setAttribute('aria-expanded',o);b.parentNode.classList.toggle('open',o);
     d.setAttribute('aria-hidden',!o);$$('a,button',d).forEach(function(x){x.tabIndex=o?0:-1})}
-  hmRows.forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';hmRows.forEach(function(x){hmSet(x,false)});hmSet(b,o);document.body.classList.toggle('hm-open',o);if(o)VLG.open('hm');else VLG.release()})});
-  VLG.reg('hm',function(){return body.classList.contains('hm-open')},function(){var r=$('.hm-row[aria-expanded="true"]');if(r)r.click();else body.classList.remove('hm-open')});
+  hmRows.forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';hmRows.forEach(function(x){hmSet(x,false)});hmSet(b,o);document.body.classList.toggle('hm-open',o);$$('.hero').forEach(function(h){h.classList.toggle('hm-on',o&&h.contains(b))});var hh=b.closest('.hero');if(o&&hh&&hh.id!=='top'){var ty=hh.getBoundingClientRect().top+window.scrollY;if(Math.abs(ty-window.scrollY)>2)window.scrollTo({top:ty,behavior:reduce?'auto':'smooth'})}if(o)VLG.open('hm');else VLG.release()})});
+  VLG.reg('hm',function(){return body.classList.contains('hm-open')},function(){var r=$('.hm-row[aria-expanded="true"]');if(r)r.click();else{body.classList.remove('hm-open');$$('.hero').forEach(function(h){h.classList.remove('hm-on')})}});
   // 식단표·프로그램은 본문의 사진 확대 창으로 바로 열기
   $$('.hm-sl').forEach(function(s){var im=$$('.hm-sl-v img',s),k=0,c=$('.hm-sl-c b',s);if(im.length<2)return;
     function go(n,dir){if(n===k)return;var a=im[k],b=im[n];s.dataset.dir=dir;a.classList.remove('on');a.classList.add(dir>0?'outl':'outr');b.classList.remove('outl','outr');b.classList.add('on');
@@ -243,7 +243,7 @@ window.VLG=(function(){
     // 위쪽 고정 머리글 아래에 섹션 첫 줄이 딱 맞게
     var off=hd?hd.offsetHeight:0,h=window.innerHeight-off,y=window.scrollY,top=null;
     if(y<4||y+window.innerHeight>=document.documentElement.scrollHeight-4)return;
-    for(var i=0;i<secs.length;i++){var t=secs[i].getBoundingClientRect().top-off;if(t>6&&t<h-6){top=t;break}}
+    for(var i=0;i<secs.length;i++){var t=secs[i].getBoundingClientRect().top-(secs[i].classList.contains('hero')?0:off);if(t>6&&t<h-6){top=t;break}}
     if(top===null)return;
     // 다음 섹션이 화면 절반 이상 올라왔을 때만 그 섹션 맨 위로 맞춤 (덜 올라왔으면 읽는 중이므로 그대로)
     if(top<=h*.5){glide(y+top,Math.min(620,260+top*.9))}
@@ -324,27 +324,34 @@ window.VLG=(function(){
   window.addEventListener('resize',place);
 })();
 
-/* PC: 식단표·프로그램표를 박스 오른쪽에 크게 (이미지 요소를 옮겨서 확대 보기·화살표 그대로 사용) */
+/* PC: 메뉴 이미지를 박스 오른쪽에 크게 (이미지 요소를 옮겨서 확대 보기·화살표 그대로 사용) — 첫 화면·2페이지 각각 */
 (function(){
-  var vp=document.querySelector('.vpanel'),glass=document.querySelector('.hero-glass'),hero=document.querySelector('.hero');
-  if(!vp||!glass||!hero)return;
-  var mq=window.matchMedia('(min-width:901px)'),moved=null,home=null,KEYS=['hm1','hm2','hm3'];
-  function back(){if(moved&&home){home.appendChild(moved)}moved=null;home=null;vp.classList.remove('on');var bn=document.querySelector('.vbanner');if(bn){bn.style.height='';bn.style.width=''}if(window.__vbPlace)window.__vbPlace()}
+  if(!document.querySelector('.vpanel'))return;
+  var mq=window.matchMedia('(min-width:901px)'),moved=null,home=null,cvp=null,KEYS=['hm1','hm2','hm3','hm5','hm6','hm7','hm8'];
+  function back(){if(moved&&home){home.appendChild(moved)}moved=null;home=null;if(cvp)cvp.classList.remove('on');cvp=null;var bn=document.querySelector('.vbanner');if(bn){bn.style.height='';bn.style.width=''}if(window.__vbPlace)window.__vbPlace()}
   function lay(){
-    if(!moved)return;
+    if(!moved||!cvp)return;
+    var hero=cvp.parentNode,glass=hero.querySelector('.hero-glass');
     var g=glass.getBoundingClientRect(),h=hero.getBoundingClientRect(),left=g.right-h.left+28;
     var avail=window.innerWidth-(g.right+28)-24;
+    if(hero.classList.contains('hero2')){
+      // 2페이지: 가로 사진이라 4:3 가로형
+      var wd=Math.floor(Math.min(860,avail-4,(window.innerHeight-170)*4/3));
+      cvp.style.left=Math.round(left)+'px';cvp.style.width=wd+'px';cvp.style.height=Math.round(wd*.75)+'px';return}
     var bn=document.querySelector('.vbanner'),wide=moved.getAttribute('data-k')==='hm3',ht,bw;
     if(wide){bw=Math.min(640,Math.max(260,avail-20-448));ht=Math.floor(Math.min(560,window.innerHeight-170,(avail-20-bw)/.8))}
     else{ht=Math.floor(Math.min(560,window.innerHeight-170,(avail-20)/1.3625))}
-    vp.style.left=Math.round(left)+'px';vp.style.width=Math.round(ht*.8)+'px';vp.style.height=ht+'px';
+    cvp.style.left=Math.round(left)+'px';cvp.style.width=Math.round(ht*.8)+'px';cvp.style.height=ht+'px';
     if(bn){if(wide){bn.style.width=bw+'px';bn.style.height=Math.round(bw*9/16)+'px'}else{bn.style.width='';bn.style.height=ht+'px'}}
   }
   function sync(){
     var k=null;KEYS.forEach(function(c){var r=document.querySelector('[aria-controls="'+c+'"]');if(r&&r.getAttribute('aria-expanded')==='true')k=c});
     if(!mq.matches||!k){back();return}
+    var hero=document.querySelector('[aria-controls="'+k+'"]').closest('.hero'),vp=hero&&hero.querySelector('.vpanel');
+    if(!vp){back();return}
     var sl=document.querySelector('#'+k+' .hm-sl')||vp.querySelector('.hm-sl[data-k="'+k+'"]');
     if(moved&&moved!==sl)back();
+    cvp=vp;
     if(!moved&&sl){home=sl.parentNode;sl.setAttribute('data-k',k);vp.appendChild(sl);moved=sl}
     vp.classList.add('on');lay();if(window.__vbPlace)window.__vbPlace();
   }
@@ -362,4 +369,11 @@ window.VLG=(function(){
     c.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
       setTimeout(function(){var n=c.querySelector('#cWellN');if(n&&!n.hidden&&b.parentNode.id==='cWell')return;set(c,false)},350)})});
   });
+})();
+
+/* 2페이지 글 박스 폭 = 첫 화면 글 박스 폭 (크기·위치를 똑같이) */
+(function(){
+  var a=document.querySelector('#top .hero-glass'),b=document.querySelector('.hero2 .hero-glass');if(!a||!b)return;
+  function fit(){if(document.getElementById('top').classList.contains('hm-on'))return;b.style.setProperty('--w',a.offsetWidth+'px')}
+  fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
