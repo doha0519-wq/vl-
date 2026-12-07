@@ -1,19 +1,24 @@
 // VL르웨스트 안내 — 인트로·히어로 필름 위치 자막·실제 비용 계산기·갤러리·탭·모션·글자 크기
 window.VLG=(function(){
-  var on=false,ign=0,L=[];
+  // 열린 창마다 뒤로가기 한 칸 (열 때 손가락으로 누른 순간에만 기록 → 크롬이 건너뛰지 않음)
+  var S=[],ign=0,L={};
   try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
-  function any(){for(var i=0;i<L.length;i++)if(L[i].is())return true;return false}
-  function open(){if(on)return;try{history.pushState({vlg:1},'');on=true}catch(e){}}
-  function release(){setTimeout(function(){if(on&&!any()){on=false;ign++;history.back()}},0)}
+  function is(id){return !!(L[id]&&L[id].is())}
+  function open(id){if(S.indexOf(id)>-1)return;try{history.pushState({vlg:id},'');S.push(id)}catch(e){}}
+  function prune(){var n=0;while(S.length&&!is(S[S.length-1])){S.pop();n++}if(n){ign++;history.go(-n)}}
+  function release(){setTimeout(prune,0)}
   window.addEventListener('popstate',function(){
     if(ign>0){ign--;return}
-    if(!on)return;on=false;
-    for(var i=0;i<L.length;i++){if(L[i].is()){L[i].close();break}}
-    setTimeout(function(){if(any())open()},0);
+    if(!S.length)return;
+    var id=S.pop(),k=0;
+    while(!is(id)&&S.length){id=S.pop();k++}
+    if(k){ign++;history.go(-k)}
+    if(is(id))L[id].close();
+    setTimeout(function(){if(!ign)prune()},0);
   });
   // 뒤로·앞으로 가기로 페이지가 되살아날 때 화면이 잠겨 멈춘 것처럼 보이지 않게 정리
-  window.addEventListener('pageshow',function(e){if(e.persisted){document.body.style.overflow='';var v=document.querySelector('.veil');if(v)v.classList.remove('on');on=false;ign=0}});
-  return {open:open,release:release,reg:function(p,is,close){L.push({p:p,is:is,close:close});L.sort(function(a,b){return a.p-b.p})}};
+  window.addEventListener('pageshow',function(e){if(e.persisted){document.body.style.overflow='';var v=document.querySelector('.veil');if(v)v.classList.remove('on');S=[];ign=0}});
+  return {open:open,release:release,reg:function(id,is,close){L[id]={is:is,close:close}}};
 })();
 (function(){
   var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
@@ -34,8 +39,8 @@ window.VLG=(function(){
 
   // 전체 메뉴
   var nav=$('#nav'),mb=$('.menu-btn');
-  function navOpen(o){nav.classList.toggle('on',o);mb.setAttribute('aria-expanded',o);body.style.overflow=o?'hidden':'';if(o){$('a',nav).focus();VLG.open()}else VLG.release()}
-  VLG.reg(2,function(){return nav.classList.contains('on')},function(){navOpen(false)});
+  function navOpen(o){nav.classList.toggle('on',o);mb.setAttribute('aria-expanded',o);body.style.overflow=o?'hidden':'';if(o){$('a',nav).focus();VLG.open('nav')}else VLG.release()}
+  VLG.reg('nav',function(){return nav.classList.contains('on')},function(){navOpen(false)});
   mb.addEventListener('click',function(){navOpen(true)});
   $('.x',nav).addEventListener('click',function(){navOpen(false)});
   $$('a',nav).forEach(function(a){a.addEventListener('click',function(){navOpen(false)})});
@@ -60,8 +65,8 @@ window.VLG=(function(){
   var hmRows=$$('.hm-row');
   function hmSet(b,o){var d=$('#'+b.getAttribute('aria-controls'));b.setAttribute('aria-expanded',o);b.parentNode.classList.toggle('open',o);
     d.setAttribute('aria-hidden',!o);$$('a,button',d).forEach(function(x){x.tabIndex=o?0:-1})}
-  hmRows.forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';hmRows.forEach(function(x){hmSet(x,false)});hmSet(b,o);document.body.classList.toggle('hm-open',o);if(o)VLG.open();else VLG.release()})});
-  VLG.reg(4,function(){return body.classList.contains('hm-open')},function(){var r=$('.hm-row[aria-expanded="true"]');if(r)r.click();else body.classList.remove('hm-open')});
+  hmRows.forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';hmRows.forEach(function(x){hmSet(x,false)});hmSet(b,o);document.body.classList.toggle('hm-open',o);if(o)VLG.open('hm');else VLG.release()})});
+  VLG.reg('hm',function(){return body.classList.contains('hm-open')},function(){var r=$('.hm-row[aria-expanded="true"]');if(r)r.click();else body.classList.remove('hm-open')});
   // 식단표·프로그램은 본문의 사진 확대 창으로 바로 열기
   $$('.hm-sl').forEach(function(s){var im=$$('.hm-sl-v img',s),k=0,c=$('.hm-sl-c b',s);if(im.length<2)return;
     function go(n,dir){if(n===k)return;var a=im[k],b=im[n];s.dataset.dir=dir;a.classList.remove('on');a.classList.add(dir>0?'outl':'outr');b.classList.remove('outl','outr');b.classList.add('on');
@@ -159,10 +164,10 @@ window.VLG=(function(){
   function items(g){return $$('[data-full][data-g="'+g+'"]').filter(function(e){return !e.hidden})}
   function open(g,el){var a=items(g);list=a.map(function(e){return{full:e.dataset.full,cap:e.dataset.cap}});show(a.indexOf(el),true);lb.classList.add('on');body.style.overflow='hidden';$('.lb .x').focus();
     // 휴대폰 뒤로가기를 누르면 사이트를 나가지 않고 크게 보기만 닫히도록 기록을 하나 남김
-    VLG.open()}
+    VLG.open('lb')}
   function shutLb(){zr();lb.classList.remove('on');body.style.overflow=nav.classList.contains('on')?'hidden':''}
   function close(){shutLb();VLG.release()}
-  VLG.reg(1,function(){return lb.classList.contains('on')},shutLb);
+  VLG.reg('lb',function(){return lb.classList.contains('on')},shutLb);
   $$('[data-full]').forEach(function(el){el.addEventListener('click',function(){open(el.dataset.g,el)})});
   $('.lb .x').addEventListener('click',close);$('.lb .pv').addEventListener('click',function(){show(idx-1)});$('.lb .nx').addEventListener('click',function(){show(idx+1)});
   lb.addEventListener('click',function(e){if(e.target===lb)close()});
@@ -296,9 +301,11 @@ window.VLG=(function(){
   function open(k){
     if(f&&cur!==k)shut();
     cur=k;ID=VIDS[k].id;VM=!!VIDS[k].vm;bn.classList.toggle('wide',VM);bn.setAttribute('aria-label',VIDS[k].t);
-    place();bn.classList.add('on');VLG.open();
+    place();bn.classList.add('on');VLG.open('bn');
     if(!f){box.innerHTML='<iframe src="'+srcOf(ID)+'" title="'+VIDS[k].t+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';f=box.firstChild;loud=true;tries=0;label();
-      f.addEventListener('load',function(){
+      var fl=0,me=f;f.addEventListener('load',function(){
+        // 영상 창이 스스로 뒤로 이동하면(휴대폰 뒤로가기) 배너를 닫아 빈 화면·멈춤처럼 보이지 않게
+        if(++fl>1){if(f===me&&bn.classList.contains('on')){closed=true;shut()}return}
         try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'vb'}),'*')}catch(e){}
         cmd('playVideo');tm.push(setTimeout(function(){cmd('playVideo')},500));
         tm.push(setTimeout(function(){tries=1;wantSound()},900));
@@ -308,7 +315,7 @@ window.VLG=(function(){
     setTimeout(place,700);
   }
   function shut(){var was=bn.classList.contains('on');tm.forEach(clearTimeout);tm=[];bn.classList.remove('on');box.innerHTML='';f=null;st=-1;cur=null;if(was)VLG.release()}
-  VLG.reg(3,function(){return bn.classList.contains('on')},function(){closed=true;shut()});
+  VLG.reg('bn',function(){return bn.classList.contains('on')},function(){closed=true;shut()});
   function sync(){var k=null;Object.keys(VIDS).forEach(function(c){var r=document.querySelector('[aria-controls="'+c+'"]');if(r&&r.getAttribute('aria-expanded')==='true')k=c});
     if(k&&!closed)open(k);else shut();if(!k)closed=false}
   document.querySelectorAll('.hm-row').forEach(function(b){b.addEventListener('click',function(){closed=false;setTimeout(sync,0)})});
