@@ -518,11 +518,6 @@ body{touch-action:pan-y pinch-zoom}
 .suite .ph img{transition:transform 1.4s var(--ease),filter 1s}
 .suite:hover .ph img{filter:saturate(1.1) brightness(1.04)}
 
-/* 인앱 브라우저 안내 */
-.inapp{position:fixed;left:12px;right:12px;top:12px;z-index:500;background:rgba(26,23,20,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ivory);padding:16px 18px;border:1px solid rgba(207,178,130,.5);font-size:16px;line-height:1.6;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.inapp p{margin:0;flex:1 1 200px}
-.inapp a,.inapp button{background:var(--ch);color:var(--ink);border:0;padding:10px 16px;font-size:16px;text-decoration:none;cursor:pointer;min-height:48px}
-.inapp .no{background:none;color:#b9ad9c;border:1px solid rgba(244,238,227,.25)}
 
 @media (prefers-reduced-motion:reduce){.veil{display:none}.gl::after{animation:none!important}}
 

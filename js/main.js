@@ -223,23 +223,6 @@
   }
   window.addEventListener('scroll',function(){if(moving||touching)return;queueSnap(touchDev?320:220)},{passive:true});
 
-  // ===== 인앱 브라우저(카카오톡·네이버·인스타 등)에서 열면 크롬으로 열기 =====
-  (function(){
-    if(location.protocol==='file:')return;
-    var ua=navigator.userAgent,url=location.href.replace(/[?&]inapp=1/,'');
-    var android=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua);
-    var inapp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps|everytimeApp|BAND\/|; wv\)/i.test(ua);
-    var chrome=/Chrome\/\d+/.test(ua)&&!/SamsungBrowser|EdgA|OPR|Whale|MiuiBrowser|YaBrowser|; wv\)/i.test(ua)&&!inapp;
-    var tried=false;try{tried=sessionStorage.getItem('vl-chrome')==='1'}catch(e){}
-    if(/[?&]inapp=1/.test(location.search))tried=true;
-    if(/KAKAOTALK/i.test(ua)&&!tried){try{sessionStorage.setItem('vl-chrome','1')}catch(e){};location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url);return}
-    if(android&&!chrome&&!tried){try{sessionStorage.setItem('vl-chrome','1')}catch(e){}
-      var fb=url+(url.indexOf('?')<0?'?':'&')+'inapp=1';
-      location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(fb)+';end';return}
-    if(ios&&inapp){var d=document.createElement('div');d.className='inapp';d.setAttribute('role','dialog');
-      d.innerHTML='<p>앱 안의 브라우저에서는 화면이 밀리거나 영상이 멈출 수 있어요. <b>크롬</b>으로 열면 더 편하게 보실 수 있습니다.</p><a href="'+url.replace(/^https:\/\//,'googlechromes://').replace(/^http:\/\//,'googlechrome://')+'">크롬으로 열기</a><button type="button" class="cp">주소 복사</button><button type="button" class="no">그냥 보기</button>';
-      body.appendChild(d);$('.cp',d).onclick=function(){try{navigator.clipboard.writeText(url);this.textContent='복사됨'}catch(e){}};$('.no',d).onclick=function(){d.remove()}}
-  })();
 
   // 식단표·프로그램표: 화면 가운데로 올수록 커지는 스크롤 확대
   var zs=$$('.board img[data-full]');
