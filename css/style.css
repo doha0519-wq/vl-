@@ -858,3 +858,6 @@ body.past .orbit:hover,body.past .orbit:focus-visible{opacity:1}
   .hero .in{justify-content:flex-start;padding-top:max(96px,calc(50vh - 170px));padding-top:max(96px,calc(50svh - 170px));transition:padding-top .55s var(--ease)}
   body.hm-open .hero .in{padding-top:96px}
 }
+/* 첫 화면 제목: 도심 속 호텔 by VL르웨스트 */
+.hero h1 .by{font-size:.62em;letter-spacing:.02em;margin-top:.25em}
+.hero h1 .by i{font-family:var(--lat);font-style:italic;font-weight:400;color:#ecd9ad;margin-right:.18em}
