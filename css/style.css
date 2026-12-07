@@ -800,9 +800,7 @@ body.ready .orbit{opacity:1;transform:none}
 .lb.zoomed .zhint{opacity:0}
 @media (prefers-reduced-motion:reduce){.brand b{animation:none}.board img[data-full]{transform:none!important}}
 
-/* ===== v11: 배지 2개를 작은 고정 버튼으로 + 글라스 더 투명·테두리 두껍게 + 모바일 세로로 긴 메뉴 박스 ===== */
-/* 메뉴 박스: 살짝 더 투명, 테두리는 조금 더 두껍게 */
-.hero-glass{background:linear-gradient(135deg,rgba(24,21,18,.05),rgba(24,21,18,0));border-width:2px;border-color:rgba(255,255,255,.2);border-top-color:rgba(230,213,179,.62)}
+/* ===== v11: 배지 2개를 작은 고정 버튼으로 ===== */
 /* 입주 비용 · 관심고객 등록: 화면에 고정, 조금 작게 */
 .orbit{position:fixed;z-index:84;right:24px;bottom:92px;width:112px;height:112px}
 .orbit.o2{bottom:216px}
@@ -821,32 +819,6 @@ body.past .orbit:hover,body.past .orbit:focus-visible{opacity:1}
   body.past .orbit{bottom:193px}
   body.past .orbit.o2{bottom:285px}
   body.past .orbit:active{opacity:1}
-  /* 메뉴 박스: 왼쪽에 좁고 세로로 길게 (오른쪽은 배지 자리) */
-  .hero-glass{width:min(66vw,262px);display:flex;flex-direction:column;
-    min-height:calc(100vh - 96px - 84px);min-height:calc(100svh - 96px - 84px);padding:18px 14px 8px}
-  .hero-glass::after{left:14px;right:14px}
-  .hero h1{font-size:25px;line-height:1.35}
-  .hmenu{flex:1;display:flex;flex-direction:column;margin-top:14px}
-  .hm-k{font-size:10.5px;letter-spacing:.2em;gap:8px}
-  .hmenu ol{flex:1;display:flex;flex-direction:column;justify-content:space-around}
-  .hm-row{gap:8px;padding:14px 0}
-  .hm-no{width:20px;font-size:14px}
-  .hm-t{font-size:17.5px}
-  .hm-en{display:none}
-  .hm-dot{min-width:8px}
-  .hm-d ul{padding-left:22px}.hm-go{margin-left:22px}
-  .hm-sl{padding:0 28px}.hm-sl-v{height:230px}.hm-ar{top:115px;width:26px}
-  .hm-sl-c em{display:block;margin-top:2px}
 }
-@media (max-width:900px) and (max-height:700px){.hm-row{padding:11px 0}.hm-sl-v{height:190px}.hm-ar{top:95px}}
-@media (max-width:900px){
-  /* 메뉴를 펼쳤을 때는 박스를 내용 높이에 맞추고 간격을 줄여 화면 안에 들어오게 */
-  body.hm-open .hero-glass{min-height:0}
-  body.hm-open .hmenu ol{justify-content:flex-start}
-  body.hm-open .hm-row{padding:9px 0}
-  .hm-sl-c em{display:inline;margin:0}
-  body.hm-open .hm-sl-v{height:175px}body.hm-open .hm-ar{top:87px}
-}
-@media (max-width:900px) and (max-height:700px){body.hm-open .hm-sl-v{height:160px}body.hm-open .hm-ar{top:80px}body.hm-open .hm-row{padding:7px 0}}
 /* 하단 고정 바: 전화 상담 삭제, 상담 신청 한 칸으로 */
 @media (max-width:900px){.dock{grid-template-columns:1fr}.dock a{background:var(--ch);color:var(--ink);font-weight:600}}
