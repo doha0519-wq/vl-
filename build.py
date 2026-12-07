@@ -29,8 +29,10 @@ UNIT = [
     ("vl-lewest-23", "드레스룸 (워크인 옷장)"), ("vl-lewest-25", "서재·취미방 (유리 슬라이딩 도어)"), ("vl-lewest-26", "주방 팬트리와 빌트인 냉장고"),
     ("vl-lewest-27", "욕실 (넓은 샤워 부스·안전 손잡이)"), ("vl-lewest-28", "현관 수납장"), ("vl-lewest-29", "세탁기 빌트인 아일랜드"),
 ]
-PROGRAM = [("1주", "12. 1 (화) ~ 12. 4 (금)"), ("2주", "12. 7 (월) ~ 12. 11 (금)"), ("3주", "12. 14 (월) ~ 12. 18 (금)"),
-           ("4주", "12. 21 (월) ~ 12. 25 (금)"), ("5주", "12. 28 (월) ~ 12. 31 (목)")]
+PROGRAM = [  # 출처: VL르웨스트 환영합니다.pdf 6·7쪽 (12월 프로그램 기준)
+    ("정규 프로그램", "REGULAR · 매주 월~금", "regular", "매주 열리는 정규 프로그램"),
+    ("원데이 · 이벤트", "ONE-DAY · 공연 · 강연", "oneday", "원데이 클래스 · 특별 이벤트"),
+]
 VIDEOS = [  # 실버타운연구소 유튜브 (@SILVERTOWN00)
     ("lvn-it9Oo6M", "VL르웨스트 둘러보기 — 실버타운연구소"),
     ("Sagkwq1Jkek", "마곡 롯데 VL르웨스트 — 임대형 고급 시니어 레지던스"),
@@ -112,10 +114,10 @@ def suite(i, row):
 
 suites = '\n'.join(suite(i, r) for i, r in enumerate(TYPES))
 calc_data = [{"t": r[0].replace('타입', ''), "sz": r[1], "lo": man(r[3]), "hi": man(r[4]), "p1": man(r[5]), "p2": man(r[6])} for r in TYPES]
-tabs = ''.join(f'<button type="button" role="tab" id="tab{i}" aria-controls="pg{i}" aria-selected="{"true" if i == 0 else "false"}">{w}</button>' for i, (w, _) in enumerate(PROGRAM))
-panels = ''.join(f'<div class="tabpanel" role="tabpanel" id="pg{i}" aria-labelledby="tab{i}"{"" if i == 0 else " hidden"}><p class="period">DECEMBER · {w} · {p}</p>'
-                 f'<img src="img/full/program-vl-202612-w{i + 1}.jpg" alt="VL르웨스트 12월 프로그램 일정표 {w}" loading="lazy" data-g="prog" data-full="img/full/program-vl-202612-w{i + 1}.jpg" data-cap="12월 프로그램 {w} ({p})"></div>'
-                 for i, (w, p) in enumerate(PROGRAM))
+tabs = ''.join(f'<button type="button" role="tab" id="tab{i}" aria-controls="pg{i}" aria-selected="{"true" if i == 0 else "false"}">{w}</button>' for i, (w, *_) in enumerate(PROGRAM))
+panels = ''.join(f'<div class="tabpanel" role="tabpanel" id="pg{i}" aria-labelledby="tab{i}"{"" if i == 0 else " hidden"}><p class="period">DECEMBER · {p}</p>'
+                 f'<img src="img/full/program-vl-202612-{f}.jpg" alt="VL르웨스트 12월 {c}" loading="lazy" data-g="prog" data-full="img/full/program-vl-202612-{f}.jpg" data-cap="12월 {c}"></div>'
+                 for i, (w, p, f, c) in enumerate(PROGRAM))
 main_v = VIDEOS[0]
 vids = '\n'.join(f'<a class="vthumb" href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener" data-yt-swap="{v}" data-title="{E(t)}"><div class="t"><img src="img/yt/{v}.jpg" alt="{E(t)} 영상" loading="lazy" width="480" height="270"></div><span>{E(t)}</span></a>' for v, t in VIDEOS[1:])
 near = '\n'.join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in NEAR)

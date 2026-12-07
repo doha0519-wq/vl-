@@ -39,6 +39,21 @@
   if(rot.length>1&&!reduce){setInterval(function(){var o=rot[ri];o.classList.remove('on');o.classList.add('off');setTimeout(function(){o.classList.remove('off')},900);
     ri=(ri+1)%rot.length;rot[ri].classList.add('on')},3200)}
 
+  // 첫 화면 호텔식 메뉴: 누르면 세부 목록이 펼쳐짐 (한 번에 하나만)
+  var hmRows=$$('.hm-row');
+  function hmSet(b,o){var d=$('#'+b.getAttribute('aria-controls'));b.setAttribute('aria-expanded',o);b.parentNode.classList.toggle('open',o);
+    d.setAttribute('aria-hidden',!o);$$('a,button',d).forEach(function(x){x.tabIndex=o?0:-1})}
+  hmRows.forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';hmRows.forEach(function(x){hmSet(x,false)});hmSet(b,o);document.body.classList.toggle('hm-open',o)})});
+  // 식단표·프로그램은 본문의 사진 확대 창으로 바로 열기
+  $$('.hm-sl').forEach(function(s){var im=$$('.hm-sl-v img',s),k=0,c=$('.hm-sl-c b',s);
+    function go(n,dir){if(n===k)return;var a=im[k],b=im[n];s.dataset.dir=dir;a.classList.remove('on');a.classList.add(dir>0?'outl':'outr');b.classList.remove('outl','outr');b.classList.add('on');
+      setTimeout(function(){a.classList.remove('outl','outr')},650);k=n;c.textContent=String(k+1).padStart(2,'0')}
+    $('.hm-ar.pv',s).addEventListener('click',function(){go((k-1+im.length)%im.length,-1)});
+    $('.hm-ar.nx',s).addEventListener('click',function(){go((k+1)%im.length,1)});
+    var x0=0;s.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+    s.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go((k+(d<0?1:-1)+im.length)%im.length,d<0?1:-1)})});
+  $$('.hm-go[data-open]').forEach(function(b){b.addEventListener('click',function(){var t=$('[data-full][data-g="'+b.dataset.open+'"]');if(t)t.click()})});
+
   // 1인/2인 월 이용료 토글
   $$('.toggle button').forEach(function(b){b.addEventListener('click',function(){
     $$('.toggle button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
