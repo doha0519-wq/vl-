@@ -138,8 +138,13 @@
     function swap(){lbImg.onload=function(){lbImg.classList.remove('sw')};lbImg.src=it.full;lbImg.alt=it.cap;lbCap.textContent=it.cap;if(lbImg.complete)lbImg.classList.remove('sw')}
     clearTimeout(lbT);if(first||reduce){swap();return}lbImg.classList.add('sw');lbT=setTimeout(swap,260)}
   function items(g){return $$('[data-full][data-g="'+g+'"]').filter(function(e){return !e.hidden})}
-  function open(g,el){var a=items(g);list=a.map(function(e){return{full:e.dataset.full,cap:e.dataset.cap}});show(a.indexOf(el),true);lb.classList.add('on');body.style.overflow='hidden';$('.lb .x').focus()}
-  function close(){zr();lb.classList.remove('on');body.style.overflow=''}
+  function open(g,el){var a=items(g);list=a.map(function(e){return{full:e.dataset.full,cap:e.dataset.cap}});show(a.indexOf(el),true);lb.classList.add('on');body.style.overflow='hidden';$('.lb .x').focus();
+    // 휴대폰 뒤로가기를 누르면 사이트를 나가지 않고 크게 보기만 닫히도록 기록을 하나 남김
+    if(!lbHist){try{history.pushState({lb:1},'');lbHist=true}catch(e){}}}
+  var lbHist=false;
+  function shutLb(){zr();lb.classList.remove('on');body.style.overflow=''}
+  function close(){var h=lbHist;shutLb();if(h){lbHist=false;history.back()}}
+  window.addEventListener('popstate',function(){if(lbHist){lbHist=false;shutLb()}});
   $$('[data-full]').forEach(function(el){el.addEventListener('click',function(){open(el.dataset.g,el)})});
   $('.lb .x').addEventListener('click',close);$('.lb .pv').addEventListener('click',function(){show(idx-1)});$('.lb .nx').addEventListener('click',function(){show(idx+1)});
   lb.addEventListener('click',function(e){if(e.target===lb)close()});
