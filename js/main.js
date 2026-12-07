@@ -1,0 +1,209 @@
+// VL르웨스트 안내 — 인트로·히어로 필름 위치 자막·실제 비용 계산기·갤러리·탭·모션·글자 크기
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var body=document.body;
+
+  // 인트로 커튼 → 화면 열림
+  function ready(){body.classList.add('ready')}
+  if(reduce){ready()}else{setTimeout(ready,900)}
+
+  // 헤더: 스크롤하면 아이보리로
+  var hd=$('.hd'),dock=$('.dock'),fsz=$('.fsz'),hero=$('.hero');
+  var HH=hero.offsetHeight,tick=false,touchDev=window.matchMedia('(hover: none)').matches,hv=document.getElementById('heroVid');
+  function onScroll(){tick=false;var y=window.scrollY,h=HH;hd.classList.toggle('solid',y>h-120);dock.classList.toggle('on',y>h*.6);fsz.classList.toggle('on',y>h*.6);
+    if(!touchDev)par()}
+  // 스크롤 이벤트마다 계산하지 않고 화면 1프레임에 한 번만 → 끊김 방지
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+
+  // 전체 메뉴
+  var nav=$('#nav'),mb=$('.menu-btn');
+  function navOpen(o){nav.classList.toggle('on',o);mb.setAttribute('aria-expanded',o);body.style.overflow=o?'hidden':'';if(o)$('a',nav).focus()}
+  mb.addEventListener('click',function(){navOpen(true)});
+  $('.x',nav).addEventListener('click',function(){navOpen(false)});
+  $$('a',nav).forEach(function(a){a.addEventListener('click',function(){navOpen(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('on'))navOpen(false)});
+
+  // 히어로 필름 + 장면별 위치 자막
+  var v=$('#heroVid');
+  if(v){
+    // 시설 제공 영상을 자르지 않고 그대로 사용. 큰 화면은 4K, 그 외는 1080p
+    var big=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)>=2560&&window.innerWidth>=1100;
+    if(!reduce){v.src=big?'media/hero-4k.mp4':'media/hero-d.mp4';v.addEventListener('canplay',function(){v.play().catch(function(){})},{once:true});v.load()}
+    // 화면 밖이면 멈춰서 배터리 절약
+    if('IntersectionObserver' in window&&!reduce){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)v.play().catch(function(){});else v.pause()})}).observe(hero)}
+  }
+
+  // 첫 화면: 한 줄 문구가 아래에서 올라오며 바뀜
+  var rot=$$('#heroRot span'),ri=0;
+  if(rot.length>1&&!reduce){setInterval(function(){var o=rot[ri];o.classList.remove('on');o.classList.add('off');setTimeout(function(){o.classList.remove('off')},900);
+    ri=(ri+1)%rot.length;rot[ri].classList.add('on')},3200)}
+
+  // 1인/2인 월 이용료 토글
+  $$('.toggle button').forEach(function(b){b.addEventListener('click',function(){
+    $$('.toggle button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    var k=b.dataset.k; $$('[data-p1]').forEach(function(el){el.textContent=el.dataset[k]});
+    $$('.mlabel').forEach(function(el){el.textContent=k==='p1'?'월 이용료 1인':'월 이용료 2인'});
+  })});
+
+  // ===== 실제 비용 계산기 (단위: 만원) =====
+  var T=window.VL_TYPES||[],st={t:0,p:1,mand:1,well:0,wn:1};
+  // 세대별 난방·전기료 평균 범위(만원): 51 → 5~10, 79 → 10~20, 97 → 15~30. 103·149는 97타입 기준을 그대로 적용
+  var UTIL={'51':[5,10],'79':[10,20],'97':[15,30],'103':[15,30],'149':[15,30]};
+  var MEAL=1.5,MAND=30;
+  function wonF(m){ // 만원 단위 숫자 → "1억 2,345만 5,000원"
+    var w=Math.round(m*10000);if(w<=0)return '0원';var e=Math.floor(w/1e8),mn=Math.floor(w%1e8/1e4),r=w%1e4,s=[];
+    if(e)s.push(e+'억');if(mn)s.push(mn.toLocaleString('ko-KR')+'만');if(r)s.push(r.toLocaleString('ko-KR'));
+    return s.join(' ')+'원'}
+  function won(m){return wonF(Math.round(m))}
+  function num(id){var el=$('#'+id),x=Math.round(parseFloat(el.value));if(isNaN(x)||x<0)x=0;var mx=parseFloat(el.max);if(x>mx)x=mx;return x}
+  var ct=$('#cType');
+  if(ct&&T.length){
+    function sync(id,key){$$('#'+id+' button').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.v===st[key])})}
+    function seg(id,key,after){$$('#'+id+' button').forEach(function(b){b.addEventListener('click',function(){st[key]=+b.dataset.v;sync(id,key);if(after)after();calc()})})}
+    T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.innerHTML='<b>'+t.t+'</b>타입';b.setAttribute('aria-pressed',i===0);b.setAttribute('aria-label',t.t+'타입 (실사용 '+t.sz+')');
+      b.addEventListener('click',function(){st.t=i;$$('button',ct).forEach(function(x,j){x.setAttribute('aria-pressed',j===i)});calc()});ct.appendChild(b)});
+    seg('cPpl','p',function(){st.wn=st.p;sync('cWellN','wn')});seg('cMand','mand');seg('cWell','well');seg('cWellN','wn');
+    function put(id,txt){var el=$('#'+id);if(el)el.textContent=txt}
+    function calc(){
+      var t=T[st.t],p=st.p,D=Math.round((t.lo+t.hi)/2),base=p===1?t.p1:t.p2;
+      var meals=num('cMeal'),u=UTIL[t.t]||UTIL['97'],util=(u[0]+u[1])/2;
+      var wn=p===1?1:st.wn,wellY=st.well*wn,well=wellY/12;
+      var mandM=st.mand?0:MAND*MEAL*p,mealM=meals*MEAL,sum=base-mandM+mealM+well+util;
+      $('#cWellN').hidden=!(p===2&&st.well>0);
+      put('oDep',won(D));put('dLo',won(t.lo));put('dHi',won(t.hi));
+      put('oMand',st.mand?'월 '+MAND*p+'식 포함':'정지 · − '+won(mandM));
+      put('mealLbl',st.mand?'의무식 외 추가 식사':'드시는 식사 횟수');put('oMeal',meals?meals+'식 · '+wonF(mealM):'없음');
+      put('oWell',st.well?'연 '+won(wellY)+(wn>1?' ('+wn+'명)':''):'없음');
+      put('oUtil','월 약 '+wonF(util));
+      put('utilHint',(UTIL[t.t]&&+t.t<=97?t.t:'97')+'타입 평균 월 '+u[0]+'만 ~ '+u[1]+'만원의 중간값입니다. 세대별 실사용량대로 내기 때문에 계절·생활 습관에 따라 더 나오거나 덜 나올 수 있습니다.'+(+t.t>97?' 이 타입은 평균 자료가 없어 97타입 기준을 넣었으니, 실제로는 더 나올 수 있습니다.':''));
+      put('fType',t.t+'타입 · '+(p===1?'1인':'2인 (부부)'));
+      put('tMonth',(Math.round(sum*10)/10).toLocaleString('ko-KR'));
+      put('rBaseN','의무식 '+(p===1?'1인 30식':'2인 60식')+' 포함');put('rBase',won(base));
+      put('rMandN',MAND*p+'식 × 15,000원');put('rMand','− '+wonF(mandM));$('#liMand').hidden=!!st.mand;
+      put('rMealT',(st.mand?'추가 식사 ':'식사 ')+meals+'식 × 15,000원');put('rMeal',wonF(mealM));$('#liMeal').classList.toggle('zero',!meals);
+      put('rWellN',st.well?'1인 연 '+won(st.well)+' × '+wn+'명 ÷ 12':'이용 안 함');put('rWell',wonF(well));$('#liWell').classList.toggle('zero',!st.well);
+      put('rUtilN',u[0]+'만 ~ '+u[1]+'만원의 중간값');put('rUtil',wonF(util));
+      put('rSum',wonF(sum));
+      put('yNote',st.well?'웰니스 회원권 연 '+won(wellY)+' 포함':'');
+      put('y1',wonF(sum*12));put('y2',wonF(sum*24));put('y5',wonF(sum*60));
+      var s1=1000,s2=Math.max(0,Math.round(D*.1)-s1),s3=D-s1-s2;put('s1',won(s1));put('s2',won(s2));put('s3',won(s3));
+    }
+    $('#cMeal').addEventListener('input',calc);
+    $$('[data-step]').forEach(function(b){b.addEventListener('click',function(){var el=$('#'+b.dataset.step),x=(parseFloat(el.value)||0)+(+b.dataset.d);el.value=Math.max(0,Math.min(+el.max,x));calc()})});
+    calc();
+  }
+
+  // 사진 확대 (라이트박스)
+  var lb=$('.lb'), lbImg=$('.lb img'), lbCap=$('.lb p'), list=[], idx=0;
+  var lbT;
+  function show(i,first){idx=(i+list.length)%list.length;var it=list[idx];
+    $('.lb .cnt').textContent=String(idx+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');$('.lb .bar i').style.width=((idx+1)/list.length*100)+'%';
+    function swap(){lbImg.onload=function(){lbImg.classList.remove('sw')};lbImg.src=it.full;lbImg.alt=it.cap;lbCap.textContent=it.cap;if(lbImg.complete)lbImg.classList.remove('sw')}
+    clearTimeout(lbT);if(first||reduce){swap();return}lbImg.classList.add('sw');lbT=setTimeout(swap,260)}
+  function items(g){return $$('[data-full][data-g="'+g+'"]').filter(function(e){return !e.hidden})}
+  function open(g,el){var a=items(g);list=a.map(function(e){return{full:e.dataset.full,cap:e.dataset.cap}});show(a.indexOf(el),true);lb.classList.add('on');body.style.overflow='hidden';$('.lb .x').focus()}
+  function close(){lb.classList.remove('on');body.style.overflow=''}
+  $$('[data-full]').forEach(function(el){el.addEventListener('click',function(){open(el.dataset.g,el)})});
+  $('.lb .x').addEventListener('click',close);$('.lb .pv').addEventListener('click',function(){show(idx-1)});$('.lb .nx').addEventListener('click',function(){show(idx+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+  var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(idx+(d<0?1:-1))});
+
+  // 사진 더 보기
+  $$('[data-more]').forEach(function(b){b.addEventListener('click',function(){$$('[hidden]',$(b.dataset.more)).forEach(function(x,i){x.hidden=false;x.classList.add('pop');x.style.animationDelay=(i*.07)+'s'});b.parentNode.remove()})});
+
+  // 탭
+  $$('.tabs').forEach(function(t){var btns=$$('button',t);btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-selected',x===b);$('#'+x.getAttribute('aria-controls')).hidden=x!==b})})})});
+
+  // 영상: 그 자리에서 재생 / 목록 → 큰 화면
+  function embed(el,id,title){el.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="'+title+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'}
+  var mv=$('#mainv');
+  if(mv)mv.addEventListener('click',function(e){e.preventDefault();embed(mv,mv.dataset.yt,'VL르웨스트 소개 영상')});
+  $$('.vthumb[data-yt-swap]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();
+    embed(mv,a.dataset.ytSwap,a.dataset.title);$('#mainvt').textContent=a.dataset.title;$$('.vthumb').forEach(function(x){x.classList.toggle('on',x===a)});
+    mv.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})})});
+
+  // 패럴랙스 배경
+  var pars=$$('[data-par]');
+  // 주소창이 접혔다 펴질 때 높이가 바뀌어 화면이 밀리지 않도록, 가로 폭이 바뀔 때만 높이를 다시 잼
+  var VH=window.innerHeight,VW=window.innerWidth;
+  window.addEventListener('resize',function(){if(window.innerWidth!==VW){VW=window.innerWidth;VH=window.innerHeight;HH=hero.offsetHeight}});
+  function par(){if(reduce)return;var h=VH;pars.forEach(function(el){var r=el.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;var p=(r.top+r.height/2-h/2)/h;el.style.transform='translate3d(0,'+(p*-9)+'%,0)'})}
+
+  // 숫자 카운트 + 등장 모션
+  function count(el){var to=parseFloat(el.dataset.to),dec=(el.dataset.to.split('.')[1]||'').length,t0=null,dur=1600;
+    function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,4);el.textContent=(to*e).toLocaleString('ko-KR',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(p<1)requestAnimationFrame(f)}
+    if(reduce){return}requestAnimationFrame(f)}
+  var targets=$$('.rv,.reveal,.head');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');$$('[data-to]',e.target).forEach(count);io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    targets.forEach(function(el){io.observe(el)});
+  } else { targets.forEach(function(el){el.classList.add('in')}) }
+
+  // 글자 크게 (기억)
+  var root=document.documentElement;
+  try{if(localStorage.getItem('vl-big')==='1')root.classList.add('big')}catch(e){}
+  $$('.fsz button').forEach(function(b){b.addEventListener('click',function(){var on=b.dataset.s==='up';root.classList.toggle('big',on);try{localStorage.setItem('vl-big',on?'1':'0')}catch(e){}})});
+  // 쇼츠: 누르면 카드 안에서 바로 재생
+  $$('[data-short]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();a.classList.add('playing');
+    a.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+a.dataset.short+'?autoplay=1&rel=0&playsinline=1" title="VL르웨스트 쇼츠 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'})});
+
+  // ===== 부드러운 이동 (손가락·휠을 대면 즉시 멈춤 → 스크롤과 싸우지 않음) =====
+  var moving=false,gid=0;
+  function stopGlide(){gid++;moving=false}
+  function glide(to,dur){if(reduce)return;
+    var from=window.scrollY,d=to-from,t0=null,my=++gid;if(Math.abs(d)<2)return;moving=true;
+    (function f(t){if(my!==gid)return;if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);window.scrollTo(0,from+d*e);
+      if(p<1)requestAnimationFrame(f);else setTimeout(function(){if(my===gid)moving=false},80)})(performance.now())}
+  ['wheel','touchstart','mousedown','keydown'].forEach(function(ev){window.addEventListener(ev,stopGlide,{passive:true})});
+
+  // ===== 메뉴·버튼으로 섹션 이동할 때 장막 전환 효과 =====
+  var veil=$('.veil');
+  $$('a[href^="#"]').forEach(function(a){var id=a.getAttribute('href');if(id.length<2)return;a.addEventListener('click',function(e){var t=$(id);if(!t)return;e.preventDefault();
+    if(reduce){window.scrollTo(0,t.offsetTop);return}
+    veil.classList.add('on');setTimeout(function(){stopGlide();moving=true;window.scrollTo(0,id==='#top'?0:t.getBoundingClientRect().top+window.scrollY);
+      setTimeout(function(){veil.classList.remove('on');moving=false;history.replaceState(null,'',id)},140)},560)})});
+
+  // ===== 섹션 자동 고정 =====
+  // 스크롤이 멈췄을 때만 동작. 다음 섹션이 화면의 절반 이상 올라와 있으면 그 섹션 맨 위로 맞춤.
+  // 절반이 안 되면: 한 화면짜리 섹션(첫 화면·사진 띠·쇼츠)일 때만 되돌리고, 긴 섹션은 읽는 중이므로 건드리지 않음.
+  var secs=$$('main > section, .ft'),snapT,touching=false;
+  window.addEventListener('touchstart',function(){touching=true;clearTimeout(snapT)},{passive:true});
+  window.addEventListener('touchend',function(){touching=false;queueSnap(420)},{passive:true});
+  window.addEventListener('touchcancel',function(){touching=false},{passive:true});
+  function queueSnap(ms){clearTimeout(snapT);snapT=setTimeout(snap,ms||220)}
+  function snap(){
+    if(reduce||moving||touching||nav.classList.contains('on')||lb.classList.contains('on'))return;
+    var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
+    var h=window.innerHeight,y=window.scrollY,top=null,prev=null;
+    if(y<4||y+h>=document.documentElement.scrollHeight-4)return;
+    for(var i=0;i<secs.length;i++){var t=secs[i].getBoundingClientRect().top;if(t>6&&t<h-6){top=t;prev=secs[i-1];break}}
+    if(top===null)return;
+    // 절반 이상 넘어왔을 때만 다음 화면으로 맞춤. 덜 넘어왔으면 그대로 둠(되돌리지 않음 → 스크롤이 막히는 느낌 제거)
+    if(top<=h*.5){glide(y+top,Math.min(620,260+top*.9))}
+  }
+  window.addEventListener('scroll',function(){if(moving||touching)return;queueSnap(touchDev?320:220)},{passive:true});
+
+  // ===== 인앱 브라우저(카카오톡·네이버·인스타 등)에서 열면 크롬으로 열기 =====
+  (function(){
+    if(location.protocol==='file:')return;
+    var ua=navigator.userAgent,url=location.href.replace(/[?&]inapp=1/,'');
+    var android=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua);
+    var inapp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps|everytimeApp|BAND\/|; wv\)/i.test(ua);
+    var chrome=/Chrome\/\d+/.test(ua)&&!/SamsungBrowser|EdgA|OPR|Whale|MiuiBrowser|YaBrowser|; wv\)/i.test(ua)&&!inapp;
+    var tried=false;try{tried=sessionStorage.getItem('vl-chrome')==='1'}catch(e){}
+    if(/[?&]inapp=1/.test(location.search))tried=true;
+    if(/KAKAOTALK/i.test(ua)&&!tried){try{sessionStorage.setItem('vl-chrome','1')}catch(e){};location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url);return}
+    if(android&&!chrome&&!tried){try{sessionStorage.setItem('vl-chrome','1')}catch(e){}
+      var fb=url+(url.indexOf('?')<0?'?':'&')+'inapp=1';
+      location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(fb)+';end';return}
+    if(ios&&inapp){var d=document.createElement('div');d.className='inapp';d.setAttribute('role','dialog');
+      d.innerHTML='<p>앱 안의 브라우저에서는 화면이 밀리거나 영상이 멈출 수 있어요. <b>크롬</b>으로 열면 더 편하게 보실 수 있습니다.</p><a href="'+url.replace(/^https:\/\//,'googlechromes://').replace(/^http:\/\//,'googlechrome://')+'">크롬으로 열기</a><button type="button" class="cp">주소 복사</button><button type="button" class="no">그냥 보기</button>';
+      body.appendChild(d);$('.cp',d).onclick=function(){try{navigator.clipboard.writeText(url);this.textContent='복사됨'}catch(e){}};$('.no',d).onclick=function(){d.remove()}}
+  })();
+
+  onScroll();
+})();
