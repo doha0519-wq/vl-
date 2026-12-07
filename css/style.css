@@ -861,3 +861,11 @@ body.past .orbit:hover,body.past .orbit:focus-visible{opacity:1}
 /* 첫 화면 제목: 도심 속 호텔 by VL르웨스트 */
 .hero h1 .by{font-size:.62em;letter-spacing:.02em;margin-top:.25em}
 .hero h1 .by i{font-family:var(--lat);font-style:italic;font-weight:400;color:#ecd9ad;margin-right:.18em}
+/* 제목 한 줄로: 도심 속 호텔 by VL르웨스트 */
+.hero h1{white-space:nowrap;font-size:clamp(22px,2vw,28px)}
+.hero h1 i.by{font-family:var(--lat);font-style:italic;font-weight:400;font-size:.82em;color:#ecd9ad;margin:0 .08em}
+@media (max-width:900px){.hero h1{font-size:20px}}
+/* 제목 글꼴: 세련된 가는 고딕 + 넓은 자간, 'by'만 우아한 이탤릭 */
+.hero h1{font-family:"Noto Sans KR",var(--sans);font-weight:200;letter-spacing:.06em}
+.hero h1 em{font-family:"Noto Sans KR",var(--sans);font-style:normal;font-weight:500;letter-spacing:.06em;color:#f1dcaa}
+.hero h1 i.by{font-size:1em;letter-spacing:0;margin:0 .14em 0 .1em}
