@@ -1022,3 +1022,5 @@ body.past .orbit.o2{bottom:243px}
 /* ===== v19: 메뉴 글씨 — 반짝임·자간 움직임 없이 흰색 고정 ===== */
 .hmenu .gold,.hmenu .hm-t{animation:none;background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#fff;color:#fff}
 .hm-row:hover .hm-t,.open>.hm-row .hm-t{letter-spacing:-.01em}
+/* ===== v20: 메뉴 박스 배경 — 투명도 90% (검정 10%) ===== */
+.hero-glass{background:rgba(0,0,0,.10)}
