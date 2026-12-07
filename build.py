@@ -139,6 +139,7 @@ assert '%%' not in page and '809137' not in page
 import hashlib  # 캐시 무효화: 파일이 바뀌면 주소 뒤 버전이 바뀜
 for f in ('css/style.css', 'js/main.js'):
     page = page.replace(f'"{f}"', f'"{f}?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}"')
+page = page.replace('vlbuildid', hashlib.md5(page.encode('utf-8')).hexdigest()[:10])
 open('index.html', 'w', encoding='utf-8').write(page)
 open('sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}</loc><changefreq>monthly</changefreq></url></urlset>\n')
 open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n')

@@ -377,3 +377,12 @@ window.VLG=(function(){
   function fit(){if(document.getElementById('top').classList.contains('hm-on'))return;b.style.setProperty('--w',a.offsetWidth+'px')}
   fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
+
+/* 휴대폰 브라우저가 예전에 저장해 둔 페이지를 보여주면, 최신판인지 확인하고 한 번만 새로고침 */
+(function(){try{
+  var m=document.querySelector('meta[name="vl-build"]');if(!m||!window.fetch)return;var cur=m.content,k='vl-build-reload';
+  fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+    var x=t.match(/name="vl-build" content="([a-f0-9]+)"/);if(!x||x[1]===cur)return;
+    if(sessionStorage.getItem(k)===x[1])return;sessionStorage.setItem(k,x[1]);location.reload();
+  }).catch(function(){});
+}catch(e){}})();
