@@ -875,3 +875,10 @@ body.past .orbit:hover,body.past .orbit:focus-visible{opacity:1}
 /* 제목 글꼴을 메뉴 글씨(주간 식단표 등)와 같은 명조체로 */
 .hero h1,.hero h1 em{font-family:var(--ser);font-weight:500;letter-spacing:-.01em}
 .hero h1 em{font-style:normal}
+/* 제목 by VL르웨스트 가운데 정렬 */
+.hero h1{text-align:center}
+/* PC도 모바일과 같은 배치: 메뉴 박스를 화면 세로 가운데쯤, 메뉴를 펼치면 위로 올라감 */
+@media (min-width:901px){
+  .hero .in{justify-content:flex-start;padding:max(96px,calc(50vh - 160px)) 0 0;transition:padding-top .55s var(--ease)}
+  body.hm-open .hero .in{padding-top:88px}
+}
