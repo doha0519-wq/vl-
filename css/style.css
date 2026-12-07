@@ -1310,3 +1310,6 @@ body.past .orbit.o2{bottom:calc(134px + env(safe-area-inset-bottom))}
   .head::before{top:-18px}
   #calc .calc-head{margin-bottom:22px}
 }
+/* 의무식 옆 작은 안내: (월 단위 정지 가능) */
+#calc .cq-t .cq-s{font-style:normal;font-size:14px;font-weight:500;color:rgba(255,255,255,.7);white-space:nowrap;margin-left:2px;letter-spacing:0}
+@media (max-width:1000px){#calc .cq-t .cq-s{font-size:13px}}
