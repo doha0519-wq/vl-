@@ -249,13 +249,15 @@
 (function(){
   var ID='mQUDBXPU_vo',row=document.querySelector('[aria-controls="hm1"]'),pc=document.querySelector('.hm-short'),mo=document.querySelector('.hm-short-m');
   if(!row||!pc||!mo)return;
-  var src='https://www.youtube-nocookie.com/embed/'+ID+'?autoplay=1&mute=1&loop=1&playlist='+ID+'&playsinline=1&rel=0&modestbranding=1';
+  var src='https://www.youtube.com/embed/'+ID+'?autoplay=1&mute=1&loop=1&playlist='+ID+'&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+  function cmd(f,fn){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:[]}),'*')}catch(e){}}
+  function kick(f){function go(){cmd(f,'mute');cmd(f,'playVideo')}f.addEventListener('load',function(){[300,1000,2000,3500].forEach(function(ms){setTimeout(go,ms)})})}
   function frame(){return '<iframe src="'+src+'" title="VL르웨스트 식사 쇼츠 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'}
   var mq=window.matchMedia('(min-width:901px)');
   function sync(){
     var on=row.getAttribute('aria-expanded')==='true',tgt=mq.matches?pc:mo,other=mq.matches?mo:pc;
     other.innerHTML='';other.classList.remove('on');
-    if(on){if(!tgt.firstChild)tgt.innerHTML=frame();tgt.classList.add('on')}
+    if(on){if(!tgt.firstChild){tgt.innerHTML=frame();kick(tgt.firstChild)}tgt.classList.add('on')}
     else{tgt.classList.remove('on');tgt.innerHTML=''}
   }
   document.querySelectorAll('.hm-row').forEach(function(b){b.addEventListener('click',function(){setTimeout(sync,0)})});
