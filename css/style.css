@@ -1408,3 +1408,6 @@ body.hm-open .hero2.hm-on .figbar{position:absolute}
   #hm5 .hm-sl-c{position:absolute;left:0;right:0;bottom:8px;margin:0;z-index:4;pointer-events:none;font-size:13px}
   #hm5 .hm-sl-c b,#hm5 .hm-sl-c em{text-shadow:0 1px 6px rgba(0,0,0,.85)}
 }
+
+/* v43: 메뉴 상자 세부 설명 글자 흰색 */
+.hm-d li,.hm-d .ty-k,.hm-d .hm-sl-c,.hm-d .hm-sl-c b,.hm-d .hm-sl-c em,.vpanel .hm-sl-c,.vpanel .hm-sl-c b,.vpanel .hm-sl-c em{color:#fff!important}
