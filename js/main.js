@@ -36,7 +36,7 @@ window.VLG=(function(){
     if(!touchDev)par()}
   // 휴대폰: 메뉴 바 배경이 투명하므로 아래 화면이 어두우면 글씨를 밝게
   var dkSecs=$$('.hero,.sec.dark,.band,.cta,.ft'),mqM=window.matchMedia('(max-width:900px)');
-  function hdDark(){if(!mqM.matches){hd.classList.remove('ondk');return}var p=hd.offsetHeight/2,dk=false;
+  function hdDark(){var p=hd.offsetHeight/2,dk=false;
     for(var i=0;i<dkSecs.length;i++){var r=dkSecs[i].getBoundingClientRect();if(r.top<=p&&r.bottom>p){dk=true;break}}hd.classList.toggle('ondk',dk)}
   // 스크롤 이벤트마다 계산하지 않고 화면 1프레임에 한 번만 → 끊김 방지
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
