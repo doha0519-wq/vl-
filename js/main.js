@@ -251,10 +251,12 @@ window.VLG=(function(){
     if(y<4||y+window.innerHeight>=document.documentElement.scrollHeight-4)return;
     for(var i=0;i<secs.length;i++){var t=secs[i].getBoundingClientRect().top-(secs[i].classList.contains('hero')?0:off);if(t>6&&t<h-6){top=t;break}}
     if(top===null){snapY=y;return}
-    if(!touchDev){var cur=secs[i-1],dir=y-snapY;
-      if(cur&&(cur.classList.contains('hero')||cur.classList.contains('band'))&&Math.abs(dir)>2){
-        var ct=cur.getBoundingClientRect().top-(cur.classList.contains('hero')?0:off);
-        var to=dir>0?y+top:y+ct;snapY=to;glide(to,Math.min(700,320+Math.abs(to-y)*.5));return}}
+    // PC: 다음 페이지가 화면의 80% 이상 올라왔을 때만 그 페이지에 고정 (그 전에는 자유롭게 스크롤)
+    if(!touchDev){var cur=secs[i-1],dir=y-snapY,to=null;
+      if(dir>=0&&top<=h*.2)to=y+top;
+      else if(dir<0&&top>=h*.8&&cur&&(cur.classList.contains('hero')||cur.classList.contains('band')))to=y+cur.getBoundingClientRect().top-(cur.classList.contains('hero')?0:off);
+      if(to!==null){snapY=to;glide(to,Math.min(620,260+Math.abs(to-y)*.9))}else snapY=y;
+      return}
     // 다음 섹션이 화면 절반 이상 올라왔을 때만 그 섹션 맨 위로 맞춤 (덜 올라왔으면 읽는 중이므로 그대로)
     if(top<=h*.5){snapY=y+top;glide(y+top,Math.min(620,260+top*.9))}else snapY=y;
   }
@@ -430,15 +432,18 @@ window.VLG=(function(){
   window.addEventListener('pageshow',function(e){if(e.persisted){armed=false;last=0}});
 })();
 
-// 2페이지 배경 영상: 가까워지면 불러오고(휴대폰 720p · PC 1080p), 화면 밖에서는 멈춤
+// 2페이지 배경 영상: 처음 볼 때 한 번만 재생하고 마지막 장면에서 정지 화면으로 멈춤 (반복 재생 없음)
 (function(){
   var v=document.getElementById('spVid'),sec=document.getElementById('spaces');if(!v||!sec)return;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var on=false;
-  function load(){if(v.src)return;v.src=window.innerWidth<=900?'media/spaces-m.mp4':'media/spaces-d.mp4';v.load()}
-  function play(){if(on){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
-  v.addEventListener('canplay',play);
+  var on=false,done=false;
+  var big=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)>=2560&&window.innerWidth>=1100;
+  function load(){if(v.src)return;v.src=big?'media/spaces-4k.mp4':'media/spaces-d.mp4';v.load()}
+  function play(){if(on&&!done){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+  v.addEventListener('canplay',play,{once:true});
+  v.addEventListener('ended',function(){done=true;v.pause()});
   if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){es.forEach(function(e){on=e.isIntersecting;if(on){load();play()}else v.pause()})},{rootMargin:'300px 0px'}).observe(sec);
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)load()})},{rootMargin:'400px 0px'}).observe(sec);
+    new IntersectionObserver(function(es){es.forEach(function(e){on=e.isIntersecting;if(on){load();play()}else if(!done)v.pause()})},{threshold:.5}).observe(sec);
   }else{on=true;load()}
 })();
