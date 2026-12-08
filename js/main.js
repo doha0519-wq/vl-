@@ -429,3 +429,16 @@ window.VLG=(function(){
   });
   window.addEventListener('pageshow',function(e){if(e.persisted){armed=false;last=0}});
 })();
+
+// 2페이지 배경 영상: 가까워지면 불러오고(휴대폰 720p · PC 1080p), 화면 밖에서는 멈춤
+(function(){
+  var v=document.getElementById('spVid'),sec=document.getElementById('spaces');if(!v||!sec)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var on=false;
+  function load(){if(v.src)return;v.src=window.innerWidth<=900?'media/spaces-m.mp4':'media/spaces-d.mp4';v.load()}
+  function play(){if(on){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+  v.addEventListener('canplay',play);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){on=e.isIntersecting;if(on){load();play()}else v.pause()})},{rootMargin:'300px 0px'}).observe(sec);
+  }else{on=true;load()}
+})();
