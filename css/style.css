@@ -1461,6 +1461,6 @@ body.hm-open .hero2.hm-on .figbar{position:absolute}
 @media (max-width:360px){.vlet-t{font-size:13px;letter-spacing:.18em}}
 @media (prefers-reduced-motion:reduce){.vlet::after,.vlet-t,.vlet-fly svg,.vlet-fly .tr,.vlet-fly .fl{animation:none}.vlet::after{background:rgba(226,191,120,.6)}}
 /* v46: 상단 가운데 'VL LETTER' → '르웨스트 소식' (한글에 맞는 글꼴·자간) */
-.vlet-t{font-family:var(--ser);font-size:18px;font-weight:600;letter-spacing:.14em;margin-right:-.14em}
+.vlet-t{font-family:var(--ser);font-size:18px;font-weight:400;letter-spacing:.14em;margin-right:-.14em}
 @media (max-width:900px){.vlet-t{font-size:14.5px;letter-spacing:.1em;margin-right:-.1em}}
 @media (max-width:360px){.vlet-t{font-size:13.5px;letter-spacing:.06em}}
