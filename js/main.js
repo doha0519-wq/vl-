@@ -400,10 +400,10 @@ window.VLG=(function(){
 // 우측 버튼 위 상담 인물: 버튼 크기에 맞춰 바로 위에 고정, 스크롤하면 10% → 멈추고 2.5초 뒤 천천히 복귀
 (function(){
   var cp=document.querySelector('.callp'),o2=document.querySelector('.orbit.o2');if(!cp||!o2)return;
-  var body=document.body,img=cp.querySelector('img'),ratio=640/357,tm=null,raf=0;
+  var body=document.body,img=cp.querySelector('img'),ratio=480/463,tm=null,raf=0;
   function place(){if(raf){cancelAnimationFrame(raf);raf=0}var r=o2.getBoundingClientRect(),op=parseFloat(getComputedStyle(o2).opacity)||0;
     var hide=!body.classList.contains('ready')||r.width<10||op<.3||(body.classList.contains('hm-open')&&window.innerWidth<=900)||body.style.overflow==='hidden';
-    if(!hide){var w=Math.round(r.width);cp.style.width=w+'px';cp.style.left=Math.round(r.left)+'px';cp.style.top=Math.round(r.top-w*ratio-6)+'px'}
+    if(!hide){var w=Math.round(r.width);cp.style.width=w+'px';cp.style.left=Math.round(r.left)+'px';cp.style.top=Math.round(r.top-w*ratio-14)+'px'}
     cp.classList.toggle('on',!hide)}
   function loop(){if(!raf)raf=requestAnimationFrame(place)}
   window.addEventListener('scroll',function(){loop();cp.classList.add('dim');clearTimeout(tm);tm=setTimeout(function(){cp.classList.remove('dim')},2500)},{passive:true});
