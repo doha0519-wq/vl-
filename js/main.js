@@ -714,3 +714,69 @@ window.VLG=(function(){
   document.addEventListener('keydown',function(e){if(!(e.ctrlKey||e.metaKey))return;var k=(e.key||'').toLowerCase();
     if(k==='s'||k==='u'||k==='p'||((k==='c'||k==='x'||k==='a')&&!fld(e.target)))e.preventDefault()});
 })();
+
+/* 2페이지 입주민 일상: 영상 재생 버튼, 메뉴에서 바로 가기, 슬라이드 앨범 */
+(function(){var sec=document.getElementById('album');if(!sec)return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 영상
+  var film=sec.querySelector('.lf-film'),vid=document.getElementById('lfVid'),pb=document.getElementById('lfPlay');
+  if(vid&&pb){vid.controls=false;pb.addEventListener('click',function(){film.classList.add('on');vid.controls=true;var p=vid.play();if(p&&p.catch)p.catch(function(){})});
+    vid.addEventListener('ended',function(){film.classList.remove('on');vid.controls=false;try{vid.currentTime=0}catch(_){}});
+    vid.addEventListener('contextmenu',function(e){e.preventDefault()})}
+  // 메뉴 → 2페이지
+  function goAlbum(){var y=sec.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lf]');if(!a)return;e.preventDefault();
+    var nav=document.querySelector('.nav.on');
+    if(nav){var x=nav.querySelector('.x');if(x)x.click();setTimeout(function(){if(window.__secIs&&window.__secIs()){history.back();setTimeout(goAlbum,450)}else goAlbum()},380)}
+    else{var open=document.querySelector('.hm-row[aria-expanded="true"]');if(open){open.click();setTimeout(goAlbum,380)}else goAlbum()}});
+  // 밝은 바탕 위에서 상단·우측 버튼 색
+  var tk=false;
+  function upd(){tk=false;if(document.querySelector('main>section.svc.show,main>section.vrl.show,main>section.cl.show'))return;
+    var r=sec.getBoundingClientRect(),y=window.innerHeight-170;
+    document.body.classList.toggle('on-light',r.top<y&&r.bottom>y);document.body.classList.toggle('svc-on',r.top<=70&&r.bottom>70)}
+  function q(){if(!tk){tk=true;requestAnimationFrame(function(){requestAnimationFrame(upd)})}}
+  window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);
+  document.addEventListener('click',function(){[90,540,1150].forEach(function(ms){setTimeout(upd,ms)})},true);
+  window.addEventListener('popstate',function(){setTimeout(upd,160)});q();
+  // 슬라이드 앨범
+  var v=document.getElementById('lfv'),tr=document.getElementById('lfvTr'),th=document.getElementById('lfvTh'),ci=document.getElementById('lfvI'),cn=document.getElementById('lfvN'),
+      au=document.getElementById('lfvAuto'),on=false,n=0,cur=0,tm=null,last=null;
+  function idx(){return Math.round(tr.scrollLeft/(tr.clientWidth||1))}
+  function mark(i){if(i===cur&&th.querySelector('.on'))return;cur=i;ci.textContent=i+1;
+    Array.prototype.forEach.call(th.children,function(b,k){b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+    var b=th.children[i];if(b)th.scrollTo({left:b.offsetLeft-th.clientWidth/2+b.offsetWidth/2,behavior:reduce?'auto':'smooth'})}
+  function go(i,instant){i=(i+n)%n;lock=Date.now()+650;tr.scrollTo({left:i*tr.clientWidth,behavior:(instant||reduce||Math.abs(i-cur)>1)?'auto':'smooth'});mark(i)}
+  function auto(o){clearInterval(tm);tm=null;au.setAttribute('aria-pressed',o?'true':'false');au.textContent=o?'자동 넘김 끄기':'자동 넘김';if(o)tm=setInterval(function(){go(cur+1)},4000)}
+  function open(c){var k=c.getAttribute('data-al');n=+c.getAttribute('data-n');last=c;tr.innerHTML='';th.innerHTML='';
+    document.getElementById('lfvT').textContent=c.getAttribute('data-t');document.getElementById('lfvD').textContent=c.getAttribute('data-d');cn.textContent=n;
+    for(var i=1;i<=n;i++){var f=k+'_'+(i<10?'0':'')+i+'.jpg',s=document.createElement('div');s.className='lfv-s';
+      var im=document.createElement('img');im.src='img/life/'+f;im.alt=c.getAttribute('data-t')+' 사진 '+i+' / '+n;im.draggable=false;im.width=1080;im.height=1350;if(i>2)im.loading='lazy';s.appendChild(im);tr.appendChild(s);
+      var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','사진 '+i+' 보기');b.innerHTML='<img src="img/life/t/'+f+'" alt="" draggable="false">';
+      (function(j){b.addEventListener('click',function(){auto(false);go(j)})})(i-1);th.appendChild(b)}
+    v.hidden=false;document.body.classList.add('lfv-on');on=true;cur=-1;tr.scrollLeft=0;mark(0);VLG.open('lf');try{document.getElementById('lfvX').focus({preventScroll:true})}catch(_){}}
+  function shut(){on=false;auto(false);v.hidden=true;document.body.classList.remove('lfv-on');tr.innerHTML='';th.innerHTML='';if(last)try{last.focus({preventScroll:true})}catch(_){}}
+  VLG.reg('lf',function(){return on},shut);
+  Array.prototype.forEach.call(sec.querySelectorAll('.lf-c'),function(c){c.addEventListener('click',function(){if(vid&&!vid.paused)vid.pause();open(c)})});
+  document.getElementById('lfvX').addEventListener('click',function(){shut();VLG.release()});
+  document.getElementById('lfvP').addEventListener('click',function(){auto(false);go(cur-1)});
+  document.getElementById('lfvNx').addEventListener('click',function(){auto(false);go(cur+1)});
+  au.addEventListener('click',function(){auto(au.getAttribute('aria-pressed')!=='true')});
+  var st=null,lock=0;tr.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){if(Date.now()<lock)return;mark(idx())},90)},{passive:true});
+  tr.addEventListener('touchstart',function(){auto(false);lock=0},{passive:true});
+  window.addEventListener('resize',function(){if(on)tr.scrollLeft=cur*tr.clientWidth});
+  document.addEventListener('keydown',function(e){if(!on)return;if(e.key==='ArrowLeft'){auto(false);go(cur-1)}else if(e.key==='ArrowRight'){auto(false);go(cur+1)}});
+})();
+
+/* 첫 화면 메뉴가 아래 숫자 띠와 겹치면 줄 간격을 필요한 만큼만 줄임 */
+(function(){var g=document.querySelector('#top .hero-glass'),fb=document.querySelector('#top .figbar'),rows=document.querySelectorAll('#top .hmenu.sp>ol>li>.hm-row');if(!g||!fb||!rows.length)return;
+  var t=null;
+  function fit(){if(document.querySelector('#top .hm-row[aria-expanded="true"]')||document.getElementById('top').classList.contains('news-on'))return;
+    var i;for(i=0;i<rows.length;i++){rows[i].style.paddingTop='';rows[i].style.paddingBottom=''}g.style.marginTop='';
+    var over=(oy(g)+g.offsetHeight)-(oy(fb)-8);if(over<=0)return;
+    var base=parseFloat(getComputedStyle(rows[0]).paddingTop)||0,v=Math.max(1,base-over/(rows.length*2));
+    for(i=0;i<rows.length;i++){rows[i].style.paddingTop=v+'px';rows[i].style.paddingBottom=v+'px'}
+    var rest=(oy(g)+g.offsetHeight)-(oy(fb)-8);if(rest>0)g.style.marginTop=(-Math.min(rest,40))+'px'}
+  function oy(e){var y=0,top=document.getElementById('top');while(e&&e!==top){y+=e.offsetTop;e=e.offsetParent}return y}
+  function q(){clearTimeout(t);t=setTimeout(fit,120)}
+  fit();[600,1800,3600].forEach(function(ms){setTimeout(fit,ms)});window.addEventListener('load',fit);window.addEventListener('resize',q);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
