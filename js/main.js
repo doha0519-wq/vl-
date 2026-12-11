@@ -26,8 +26,10 @@ window.VLG=(function(){
     if(location.hash&&!mine)return;
     if(now-gT<2500){if(!mine){gT=0;history.back()}return}
     gT=now;tip();if(!mine)arm()}
-  var armed=false;function first(){if(armed)return;armed=true;if(!(history.state&&history.state.vlg==='guard'))arm()}
-  ['pointerdown','touchstart','keydown'].forEach(function(n){window.addEventListener(n,first,{capture:true,passive:true})});
+  // 브라우저는 '손가락으로 누른 순간'에 기록한 칸만 뒤로가기에서 인정함 → 누름이 끝나는 순간(touchend·pointerup·click)에 기록
+  var armed=false;function first(){if(armed)return;try{var ua=navigator.userActivation;if(ua&&!ua.isActive)return}catch(e){}
+    armed=true;if(!(history.state&&history.state.vlg))arm()}
+  ['pointerup','touchend','mousedown','click','keydown'].forEach(function(n){window.addEventListener(n,first,{capture:true,passive:true})});
   // 뒤로·앞으로 가기로 페이지가 되살아날 때 화면이 잠겨 멈춘 것처럼 보이지 않게 정리
   window.addEventListener('pageshow',function(e){if(e.persisted){document.body.style.overflow='';var v=document.querySelector('.veil');if(v)v.classList.remove('on');S=[];ign=0}});
   return {open:open,release:release,depth:function(){return S.length},reg:function(id,is,close){L[id]={is:is,close:close}}};
@@ -325,17 +327,20 @@ window.VLG=(function(){
     if(loud&&(st===2||st===-1||st===5)&&tries>0){silent()}
   });
   function place(){if(!mq.matches||!glass){bn.style.left='';return}var vp=document.querySelector('.vpanel.on'),r=(vp||glass).getBoundingClientRect();bn.style.left=Math.round(r.right+(vp?20:28))+'px'}window.__vbPlace=place;
+  var touchDev=false;try{touchDev=window.matchMedia('(hover:none),(pointer:coarse)').matches}catch(e){}
   function open(k){
     if(f&&cur!==k)shut();
     cur=k;ID=VIDS[k].id;VM=!!VIDS[k].vm;bn.classList.toggle('wide',VM);bn.setAttribute('aria-label',VIDS[k].t);
     place();bn.classList.add('on');VLG.open('bn');
-    if(!f){box.innerHTML='<iframe src="'+srcOf(ID)+'" title="'+VIDS[k].t+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';f=box.firstChild;loud=true;tries=0;label();
+    if(!f){box.innerHTML='<iframe src="'+srcOf(ID)+'" title="'+VIDS[k].t+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';f=box.firstChild;loud=true;tries=0;label();
       var fl=0,me=f;f.addEventListener('load',function(){
         // 영상 창이 스스로 뒤로 이동하면(휴대폰 뒤로가기) 배너를 닫아 빈 화면·멈춤처럼 보이지 않게
         if(++fl>1){if(f===me&&bn.classList.contains('on')){closed=true;shut()}return}
         try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'vb'}),'*')}catch(e){}
         cmd('playVideo');tm.push(setTimeout(function(){cmd('playVideo')},500));
-        tm.push(setTimeout(function(){tries=1;wantSound()},900));
+        // 휴대폰에서는 소리를 자동으로 켜려다 영상이 멈추는 일이 있어, 소리 없이 바로 재생하고 '소리 켜기'는 버튼으로
+        if(touchDev){loud=false;label();tm.push(setTimeout(function(){if(st!==1){cmd('mute');cmd('playVideo')}},1500))}
+        else tm.push(setTimeout(function(){tries=1;wantSound()},900));
         tm.push(setTimeout(function(){if(loud&&st!==1)silent()},3200));
         tm.push(setTimeout(function(){if(st!==1)cmd('playVideo')},4500));
       })}
