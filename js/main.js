@@ -8,8 +8,9 @@ window.VLG=(function(){
   function prune(){var n=0;while(S.length&&!is(S[S.length-1])){S.pop();n++}if(n){ign++;history.go(-n)}}
   function release(){setTimeout(prune,0)}
   window.addEventListener('popstate',function(){
-    if(ign>0){ign--;return}
+    if(ign>0){ign--;window.__vlgT=Date.now();return}
     if(!S.length)return;
+    window.__vlgT=Date.now();
     var id=S.pop(),k=0;
     while(!is(id)&&S.length){id=S.pop();k++}
     if(k){ign++;history.go(-k)}
@@ -408,7 +409,12 @@ window.VLG=(function(){
   function say(t){if(!toast){toast=document.createElement('div');toast.className='bk-toast';toast.setAttribute('role','status');document.body.appendChild(toast)}
     toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2400)}
   window.addEventListener('popstate',function(e){
-    if(!armed||(e.state&&e.state.vlg)||location.hash)return;
+    if(!armed)return;
+    // 상세 화면(계산기·사진 크게 보기·펼친 메뉴 등)을 닫는 뒤로 가기에는 안내를 띄우지 않음.
+    // 브라우저가 기록 한 칸을 건너뛰어 맨 처음 칸까지 내려온 경우에는 조용히 한 칸만 다시 채움
+    if(window.__vlgT&&Date.now()-window.__vlgT<400){if(!(e.state&&e.state.vlg)&&!location.hash){try{history.pushState({vlg:'guard'},'')}catch(_){}}return}
+    if((e.state&&e.state.vlg)||location.hash)return;
+    if(document.body.classList.contains('sec-on')||document.body.classList.contains('hm-open')||document.querySelector('.lb.on,.nav.on'))return;
     var now=Date.now();
     if(now-last<2500){history.back();return}
     last=now;say('뒤로 가기를 한 번 더 누르면 홈페이지를 나가요');
