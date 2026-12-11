@@ -145,7 +145,7 @@ import datetime
 TODAY = datetime.date.today().isoformat()
 open('sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq></url></urlset>\n')
 open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n#DaumWebMasterTool:9c5841cc9c2f423fc17b49e1529a66584c48cf5898ea0efc193727b97c31ed68:gF204Is8/X13k/s8CuODvQ==\n')
-open('CNAME', 'w').write('xn--vl-rc2iu0tyug3sbwqg18c16iby4a.com\n')
+open('CNAME', 'w').write('xn--vl-rc2iu0tyug3sbwqg18c16iby4a.com')
 open('googleea2dea8ef1f0d8b9.html', 'w').write('google-site-verification: googleea2dea8ef1f0d8b9.html')
 NAVER = '<meta name="naver-site-verification" content="f2fe88234d718167f0bc1109c1f1a26b42faec31">'
 TRK = page[page.index('<!--TRK-->'):page.index('<!--/TRK-->') + 11]
