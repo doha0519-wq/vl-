@@ -165,9 +165,8 @@ window.VLG=(function(){
   var lbCb=$('.lb-calc');
   function lbCalc(cap){if(!lbCb)return;var m=/^(\d+)[A-Z]?타입 평면도/.exec(cap||''),ok=m&&(window.VL_TYPES||[]).some(function(x){return x.t===m[1]});
     lbCb.hidden=!ok;if(ok){lbCb.dataset.t=m[1];lbCb.textContent=m[1]+'타입 생활비 계산하기'}}
-  if(lbCb)lbCb.addEventListener('click',function(e){e.stopPropagation();var tt=lbCb.dataset.t;close();
-    var r=$('.hm-row[aria-expanded="true"]');if(r)r.click();
-    setTimeout(function(){var s=$('#calc');if(!s)return;s.classList.add('show');if(window.__calcOnly)window.__calcOnly(tt);
+  if(lbCb)lbCb.addEventListener('click',function(e){e.stopPropagation();var tt=lbCb.dataset.t;if(window.__secOpen)window.__secOpen();shutLb();
+    setTimeout(function(){var s=$('#calc');if(!s)return;if(window.__secIs&&!window.__secIs())return;s.classList.add('show');if(window.__calcOnly)window.__calcOnly(tt);
       window.scrollTo(0,s.getBoundingClientRect().top+window.scrollY)},450)});
   function open(g,el){lb.classList.toggle('big',!!(el&&el.closest('.hero')));var a=items(g);list=a.map(function(e){return{full:e.dataset.full,wide:e.dataset.wide,cap:e.dataset.cap}});show(a.indexOf(el),true);lb.classList.add('on');body.style.overflow='hidden';$('.lb .x').focus();
     // 휴대폰 뒤로가기를 누르면 사이트를 나가지 않고 크게 보기만 닫히도록 기록을 하나 남김
@@ -441,9 +440,19 @@ window.VLG=(function(){
     if(o)setTimeout(function(){try{m.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},350)})});
 })();
 
-/* 1~3페이지 아래 구역은 숨김. 메뉴·버튼으로 찾아갈 때만 그 구역을 펼쳐서 보여 줌 */
-(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
-  var id=a.getAttribute('href').slice(1);if(!id)return;var s=document.getElementById(id);if(!s)return;
-  var sec=s.closest('main>section');if(sec&&!sec.classList.contains('hero'))sec.classList.add('show')},true);
+/* 1~3페이지 아래 구역은 숨김. 메뉴·버튼으로 찾아갈 때만 그 구역을 펼쳐서 보여 줌.
+   들어갈 때 뒤로 가기 한 칸을 기록해 두고, 뒤로 가면 구역을 다시 접고 보던 메뉴 화면으로 돌아감 */
+(function(){var on=false,ret=0;
+  function secs(){return Array.prototype.slice.call(document.querySelectorAll('main>section.show:not(.hero)'))}
+  function enter(){if(on)return;on=true;ret=window.scrollY;VLG.open('sec')}
+  window.__secOpen=enter;window.__secIs=function(){return on};
+  VLG.reg('sec',function(){return on},function(){on=false;
+    var x=document.getElementById('onlyX'),c=document.getElementById('calc');if(x&&c&&c.classList.contains('only'))x.click();
+    secs().forEach(function(s){s.classList.remove('show')});
+    var v=document.querySelector('.veil');if(v)v.classList.remove('on');
+    window.scrollTo(0,ret);setTimeout(function(){window.scrollTo(0,ret)},60)});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+    var id=a.getAttribute('href').slice(1);if(!id)return;var s=document.getElementById(id);if(!s)return;
+    var sec=s.closest('main>section');if(sec&&!sec.classList.contains('hero')){enter();sec.classList.add('show')}},true);
   var h=location.hash.slice(1),s=h&&document.getElementById(h);if(s){var sec=s.closest('main>section');if(sec)sec.classList.add('show')}
 })();
