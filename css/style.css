@@ -2085,3 +2085,9 @@ body.svc-on .hd.solid:not(.ondk) .hd-tel::after{background:conic-gradient(from v
 }
 @media (max-width:374px){.hd .wrap{column-gap:4px;padding:0 8px}.vlet-fly{display:none}.vlet{padding:8px 10px}.vlet-t{font-size:14px}.hd-tel{font-size:13px;padding:6px 8px 6px 7px;gap:5px}.hd-logo .hl-m{font-size:24px}.hd-logo .hl-w{font-size:7px}}
 @media (max-width:335px){.vlet-t{font-size:12.5px}.hd-tel{font-size:12px}.menu-btn i{width:20px}}
+
+/* ===== v66: 사진·글 저장·복사 막기 (입력칸은 그대로 사용 가능) ===== */
+html{-webkit-touch-callout:none}
+body{-webkit-user-select:none;user-select:none}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,video,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}

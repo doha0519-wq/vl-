@@ -693,3 +693,14 @@ window.VLG=(function(){
 
 /* 휴대폰 상단 왼쪽 VL 로고: PC에서 로고 자리를 누를 때처럼 MENU 표를 엶 */
 (function(){var l=document.querySelector('.hd-logo'),m=document.querySelector('.menu-btn');if(l&&m)l.addEventListener('click',function(){m.click()})})();
+
+/* 사진·글 저장·복사 막기: 오른쪽 버튼·길게 누르기 메뉴, 복사·잘라내기, 끌어서 가져가기, 저장·인쇄·소스 보기 단축키. 입력칸 안에서는 평소대로 */
+(function(){
+  function fld(t){return !!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))}
+  document.addEventListener('contextmenu',function(e){if(!fld(e.target))e.preventDefault()});
+  ['copy','cut'].forEach(function(n){document.addEventListener(n,function(e){if(!fld(e.target))e.preventDefault()})});
+  document.addEventListener('dragstart',function(e){if(!fld(e.target))e.preventDefault()});
+  document.addEventListener('selectstart',function(e){if(!fld(e.target))e.preventDefault()});
+  document.addEventListener('keydown',function(e){if(!(e.ctrlKey||e.metaKey))return;var k=(e.key||'').toLowerCase();
+    if(k==='s'||k==='u'||k==='p'||((k==='c'||k==='x'||k==='a')&&!fld(e.target)))e.preventDefault()});
+})();
