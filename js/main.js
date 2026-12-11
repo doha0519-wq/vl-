@@ -328,7 +328,7 @@ window.VLG=(function(){
 /* PC: 메뉴 이미지를 박스 오른쪽에 크게 (이미지 요소를 옮겨서 확대 보기·화살표 그대로 사용) — 첫 화면·2페이지 각각 */
 (function(){
   if(!document.querySelector('.vpanel'))return;
-  var mq=window.matchMedia('(min-width:901px)'),moved=null,home=null,cvp=null,KEYS=['hm1','hm2','hm3','hm5','hm6','hm7','hm8'];
+  var mq=window.matchMedia('(min-width:901px)'),moved=null,home=null,cvp=null,KEYS=['hm1','hm2','hm3','hm5','hm6','hm7','hm8','hm10','hm11','hm12'];
   function back(){if(moved&&home){home.appendChild(moved)}moved=null;home=null;if(cvp)cvp.classList.remove('on');cvp=null;var bn=document.querySelector('.vbanner');if(bn){bn.style.height='';bn.style.width=''}if(window.__vbPlace)window.__vbPlace()}
   function lay(){
     if(!moved||!cvp)return;
@@ -374,8 +374,8 @@ window.VLG=(function(){
 
 /* 2페이지 글 박스 폭 = 첫 화면 글 박스 폭 (크기·위치를 똑같이) */
 (function(){
-  var a=document.querySelector('#top .hero-glass'),b=document.querySelector('.hero2 .hero-glass');if(!a||!b)return;
-  function fit(){if(document.getElementById('top').classList.contains('hm-on'))return;b.style.setProperty('--w',a.offsetWidth+'px')}
+  var a=document.querySelector('#top .hero-glass'),bs=document.querySelectorAll('.hero2 .hero-glass');if(!a||!bs.length)return;
+  function fit(){if(document.getElementById('top').classList.contains('hm-on'))return;[].forEach.call(bs,function(b){b.style.setProperty('--w',a.offsetWidth+'px')})}
   fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
 
