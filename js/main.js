@@ -111,15 +111,14 @@ window.VLG=(function(){
       if(k==='well'&&add.well)add.golf=0;if(k==='golf'&&add.golf)add.well=0;
       $$('#cAdd button').forEach(function(x){x.setAttribute('aria-pressed',!!add[x.dataset.k])});calc()})});
     function calc(){
-      var t=T[st.t],p=st.p,base=p===1?t.p1:t.p2,u=UTIL[t.t]||UTIL['97'],util=(u[0]+u[1])/2;
+      var t=T[st.t],p=st.p,base=p===1?t.p1:t.p2;
       var meal=MAND*MEAL*p,well=120/12*p,golf=170/12*p,w=add.well?well:add.golf?golf:0;
-      var sum=base+util+(add.meal?meal:0)+w;
+      var sum=base+(add.meal?meal:0)+w;
       put('pp1',man(t.p1));put('pp2',man(t.p2));
       put('aMeal','+ '+man(meal));put('aWell','+ '+man(well));put('aGolf','+ '+man(golf));
       put('fType',t.t+'타입 · '+(p===1?'1인':'2인'));
       put('tMonth',(Math.round(sum*10)/10).toLocaleString('ko-KR'));
       put('rBaseN','식사 '+MAND*p+'식 포함');put('rBase',man(base));
-      put('rUtilN','평균 '+u[0]+'만 ~ '+u[1]+'만원'+(+t.t>97?' (97타입 기준)':''));put('rUtil','약 '+man(util));
       $('#liMeal').hidden=!add.meal;put('rMealN','월 '+MAND*p+'식');put('rMeal',man(meal));
       $('#liWell').hidden=!w;put('rWellT',add.golf?'골프 + 헬스 + 사우나':'헬스 + 사우나');put('rWell',man(w));
       put('oDep',won(t.lo)+' ~ '+won(t.hi));

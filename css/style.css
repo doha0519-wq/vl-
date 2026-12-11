@@ -1493,3 +1493,4 @@ body.hm-open .hero2.hm-on .figbar{position:absolute}
 @media (max-width:560px){.big-seg{grid-template-columns:repeat(3,1fr)}.big-seg button b{font-size:27px}.seg.ppl button b{font-size:28px}.adds button{padding:12px 12px;gap:12px;font-size:17.5px}.adds b{font-size:21px}.dep b{font-size:23px}.qn{font-size:21px}}
 #calc .seg.big-seg{grid-template-columns:repeat(5,1fr);gap:8px}#calc .seg.ppl{grid-template-columns:1fr 1fr}#calc .seg.big-seg button{min-height:84px;padding:8px 2px}#calc .seg.big-seg button span{font-size:14px;font-weight:500}#calc .seg.ppl button{min-height:100px}#calc .seg.ppl button b{font-size:32px}
 @media (max-width:700px){#calc .seg.big-seg{grid-template-columns:repeat(3,1fr)}#calc .seg.ppl button b{font-size:27px}}
+#calc .rows li.extra b{font-size:19px;font-weight:500;color:var(--ch2)}
