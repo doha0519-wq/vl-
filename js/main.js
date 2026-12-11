@@ -104,7 +104,7 @@ window.VLG=(function(){
     var add={meal:0,well:0,golf:0};
     function put(id,txt){var el=$('#'+id);if(el)el.textContent=txt}
     function man(m){return (Math.round(m*10)/10).toLocaleString('ko-KR')+'만원'}
-    T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.innerHTML='<b>'+t.t+'</b><span>'+t.sz+'</span>';b.setAttribute('aria-pressed',i===0);b.setAttribute('aria-label',t.t+'타입 (실사용 '+t.sz+')');
+    T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.innerHTML='<b>'+t.t+'</b><span><i>실사용</i>'+t.sz+'</span>';b.setAttribute('aria-pressed',i===0);b.setAttribute('aria-label',t.t+'타입 (실사용 '+t.sz+')');
       b.addEventListener('click',function(){st.t=i;$$('button',ct).forEach(function(x,j){x.setAttribute('aria-pressed',j===i)});calc()});ct.appendChild(b)});
     $$('#cPpl button').forEach(function(b){b.addEventListener('click',function(){st.p=+b.dataset.v;$$('#cPpl button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});calc()})});
     $$('#cAdd button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.k;add[k]=add[k]?0:1;
