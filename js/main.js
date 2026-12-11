@@ -719,10 +719,16 @@ window.VLG=(function(){
 (function(){var sec=document.getElementById('album');if(!sec)return;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 영상
-  var film=sec.querySelector('.lf-film'),vid=document.getElementById('lfVid'),pb=document.getElementById('lfPlay');
-  if(vid&&pb){vid.controls=false;pb.addEventListener('click',function(){film.classList.add('on');vid.controls=true;var p=vid.play();if(p&&p.catch)p.catch(function(){})});
-    vid.addEventListener('ended',function(){film.classList.remove('on');vid.controls=false;try{vid.currentTime=0}catch(_){}});
-    vid.addEventListener('contextmenu',function(e){e.preventDefault()})}
+  var vid=document.getElementById('lfVid'),held=false;
+  if(vid){vid.muted=true;vid.addEventListener('contextmenu',function(e){e.preventDefault()});
+    vid.addEventListener('click',function(){if(vid.paused){held=false;var p=vid.play();if(p&&p.catch)p.catch(function(){})}else{held=true;vid.pause()}});
+    if(reduce){vid.controls=true}
+    else if('IntersectionObserver' in window){new IntersectionObserver(function(en){var on=en[0].isIntersecting&&en[0].intersectionRatio>=.35;
+      if(on&&!held&&v.hidden){var p=vid.play();if(p&&p.catch)p.catch(function(){})}else if(!on&&!vid.paused)vid.pause()},{threshold:[0,.35,.6]}).observe(vid)}}
+  // 사진이 보일 때 살짝 떠오르게
+  (function(){var it=sec.querySelectorAll('.lf-i');if(reduce||!('IntersectionObserver' in window)){Array.prototype.forEach.call(it,function(x){x.classList.add('in')});return}
+    var io=new IntersectionObserver(function(en){en.forEach(function(e,k){if(e.isIntersecting){setTimeout(function(){e.target.classList.add('in')},Math.min(k,6)*70);io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+    Array.prototype.forEach.call(it,function(x){io.observe(x)})})();
   // 메뉴 → 2페이지
   function goAlbum(){var y=sec.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lf]');if(!a)return;e.preventDefault();
@@ -747,16 +753,17 @@ window.VLG=(function(){
     var b=th.children[i];if(b)th.scrollTo({left:b.offsetLeft-th.clientWidth/2+b.offsetWidth/2,behavior:reduce?'auto':'smooth'})}
   function go(i,instant){i=(i+n)%n;lock=Date.now()+650;tr.scrollTo({left:i*tr.clientWidth,behavior:(instant||reduce||Math.abs(i-cur)>1)?'auto':'smooth'});mark(i)}
   function auto(o){clearInterval(tm);tm=null;au.setAttribute('aria-pressed',o?'true':'false');au.textContent=o?'자동 넘김 끄기':'자동 넘김';if(o)tm=setInterval(function(){go(cur+1)},4000)}
-  function open(c){var k=c.getAttribute('data-al');n=+c.getAttribute('data-n');last=c;tr.innerHTML='';th.innerHTML='';
-    document.getElementById('lfvT').textContent=c.getAttribute('data-t');document.getElementById('lfvD').textContent=c.getAttribute('data-d');cn.textContent=n;
+  var AL={club:[10,'VL르웨스트 동호회','2026. 10'],health:[4,'건강강좌 「성공적 노화의 비밀」','2026. 5. 12'],wine:[5,'와인 클래스','2026. 6'],chef:[6,'롯데호텔 마스터 셰프스 테이블','2026. 10'],parents:[6,'어버이날 특별 행사','2026. 5'],chuseok:[5,'추석맞이 특별 행사','2026. 10']};
+  function open(c){var k=c.getAttribute('data-al'),m=AL[k],at=+c.getAttribute('data-i')||0;if(!m)return;n=m[0];last=c;tr.innerHTML='';th.innerHTML='';
+    document.getElementById('lfvT').textContent=m[1];document.getElementById('lfvD').textContent=m[2];cn.textContent=n;
     for(var i=1;i<=n;i++){var f=k+'_'+(i<10?'0':'')+i+'.jpg',s=document.createElement('div');s.className='lfv-s';
-      var im=document.createElement('img');im.src='img/life/'+f;im.alt=c.getAttribute('data-t')+' 사진 '+i+' / '+n;im.draggable=false;im.width=1080;im.height=1350;if(i>2)im.loading='lazy';s.appendChild(im);tr.appendChild(s);
+      var im=document.createElement('img');im.src='img/life/'+f;im.alt=m[1]+' 사진 '+i+' / '+n;im.draggable=false;im.width=1080;im.height=1350;if(Math.abs(i-1-at)>1)im.loading='lazy';s.appendChild(im);tr.appendChild(s);
       var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','사진 '+i+' 보기');b.innerHTML='<img src="img/life/t/'+f+'" alt="" draggable="false">';
       (function(j){b.addEventListener('click',function(){auto(false);go(j)})})(i-1);th.appendChild(b)}
-    v.hidden=false;document.body.classList.add('lfv-on');on=true;cur=-1;tr.scrollLeft=0;mark(0);VLG.open('lf');try{document.getElementById('lfvX').focus({preventScroll:true})}catch(_){}}
-  function shut(){on=false;auto(false);v.hidden=true;document.body.classList.remove('lfv-on');tr.innerHTML='';th.innerHTML='';if(last)try{last.focus({preventScroll:true})}catch(_){}}
+    v.hidden=false;document.body.classList.add('lfv-on');on=true;cur=-1;lock=Date.now()+400;tr.scrollLeft=at*tr.clientWidth;mark(at);VLG.open('lf');try{document.getElementById('lfvX').focus({preventScroll:true})}catch(_){}}
+  function shut(){on=false;auto(false);v.hidden=true;if(vid&&!held&&!reduce){var r=vid.getBoundingClientRect();if(r.bottom>80&&r.top<window.innerHeight-80){var pp=vid.play();if(pp&&pp.catch)pp.catch(function(){})}}document.body.classList.remove('lfv-on');tr.innerHTML='';th.innerHTML='';if(last)try{last.focus({preventScroll:true})}catch(_){}}
   VLG.reg('lf',function(){return on},shut);
-  Array.prototype.forEach.call(sec.querySelectorAll('.lf-c'),function(c){c.addEventListener('click',function(){if(vid&&!vid.paused)vid.pause();open(c)})});
+  Array.prototype.forEach.call(sec.querySelectorAll('.lf-b'),function(c){c.addEventListener('click',function(){if(vid&&!vid.paused)vid.pause();open(c)})});
   document.getElementById('lfvX').addEventListener('click',function(){shut();VLG.release()});
   document.getElementById('lfvP').addEventListener('click',function(){auto(false);go(cur-1)});
   document.getElementById('lfvNx').addEventListener('click',function(){auto(false);go(cur+1)});
