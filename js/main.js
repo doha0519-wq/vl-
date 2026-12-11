@@ -799,16 +799,17 @@ window.VLG=(function(){
 /* 첫 화면 메뉴가 아래 숫자 띠와 겹치면 줄 간격을 필요한 만큼만 줄임 */
 (function(){var g=document.querySelector('#top .hero-glass'),fb=document.querySelector('#top .figbar'),rows=document.querySelectorAll('#top .hmenu.sp>ol>li>.hm-row');if(!g||!fb||!rows.length)return;
   var t=null;
-  function fit(){if(document.querySelector('#top .hm-row[aria-expanded="true"]')||document.getElementById('top').classList.contains('news-on'))return;
-    var i;for(i=0;i<rows.length;i++){rows[i].style.paddingTop='';rows[i].style.paddingBottom=''}g.style.marginTop='';
+  function fit(){if(document.querySelector('#top .hm-row[aria-expanded="true"]')||document.getElementById('top').classList.contains('news-on')){g.style.top='';return}
+    var i;for(i=0;i<rows.length;i++){rows[i].style.paddingTop='';rows[i].style.paddingBottom=''}g.style.marginTop='';g.style.top='';
     // 메뉴 줄 사이 간격을 기본보다 조금 좁게
     var base=Math.max(1,(parseFloat(getComputedStyle(rows[0]).paddingTop)||0)*.68);
     for(i=0;i<rows.length;i++){rows[i].style.paddingTop=base+'px';rows[i].style.paddingBottom=base+'px'}
-    var over=(oy(g)+g.offsetHeight)-(oy(fb)-8);if(over<=0)return;
+    var over=(oy(g)+g.offsetHeight)-(oy(fb)-8);if(over<=0){if(over<0)g.style.top=(-over)+'px';return}
     var v=Math.max(1,base-over/(rows.length*2));
     for(i=0;i<rows.length;i++){rows[i].style.paddingTop=v+'px';rows[i].style.paddingBottom=v+'px'}
     var rest=(oy(g)+g.offsetHeight)-(oy(fb)-8);if(rest>0)g.style.marginTop=(-Math.min(rest,40))+'px'}
   function oy(e){var y=0,top=document.getElementById('top');while(e&&e!==top){y+=e.offsetTop;e=e.offsetParent}return y}
   function q(){clearTimeout(t);t=setTimeout(fit,120)}
+  if(window.MutationObserver){var mo=new MutationObserver(function(){if(document.querySelector('#top .hm-row[aria-expanded="true"]')||document.getElementById('top').classList.contains('news-on'))g.style.top='';else{q();setTimeout(fit,700);setTimeout(fit,1400)}});for(var k=0;k<rows.length;k++)mo.observe(rows[k],{attributes:true,attributeFilter:['aria-expanded']});mo.observe(document.getElementById('top'),{attributes:true,attributeFilter:['class']})}
   fit();[600,1800,3600].forEach(function(ms){setTimeout(fit,ms)});window.addEventListener('load',fit);window.addEventListener('resize',q);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
