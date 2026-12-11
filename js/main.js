@@ -340,7 +340,7 @@ window.VLG=(function(){
 /* PC: 메뉴 이미지를 박스 오른쪽에 크게 (이미지 요소를 옮겨서 확대 보기·화살표 그대로 사용) — 첫 화면·2페이지 각각 */
 (function(){
   if(!document.querySelector('.vpanel'))return;
-  var mq=window.matchMedia('(min-width:901px)'),moved=null,home=null,cvp=null,KEYS=['hm1','hm2','hm3','hm5','hm6','hm7','hm8','hm12'];
+  var mq=window.matchMedia('(min-width:901px)'),moved=null,home=null,cvp=null,KEYS=['hm1','hm2','hm3','hm5','hm6','hm7','hm8','hm12','hm14'];
   function back(){if(moved&&home){home.appendChild(moved)}moved=null;home=null;if(cvp)cvp.classList.remove('on');cvp=null;var bn=document.querySelector('.vbanner');if(bn){bn.style.height='';bn.style.width=''}if(window.__vbPlace)window.__vbPlace()}
   function lay(){
     if(!moved||!cvp)return;
@@ -543,7 +543,7 @@ window.VLG=(function(){
 
 /* 1페이지 메뉴 전환: 공간 메뉴(기본) ↔ 르웨스트 소식 메뉴(소식 항목이 열려 있는 동안) */
 (function(){var top=document.getElementById('top');if(!top)return;
-  var NW=['hm1','hm2','hm3','hm4'],SP=['hm5','hm6','hm7','hm8','hm13'];
+  var NW=['hm1','hm2','hm3','hm4'],SP=['hm5','hm6','hm13','hm14'];
   function ex(k){var r=document.querySelector('.hm-row[aria-controls="'+k+'"]');return !!r&&r.getAttribute('aria-expanded')==='true'}
   function sync(){top.classList.toggle('news-on',NW.some(ex));top.classList.toggle('hero2',SP.some(ex))}
   if(window.MutationObserver){var mo=new MutationObserver(sync);NW.concat(SP).forEach(function(k){var r=document.querySelector('.hm-row[aria-controls="'+k+'"]');if(r)mo.observe(r,{attributes:true,attributeFilter:['aria-expanded']})})}

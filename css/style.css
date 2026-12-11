@@ -1816,3 +1816,6 @@ button.vlet{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
 .nwp-x{display:block;width:100%;margin-top:16px;min-height:52px;border:1px solid rgba(255,255,255,.55);background:none;color:#fff;font:inherit;font-size:18px;cursor:pointer}
 .nwp-x:hover{background:rgba(255,255,255,.14)}
 @media(max-width:900px){.nwp{padding-top:74px}.nwp-c{padding:22px 16px 16px}.nwp ol b{font-size:21px}.nwp ol em{font-size:14px}}
+/* 1페이지 '오시는 길'이 열려 있을 때(PC): 글 상자를 2페이지와 같은 폭으로, 숫자 띠는 잠시 숨겨 버튼이 가리지 않게 */
+@media(min-width:901px){#top:has(.hm-row[aria-controls="hm14"][aria-expanded="true"]) .hero-glass{width:472px}
+  #top:has(.hm-row[aria-controls="hm14"][aria-expanded="true"]) .figbar{opacity:0;visibility:hidden}}
