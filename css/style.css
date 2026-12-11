@@ -2119,3 +2119,7 @@ img,video,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 }
 @media (max-width:374px){.hd-tel{font-size:17.5px;padding:0}}
 @media (max-width:340px){.hd-tel{font-size:16px;padding:0}}
+
+/* ===== v69: 우측 원형 버튼 — 페이지에 붙어 같이 넘어가지 않고 화면 같은 자리에 고정 ===== */
+body:not(.sec-on) .hero .orbit{position:fixed}
+body:not(.sec-on) #guide .orbit{display:none}
