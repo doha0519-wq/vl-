@@ -404,21 +404,27 @@ window.VLG=(function(){
 (function(){
   if(!window.matchMedia||!matchMedia('(pointer:coarse)').matches)return;
   var armed=false,last=0,toast=null,tt=null;
-  function arm(){if(armed)return;armed=true;try{history.pushState({vlg:'guard'},'')}catch(e){}}
-  ['pointerup','touchend','click','keydown'].forEach(function(ev){window.addEventListener(ev,arm,{capture:true,passive:true})});
+  // 기록 한 칸은 '실제로 화면을 누른 순간'에만 넣음. 스크롤만 하다 손을 뗀 순간(누른 것으로 치지 않음)에 넣으면
+  // 크롬·삼성 인터넷이 그 칸을 건너뛰어 뒤로 가기 한 번에 바로 나가 버리고, 그 뒤로는 다시 막을 수도 없게 됨
+  function arm(e){if(armed)return;
+    var u=navigator.userActivation;
+    if(u){if(!u.isActive)return}else if(e&&e.type==='touchend')return;
+    if(history.state&&history.state.vlg)return;
+    armed=true;try{history.pushState({vlg:'guard'},'')}catch(_){armed=false}}
+  ['pointerup','touchend','mousedown','click','keydown'].forEach(function(ev){window.addEventListener(ev,arm,{capture:true,passive:true})});
   function say(t){if(!toast){toast=document.createElement('div');toast.className='bk-toast';toast.setAttribute('role','status');document.body.appendChild(toast)}
     toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2400)}
   window.addEventListener('popstate',function(e){
     if(!armed)return;
     // 상세 화면(계산기·사진 크게 보기·펼친 메뉴 등)을 닫는 뒤로 가기에는 안내를 띄우지 않음.
     // 브라우저가 기록 한 칸을 건너뛰어 맨 처음 칸까지 내려온 경우에는 조용히 한 칸만 다시 채움
-    if(window.__vlgT&&Date.now()-window.__vlgT<400){if(!(e.state&&e.state.vlg)&&!location.hash){try{history.pushState({vlg:'guard'},'')}catch(_){}}return}
+    if(window.__vlgT&&Date.now()-window.__vlgT<400){if(!(e.state&&e.state.vlg)&&!location.hash)armed=false;return}
     if((e.state&&e.state.vlg)||location.hash)return;
     if(document.body.classList.contains('sec-on')||document.body.classList.contains('hm-open')||document.querySelector('.lb.on,.nav.on'))return;
     var now=Date.now();
-    if(now-last<2500){history.back();return}
-    last=now;say('뒤로 가기를 한 번 더 누르면 홈페이지를 나가요');
-    try{history.pushState({vlg:'guard'},'')}catch(_){}
+    // 안내만 띄우고 맨 처음 칸에 그대로 머묾 → 한 번 더 누르면 나감.
+    // (누른 동작 없이 칸을 다시 넣으면 브라우저가 건너뛰는 칸이 되므로, 다음에 화면을 누를 때 다시 채움)
+    last=now;armed=false;say('뒤로 가기를 한 번 더 누르면 홈페이지를 나가요');
   });
   window.addEventListener('pageshow',function(e){if(e.persisted){armed=false;last=0}});
 })();
