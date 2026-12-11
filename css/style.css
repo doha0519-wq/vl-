@@ -1529,3 +1529,13 @@ main>section:not(.hero):not(.show){display:none}
 .lb .lb-calc{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:auto;height:auto;min-height:54px;padding:12px 26px;border:0;border-radius:999px;background:var(--ch);color:#1a1714;font-size:18px;font-weight:700;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.5)}.lb .lb-calc:hover{background:var(--ch2);color:#1a1714}.lb .lb-calc:not([hidden])~.zhint{display:none}.lb.zoomed .lb-calc{opacity:0;pointer-events:none}
 @media (max-width:700px){.lb .lb-calc{font-size:16.5px;padding:10px 20px;bottom:34px}}
 @media (min-width:701px){.lb .lb-calc{left:auto;right:28px;bottom:28px;transform:none}}
+/* 계산하기 버튼: 눈에 띄는 색 + 테두리를 도는 빛 */
+@property --ca{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes caSpin{to{--ca:360deg}}
+@keyframes caPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,122,69,.55),0 8px 26px rgba(0,0,0,.45)}50%{box-shadow:0 0 0 10px rgba(255,122,69,0),0 8px 26px rgba(0,0,0,.45)}}
+.lb .lb-calc,.hm-go.calc-go{border:3px solid transparent;color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.35);
+  background:linear-gradient(135deg,#e5532d,#c8371f) padding-box,conic-gradient(from var(--ca),#fff 0deg,#ffd86b 60deg,#e5532d 150deg,#c8371f 210deg,#ffd86b 300deg,#fff 360deg) border-box;
+  animation:caSpin 2.4s linear infinite,caPulse 1.8s ease-in-out infinite}
+.lb .lb-calc:hover,.hm-go.calc-go:hover{color:#fff;background:linear-gradient(135deg,#f0623a,#d4432a) padding-box,conic-gradient(from var(--ca),#fff,#ffd86b,#e5532d,#c8371f,#ffd86b,#fff) border-box}
+.hm-go.calc-go{font-size:1.05em;padding:9px 22px}
+@media (prefers-reduced-motion:reduce){.lb .lb-calc,.hm-go.calc-go{animation:none}}
