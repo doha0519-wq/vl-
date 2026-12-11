@@ -9,7 +9,7 @@ window.VLG=(function(){
   function release(){setTimeout(prune,0)}
   window.addEventListener('popstate',function(){
     if(ign>0){ign--;window.__vlgT=Date.now();return}
-    if(!S.length)return;
+    if(!S.length){mainBack();return}
     window.__vlgT=Date.now();
     var id=S.pop(),k=0;
     while(!is(id)&&S.length){id=S.pop();k++}
@@ -17,6 +17,17 @@ window.VLG=(function(){
     if(is(id))L[id].close();
     setTimeout(function(){if(!ign)prune()},0);
   });
+  // 메인 화면에서 뒤로가기: 한 번은 안내만 띄우고, 이어서 한 번 더 누르면 나감 (세부 화면은 위 코드대로 그냥 한 칸 뒤로)
+  var gT=0,toast=null,tt=0;
+  function arm(){try{history.pushState({vlg:'guard'},'')}catch(e){}}
+  function tip(){try{if(!toast){toast=document.createElement('div');toast.className='bk-tip';toast.setAttribute('role','status');toast.textContent='한 번 더 누르면 홈페이지에서 나갑니다';document.body.appendChild(toast)}
+    toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2500)}catch(e){}}
+  function mainBack(){var now=Date.now(),st=history.state,mine=!!(st&&st.vlg);
+    if(location.hash&&!mine)return;
+    if(now-gT<2500){if(!mine){gT=0;history.back()}return}
+    gT=now;tip();if(!mine)arm()}
+  var armed=false;function first(){if(armed)return;armed=true;if(!(history.state&&history.state.vlg==='guard'))arm()}
+  ['pointerdown','touchstart','keydown'].forEach(function(n){window.addEventListener(n,first,{capture:true,passive:true})});
   // 뒤로·앞으로 가기로 페이지가 되살아날 때 화면이 잠겨 멈춘 것처럼 보이지 않게 정리
   window.addEventListener('pageshow',function(e){if(e.persisted){document.body.style.overflow='';var v=document.querySelector('.veil');if(v)v.classList.remove('on');S=[];ign=0}});
   return {open:open,release:release,depth:function(){return S.length},reg:function(id,is,close){L[id]={is:is,close:close}}};
