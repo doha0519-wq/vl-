@@ -165,52 +165,30 @@
     </div>
     <div class="calc rv">
       <div class="form">
-        <p class="cq-guide">항목을 누르면 고르실 수 있어요</p>
-        <div class="cq">
-          <button type="button" class="cq-h" aria-expanded="false"><span class="cq-n">01</span><span class="cq-t">타입</span><output class="cq-v" id="vType"></output><i aria-hidden="true"></i></button>
-          <div class="cq-b"><div><div class="seg" id="cType"></div></div></div>
-        </div>
-        <div class="cq">
-          <button type="button" class="cq-h" aria-expanded="false"><span class="cq-n">02</span><span class="cq-t">입주 인원</span><output class="cq-v" id="vPpl"></output><i aria-hidden="true"></i></button>
-          <div class="cq-b"><div><div class="seg" id="cPpl"><button type="button" data-v="1" aria-pressed="true"><b>1</b>인 (혼자)</button><button type="button" data-v="2" aria-pressed="false"><b>2</b>인 (부부)</button></div></div></div>
-        </div>
-        <div class="cq">
-          <button type="button" class="cq-h" aria-expanded="false"><span class="cq-n">03</span><span class="cq-t">의무식 <small>1인 월 30식</small></span><output class="cq-v" id="oMand"></output><i aria-hidden="true"></i></button>
-          <div class="cq-b"><div><div class="seg" id="cMand"><button type="button" data-v="1" aria-pressed="true">이용</button><button type="button" data-v="0" aria-pressed="false">정지</button></div><p class="fhint">(월 단위 정지 가능)</p></div></div>
-        </div>
-        <div class="cq">
-          <button type="button" class="cq-h" aria-expanded="false"><span class="cq-n">04</span><span class="cq-t"><span id="mealLbl">추가 식사</span></span><output class="cq-v" id="oMeal"></output><i aria-hidden="true"></i></button>
-          <div class="cq-b"><div><div class="step-row"><div class="step"><button type="button" data-step="cMeal" data-d="-1" aria-label="식사 1식 줄이기">−</button><input id="cMeal" type="number" inputmode="numeric" min="0" max="180" step="1" value="0" aria-label="한 달 식사 횟수 (세대 전체)"><button type="button" data-step="cMeal" data-d="1" aria-label="식사 1식 늘리기">+</button></div><span class="unit">식 / 한 달 · 1식 15,000원</span></div></div></div>
-        </div>
-        <div class="cq">
-          <button type="button" class="cq-h" aria-expanded="false"><span class="cq-n">05</span><span class="cq-t">웰니스클럽</span><output class="cq-v" id="oWell"></output><i aria-hidden="true"></i></button>
-          <div class="cq-b"><div><div class="seg" id="cWell"><button type="button" data-v="0" aria-pressed="true">이용 안 함</button><button type="button" data-v="120" aria-pressed="false">헬스·사우나</button><button type="button" data-v="170" aria-pressed="false">골프·헬스·사우나</button></div><div class="seg" id="cWellN" style="margin-top:10px" hidden><button type="button" data-v="1" aria-pressed="false">1명만</button><button type="button" data-v="2" aria-pressed="true">2명 모두</button></div><p class="fhint">입주민 50% 할인가 · 1년 단위</p></div></div>
-        </div>
-        <div class="cq-info">
-          <div><span>보증금</span><output id="oDep"></output><small><span id="dLo"></span> ~ <span id="dHi"></span> 중 중간</small></div>
-          <div><span>난방·전기료</span><output id="oUtil"></output><small id="utilHint"></small></div>
+        <p class="qn"><i>1</i>타입을 고르세요</p>
+        <div class="seg big-seg" id="cType"></div>
+        <p class="qn"><i>2</i>몇 분이 사시나요?</p>
+        <div class="seg ppl" id="cPpl"><button type="button" data-v="1" aria-pressed="true"><span>1인</span><b id="pp1"></b></button><button type="button" data-v="2" aria-pressed="false"><span>2인 (부부)</span><b id="pp2"></b></button></div>
+        <p class="qn"><i>+</i>추가하실 것만 누르세요</p>
+        <div class="adds" id="cAdd">
+          <button type="button" data-k="meal" aria-pressed="false"><span class="ck" aria-hidden="true"></span><span class="nm">하루 한 끼 더<small>1식 15,000원</small></span><b id="aMeal"></b></button>
+          <button type="button" data-k="well" aria-pressed="false"><span class="ck" aria-hidden="true"></span><span class="nm">헬스 + 사우나<small>1인 연 120만원</small></span><b id="aWell"></b></button>
+          <button type="button" data-k="golf" aria-pressed="false"><span class="ck" aria-hidden="true"></span><span class="nm">골프 + 헬스 + 사우나<small>1인 연 170만원</small></span><b id="aGolf"></b></button>
         </div>
       </div>
 
       <div class="folio" aria-live="polite">
         <div class="fh"><b>ESTIMATE</b><span id="fType"></span></div>
-        <div class="total"><small>매달 실제로 나가는 돈</small><strong><span id="tMonth">215</span><u>만원</u></strong></div>
+        <div class="total"><small>한 달 예상 생활비</small><strong><span id="tMonth">215</span><u>만원</u></strong></div>
         <ul class="rows">
-          <li><h4>Monthly</h4></li>
-          <li><span>기본 월 이용료<em id="rBaseN"></em></span><b id="rBase"></b></li>
-          <li id="liMand"><span>의무식 정지 차감<em id="rMandN"></em></span><b id="rMand"></b></li>
-          <li id="liMeal"><span id="rMealT">추가 식사</span><b id="rMeal"></b></li>
-          <li id="liWell"><span>웰니스클럽 회원권<em id="rWellN"></em></span><b id="rWell"></b></li>
-          <li id="liUtil"><span>세대별 난방 · 전기료<em id="rUtilN"></em></span><b id="rUtil"></b></li>
-          <li class="sum"><span>월 납부 합계</span><b id="rSum"></b></li>
+          <li><span>월 이용료<em id="rBaseN"></em></span><b id="rBase"></b></li>
+          <li><span>난방 · 전기료<em id="rUtilN"></em></span><b id="rUtil"></b></li>
+          <li id="liMeal" hidden><span>하루 한 끼 더<em id="rMealN"></em></span><b id="rMeal"></b></li>
+          <li id="liWell" hidden><span id="rWellT">헬스 + 사우나</span><b id="rWell"></b></li>
         </ul>
-        <ul class="rows">
-          <li><h4>Total</h4></li>
-          <li><span>1년 납부 합계<em id="yNote"></em></span><b id="y1"></b></li>
-          <li><span>2년 (최소 의무 거주)</span><b id="y2"></b></li>
-        </ul>
+        <div class="dep"><small>보증금</small><b id="oDep"></b><span>층·향에 따라 다름</span></div>
         <div class="acts"><a class="btn b-ch" href="%%APPLY%%" target="_blank" rel="noopener">이 조건으로 상담 신청 <span class="ar"></span></a><a class="btn b-ln" href="tel:%%PHONE%%">전화 %%PHONE%%</a></div>
-        <p class="calc-note">참고용 추정입니다 (%%UPDATED%% 자료 기준, 부가세·선택 서비스 제외). 실제 금액은 계약 전 꼭 확인하세요. 보증금은 코람코자산신탁 계좌로만 받습니다.</p>
+        <p class="calc-note">%%UPDATED%% 기준 참고 금액 · 부가세 별도 · 실제 금액은 계약서로 확인</p>
       </div>
     </div>
   </div>

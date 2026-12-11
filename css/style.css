@@ -1464,3 +1464,32 @@ body.hm-open .hero2.hm-on .figbar{position:absolute}
 .vlet-t{font-family:var(--ser);font-size:18px;font-weight:400;letter-spacing:.14em;margin-right:-.14em}
 @media (max-width:900px){.vlet-t{font-size:14.5px;letter-spacing:.1em;margin-right:-.1em}}
 @media (max-width:360px){.vlet-t{font-size:13.5px;letter-spacing:.06em}}
+
+/* 한 달 생활비 계산 (단순형) */
+.qn{display:flex;align-items:center;gap:14px;font-family:var(--ser);font-size:23px;color:var(--ivory);margin:0 0 16px}
+.qn:not(:first-child){margin-top:40px}
+.qn i{font-style:normal;font-family:var(--lat);font-size:22px;width:40px;height:40px;border:1px solid var(--ch);color:var(--ch2);border-radius:50%;display:grid;place-items:center;flex:none;font-variant-numeric:lining-nums}
+.big-seg{display:grid;grid-template-columns:repeat(5,1fr)}
+.big-seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:84px;padding:10px 4px}
+.big-seg button b{font-size:30px;margin:0;line-height:1.1}
+.big-seg button span{font-size:14.5px;opacity:.8;white-space:nowrap}
+.seg.ppl{display:grid;grid-template-columns:1fr 1fr}
+.seg.ppl button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:104px;gap:2px}
+.seg.ppl button span{font-size:18.5px}
+.seg.ppl button b{font-size:34px;margin:0;line-height:1.15;font-variant-numeric:lining-nums}
+.adds{display:grid;gap:8px}
+.adds button{display:flex;align-items:center;gap:16px;width:100%;min-height:76px;padding:12px 18px;background:transparent;border:1px solid var(--lineL);color:var(--ivory);cursor:pointer;text-align:left;font-size:19px;transition:all .3s}
+.adds button:hover{border-color:var(--ch2)}
+.adds .ck{width:30px;height:30px;border:1.5px solid var(--ch2);flex:none;display:grid;place-items:center}
+.adds .nm{flex:1;line-height:1.35}.adds .nm small{display:block;font-size:14.5px;color:#b9ad9c}
+.adds b{font-family:var(--lat);font-weight:500;font-size:25px;color:var(--ch2);white-space:nowrap;font-variant-numeric:lining-nums}
+.adds button[aria-pressed=true]{background:rgba(176,141,87,.2);border-color:var(--ch)}
+.adds button[aria-pressed=true] .ck{background:var(--ch);border-color:var(--ch)}
+.adds button[aria-pressed=true] .ck::after{content:"";width:8px;height:15px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+#calc .rows li{font-size:19px;padding:12px 0}#calc .rows li b{font-size:26px}#calc .rows li em{font-size:14.5px}
+.dep{padding:22px 0 4px}.dep small{display:block;font-size:16.5px;color:#c9bdac}
+.dep b{display:block;font-family:var(--lat);font-weight:500;font-size:28px;color:var(--ivory);line-height:1.35;font-variant-numeric:lining-nums}
+.dep span{font-size:14.5px;color:#9a8e7d}
+@media (max-width:560px){.big-seg{grid-template-columns:repeat(3,1fr)}.big-seg button b{font-size:27px}.seg.ppl button b{font-size:28px}.adds button{padding:12px 12px;gap:12px;font-size:17.5px}.adds b{font-size:21px}.dep b{font-size:23px}.qn{font-size:21px}}
+#calc .seg.big-seg{grid-template-columns:repeat(5,1fr);gap:8px}#calc .seg.ppl{grid-template-columns:1fr 1fr}#calc .seg.big-seg button{min-height:84px;padding:8px 2px}#calc .seg.big-seg button span{font-size:14px;font-weight:500}#calc .seg.ppl button{min-height:100px}#calc .seg.ppl button b{font-size:32px}
+@media (max-width:700px){#calc .seg.big-seg{grid-template-columns:repeat(3,1fr)}#calc .seg.ppl button b{font-size:27px}}
