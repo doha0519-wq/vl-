@@ -830,3 +830,6 @@ window.VLG=(function(){
   document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
     if(h.indexOf('tel:')===0)nv('custom001');else if(h.indexOf('pf.kakao.com')>-1)nv('custom002')}catch(_){}},true);
 })();
+/* 스크롤을 조금이라도 내리면 body.scr (모바일 상단에서 소식·전화번호 숨김용) */
+(function(){function u(){try{document.body.classList.toggle('scr',(window.scrollY||0)>40)}catch(e){}}
+  window.addEventListener('scroll',u,{passive:true});window.addEventListener('pageshow',u);u()})();

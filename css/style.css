@@ -2389,3 +2389,9 @@ body.lfv-on .kko{display:none}
 .kk-a svg{width:20px;height:20px;flex:none}
 .kk-ft{text-align:left;margin-top:16px}
 @media (max-width:900px){.kk-a{font-size:16px}}
+
+/* v88 — 모바일: 스크롤을 내리거나 세부 페이지에서는 상단에 VL 로고만 남김 (소식·전화번호는 메인 첫 화면에서만) */
+@media (max-width:900px){
+  .hd .vlet,.hd .hd-r{transition:opacity .3s ease,visibility .3s}
+  body.scr .hd .vlet,body.scr .hd .hd-r,body.sec-on .hd .vlet,body.sec-on .hd .hd-r{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+}
