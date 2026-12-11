@@ -428,3 +428,10 @@ window.VLG=(function(){
     if(t)t.textContent=o?'접기':'펼쳐보기';
     if(o)setTimeout(function(){try{m.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},350)})});
 })();
+
+/* 1~3페이지 아래 구역은 숨김. 메뉴·버튼으로 찾아갈 때만 그 구역을 펼쳐서 보여 줌 */
+(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  var id=a.getAttribute('href').slice(1);if(!id)return;var s=document.getElementById(id);if(!s)return;
+  var sec=s.closest('main>section');if(sec&&!sec.classList.contains('hero'))sec.classList.add('show')},true);
+  var h=location.hash.slice(1),s=h&&document.getElementById(h);if(s){var sec=s.closest('main>section');if(sec)sec.classList.add('show')}
+})();

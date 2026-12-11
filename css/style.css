@@ -1514,3 +1514,5 @@ body.hm-open .hero2.hm-on .figbar{position:absolute}
 .umore>div{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .7s}
 .umore.open{grid-template-rows:1fr}.umore.open>div{visibility:visible;transition:none;padding-top:14px}
 @media (max-width:900px){.ucover{aspect-ratio:4/3}.ucover-l{padding:18px 16px}.ucover-l b{font-size:22px}.ucover-l i{width:48px;height:48px}.umore.open>div{padding-top:8px}}
+/* 1~3페이지 아래 구역 숨김 (메뉴로 찾아갈 때만 표시) */
+main>section:not(.hero):not(.show){display:none}
