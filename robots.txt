@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://doha0519-wq.github.io/vl-/sitemap.xml
+Sitemap: https://xn--vl-rc2iu0tyug3sbwqg18c16iby4a.com/sitemap.xml
+#DaumWebMasterTool:9c5841cc9c2f423fc17b49e1529a66584c48cf5898ea0efc193727b97c31ed68:gF204Is8/X13k/s8CuODvQ==

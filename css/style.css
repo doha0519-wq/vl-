@@ -2376,3 +2376,16 @@ body.sec-on main>section.lf.lf.lf{display:none!important}
 .hd.solid:not(.ondk) .vlet{background:#1c1a17;box-shadow:0 4px 14px rgba(28,26,23,.22)}
 .hd.solid.ondk .hd-logo,.hd.solid.ondk .hd-logo .hl-m,.hd.solid.ondk .hd-logo .hl-w{color:#fff}
 .hd.solid.ondk .hd-tel,.hd.solid.ondk .hd-r .menu-btn{color:#fff}
+
+/* v87 — 카카오톡 상담: 둥근 노란 버튼(전화·예약 위) + 안내 링크 */
+.kko{position:fixed;z-index:84;right:40px;bottom:308px;width:64px;height:64px;border-radius:50%;background:#FEE500;color:#191919;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.32);transition:transform .25s ease,opacity .4s}
+.kko svg{width:56%;height:56%}
+.kko:hover,.kko:focus-visible{transform:scale(1.06)}
+@media (max-height:820px) and (min-width:901px){.kko{bottom:298px}}
+@media (max-width:900px){.kko{right:19px;bottom:220px;width:54px;height:54px}body.hm-open:not(.svc-on) .kko{opacity:0;pointer-events:none}}
+body.lfv-on .kko{display:none}
+.kk-ln{margin:18px 0 0;text-align:center}
+.kk-a{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;background:#FEE500;color:#191919!important;font-size:16.5px;font-weight:700;text-decoration:none;line-height:1.2}
+.kk-a svg{width:20px;height:20px;flex:none}
+.kk-ft{text-align:left;margin-top:16px}
+@media (max-width:900px){.kk-a{font-size:16px}}

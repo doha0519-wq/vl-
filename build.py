@@ -2,7 +2,7 @@
 """VL르웨스트 안내 페이지 생성기 — 내용(숫자·문구)은 아래 DATA만 고치고 `python3 build.py` 실행"""
 import html, json, os
 E = lambda s: html.escape(str(s), quote=True)
-SITE_URL = "https://doha0519-wq.github.io/vl-/"
+SITE_URL = "https://xn--vl-rc2iu0tyug3sbwqg18c16iby4a.com/"  # 마곡롯데vl르웨스트.com
 PHONE = "1666-9389"
 APPLY = "https://naver.me/GB3C3xUA"
 CHANNEL = "https://www.youtube.com/@SILVERTOWN00"
@@ -125,8 +125,8 @@ faq = '\n'.join(f'<details><summary>{q}</summary><div><p>{a}</p></div></details>
 faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a.replace('<b>', '').replace('</b>', ''))}} for q, a in FAQ]}
 place_ld = {"@context": "https://schema.org", "@type": "Residence", "name": "VL르웨스트 (VL Lewest)", "description": "서울 강서구 마곡의 810세대 임대형 노인복지주택(시니어 레지던스). 롯데건설 시공, 롯데호텔앤리조트 운영 지원.",
             "address": {"@type": "PostalAddress", "streetAddress": "마곡중앙3로 16", "addressLocality": "강서구", "addressRegion": "서울특별시", "addressCountry": "KR"},
-            "geo": {"@type": "GeoCoordinates", "latitude": 37.562971, "longitude": 126.824553}, "image": SITE_URL + "img/full/vl-lewest-01.jpg"}
-org_ld = {"@context": "https://schema.org", "@type": "Organization", "name": "VL르웨스트 김대한 팀장 입주 상담", "telephone": "+82-1666-9389", "sameAs": [CHANNEL]}
+            "geo": {"@type": "GeoCoordinates", "latitude": 37.562971, "longitude": 126.824553}, "image": SITE_URL + "img/full/vl-lewest-01.jpg", "url": SITE_URL}
+org_ld = {"@context": "https://schema.org", "@type": "Organization", "name": "VL르웨스트 김대한 팀장 입주 상담", "url": SITE_URL, "telephone": "+82-1666-9389", "sameAs": [CHANNEL]}
 
 page = open('template.html', encoding='utf-8').read()
 for k, v in {'%%SUITES%%': suites, **{f'%%{k}%%': reel(*v) for k, v in SHORTS.items()}, '%%MOSAIC%%': mosaic, '%%STRIP%%': strip, '%%THUMBS%%': thumbs, '%%MORE%%': str(len(GALLERY) - 8),
@@ -141,6 +141,43 @@ for f in ('css/style.css', 'js/main.js'):
     page = page.replace(f'"{f}"', f'"{f}?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}"')
 page = page.replace('vlbuildid', hashlib.md5(page.encode('utf-8')).hexdigest()[:10])
 open('index.html', 'w', encoding='utf-8').write(page)
-open('sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}</loc><changefreq>monthly</changefreq></url></urlset>\n')
-open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n')
+import datetime
+TODAY = datetime.date.today().isoformat()
+open('sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq></url></urlset>\n')
+open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n#DaumWebMasterTool:9c5841cc9c2f423fc17b49e1529a66584c48cf5898ea0efc193727b97c31ed68:gF204Is8/X13k/s8CuODvQ==\n')
+open('CNAME', 'w').write('xn--vl-rc2iu0tyug3sbwqg18c16iby4a.com\n')
+open('googleea2dea8ef1f0d8b9.html', 'w').write('google-site-verification: googleea2dea8ef1f0d8b9.html')
+NAVER = '<meta name="naver-site-verification" content="f2fe88234d718167f0bc1109c1f1a26b42faec31">'
+TRK = page[page.index('<!--TRK-->'):page.index('<!--/TRK-->') + 11]
+# 기존 사이트 주소 → 새 화면 (색인 유지용 이동 페이지, sitemap에는 넣지 않음)
+MOVED = {'INTRO': '', '소개': '', '조감도및투시도': '', '단지정보': '', '단지배치도': '', '입지환경': 'hm14', '오시는-길': 'hm14', '커뮤니티': 'hm6', '층별안내도': 'hm6',
+         'LIFESTYLE': 'service', '시그니처-프로그램': 'service', 'VL-케어-매니저': 'svc-life', '펫프렌들리서비스': 'svc-life', '건강관리서비스': 'svc-health', '식단관리-서비스': 'svc-fnb',
+         '평면정보': 'hm5', '타입평면도': 'hm5', '유니트동영상': 'hm5', '상담예약': 'visit', '입주문의--1666-9389': 'visit'}
+for d, a in MOVED.items():
+    to = '../' + ('#' + a if a else '')
+    os.makedirs(d, exist_ok=True)
+    open(d + '/index.html', 'w', encoding='utf-8').write(f'<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<title>VL르웨스트 안내 페이지로 이동합니다</title>\n{NAVER}\n<meta name="robots" content="noindex,follow">\n<link rel="canonical" href="{SITE_URL}{"#" + a if a else ""}">\n<meta http-equiv="refresh" content="0; url={to}">\n<script>location.replace("{to}")</script>\n</head>\n<body><p><a href="{to}">VL르웨스트 안내 페이지로 이동</a></p></body>\n</html>\n')
+open('404.html', 'w', encoding='utf-8').write(f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>페이지를 찾을 수 없습니다 | VL르웨스트 입주 상담</title>
+{NAVER}
+<meta name="robots" content="noindex,follow">
+<style>body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#14120f;color:#f3efe6;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:center}}
+.w{{padding:32px 22px;max-width:520px}}h1{{font-size:26px;margin:0 0 14px;font-weight:700}}p{{font-size:18px;line-height:1.7;margin:0 0 26px;color:#d9d2c3}}
+a.b{{display:inline-block;margin:6px;padding:16px 26px;border-radius:999px;font-size:19px;font-weight:700;text-decoration:none;background:#f3dfae;color:#1c1a17}}a.b.o{{background:none;border:1px solid #f3dfae;color:#f3dfae}}
+small{{display:block;margin-top:26px;font-size:14px;color:#a59d8c}}</style>
+</head>
+<body>
+<div class="w"><h1>찾으시는 페이지가 없습니다</h1><p>주소가 바뀌었거나 없는 페이지입니다.<br>3초 뒤 VL르웨스트 안내 첫 화면으로 이동합니다.</p>
+<a class="b" href="tel:{PHONE}">전화 상담 {PHONE}</a><a class="b o" id="rv" href="/#visit">방문 예약</a><a class="b o" id="hm" href="/">첫 화면으로</a>
+<small>※ 이 페이지는 VL르웨스트 김대한 팀장이 정리한 입주 상담 안내 페이지이며 공식 홈페이지가 아닙니다.</small></div>
+<script>(function(){{var b=/github\\.io$/.test(location.hostname)?'/vl-/':'/';document.getElementById('rv').href=b+'#visit';document.getElementById('hm').href=b;setTimeout(function(){{location.replace(b)}},3000)}})();
+document.addEventListener('click',function(e){{try{{var a=e.target.closest('a');if(a&&a.getAttribute('href').indexOf('tel:')===0&&window.wcs){{var _conv={{}};_conv.type='custom001';wcs.trans(_conv)}}}}catch(_){{}}}});</script>
+{TRK}
+</body>
+</html>
+""")
 print('index.html', len(page))

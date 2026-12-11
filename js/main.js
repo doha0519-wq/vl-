@@ -475,7 +475,12 @@ window.VLG=(function(){
       // 서비스 세부 페이지는 한 번에 하나만 보이게 (탭으로 넘길 때 앞의 것이 쌓이지 않도록)
       if(sec.classList.contains('svc')||document.querySelector('main>section.svc.show'))secs().forEach(function(x){if(x!==sec)x.classList.remove('show')});
       sec.classList.add('show')}},true);
-  var h=location.hash.slice(1),s=h&&document.getElementById(h);if(s){var sec=s.closest('main>section');if(sec)sec.classList.add('show')}
+  // 주소 뒤 #이름으로 들어오면 해당 화면을 바로 연다 (옛 주소 이전용)
+  var h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(_){}
+  var s=h&&document.getElementById(h);
+  if(s){try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}
+    if(/^hm\d+$/.test(h)){var rw=document.querySelector('.hm-row[aria-controls="'+h+'"]');if(rw)setTimeout(function(){if(rw.getAttribute('aria-expanded')!=='true')rw.click()},900)}
+    else{var sec=s.closest('main>section');if(sec&&!sec.classList.contains('hero'))setTimeout(function(){var a=document.createElement('a');a.href='#'+h;a.style.display='none';a.addEventListener('click',function(e){e.preventDefault()});document.body.appendChild(a);a.click();document.body.removeChild(a)},60)}}
 })();
 
 /* 상단 메뉴표: 누르면 해당 페이지로 가면서 그 메뉴 줄을 펼침 */
@@ -519,6 +524,7 @@ window.VLG=(function(){
     var meal=!!(ml&&ml.checked),msg=$('vrMsg').value.trim();b.append('meal',meal?'식사 체험 신청':'');b.append('message',(meal?'[식사 체험 신청] ':'')+msg);b.append('agree','동의합니다');b.append('page',location.href);b.append('website',f.elements.website.value);
     busy=true;go.disabled=true;go.textContent='접수하는 중입니다…';
     fetch(URL_,{method:'POST',body:b}).then(function(r){return r.json()}).then(function(j){if(!j||j.result!=='ok')throw 0;
+      if(window.VLconv)window.VLconv('lead');
       f.hidden=true;done.hidden=false;try{done.scrollIntoView({block:'center'});done.focus({preventScroll:true})}catch(_){}
     }).catch(function(){fail.hidden=false;try{fail.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){}
     }).then(function(){busy=false;go.disabled=false;go.textContent='방문 예약 접수하기'});
@@ -782,7 +788,7 @@ window.VLG=(function(){
     document.getElementById('lfvT').textContent=m[1];document.getElementById('lfvD').textContent=m[2];cn.textContent=n;
     for(var i=1;i<=n;i++){var f=k+'_'+(i<10?'0':'')+i+'.jpg',s=document.createElement('div');s.className='lfv-s';
       var im=document.createElement('img');im.src='img/life/'+f;im.alt=m[1]+' 사진 '+i+' / '+n;im.draggable=false;im.width=1080;im.height=1350;if(Math.abs(i-1-at)>1)im.loading='lazy';s.appendChild(im);tr.appendChild(s);
-      var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','사진 '+i+' 보기');b.innerHTML='<img src="img/life/t/'+f+'" alt="" draggable="false">';
+      var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','사진 '+i+' 보기');b.innerHTML='<img src="img/life/t/'+f+'" alt="'+m[1]+' 작은 사진 '+i+'" draggable="false">';
       (function(j){b.addEventListener('click',function(){auto(false);go(j)})})(i-1);th.appendChild(b)}
     v.hidden=false;document.body.classList.add('lfv-on');on=true;runAll();cur=-1;lock=Date.now()+400;tr.scrollLeft=at*tr.clientWidth;mark(at);VLG.open('lf');try{document.getElementById('lfvX').focus({preventScroll:true})}catch(_){}}
   function shut(){on=false;auto(false);v.hidden=true;runAll();if(vid&&!held&&!reduce){var r=vid.getBoundingClientRect();if(r.bottom>80&&r.top<window.innerHeight-80){var pp=vid.play();if(pp&&pp.catch)pp.catch(function(){})}}document.body.classList.remove('lfv-on');tr.innerHTML='';th.innerHTML='';if(last)try{last.focus({preventScroll:true})}catch(_){}}
@@ -814,4 +820,13 @@ window.VLG=(function(){
   function q(){clearTimeout(t);t=setTimeout(fit,120)}
   if(window.MutationObserver){var mo=new MutationObserver(function(){if(document.querySelector('#top .hm-row[aria-expanded="true"]')||document.getElementById('top').classList.contains('news-on'))g.style.top='';else{q();setTimeout(fit,700);setTimeout(fit,1400)}});for(var k=0;k<rows.length;k++)mo.observe(rows[k],{attributes:true,attributeFilter:['aria-expanded']});mo.observe(document.getElementById('top'),{attributes:true,attributeFilter:['class']})}
   fit();[600,1800,3600].forEach(function(ms){setTimeout(fit,ms)});window.addEventListener('load',fit);window.addEventListener('resize',q);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+
+/* 전환 추적: 네이버(예약 lead · 전화 custom001 · 카카오톡 custom002) + 스마트로그(예약) — 실패해도 화면 동작에는 영향 없음 */
+(function(){
+  function nv(t){try{if(!window.wcs)return;if(!window.wcs_add)window.wcs_add={};window.wcs_add.wa='s_151443f8e1b4';var _conv={};_conv.type=t;window.wcs.trans(_conv)}catch(e){}}
+  window.VLconv=function(t){nv(t);
+    if(t==='lead'){try{window.hpt_trace_info={'_mode':'q','_memid':''};var s=document.createElement('script');s.src='//cdn.smlog.co.kr/core/smart.js';s.charset='utf-8';document.body.appendChild(s)}catch(e){}}};
+  document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+    if(h.indexOf('tel:')===0)nv('custom001');else if(h.indexOf('pf.kakao.com')>-1)nv('custom002')}catch(_){}},true);
 })();
