@@ -34,7 +34,7 @@ PROGRAM = [  # 출처: VL르웨스트 환영합니다.pdf 6·7쪽 (12월 프로�
     ("원데이 · 이벤트", "ONE-DAY · 공연 · 강연", "oneday", "원데이 클래스 · 특별 이벤트"),
 ]
 VIDEOS = [  # 실버타운연구소 유튜브 (@SILVERTOWN00)
-    ("lvn-it9Oo6M", "VL르웨스트 둘러보기 — 실버타운연구소"),
+    ("lvn-it9Oo6M", "VL르웨스트 둘러보기"),
     ("Sagkwq1Jkek", "마곡 롯데 VL르웨스트 — 임대형 고급 시니어 레지던스"),
     ("sAEHDUJ1m5M", "VL르웨스트 1인 보증금과 생활비는?"),
     ("eqBZkxAp3Q0", "VL르웨스트 부부 입주비용은?"),
@@ -126,7 +126,7 @@ faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
 place_ld = {"@context": "https://schema.org", "@type": "Residence", "name": "VL르웨스트 (VL Lewest)", "description": "서울 강서구 마곡의 810세대 임대형 노인복지주택(시니어 레지던스). 롯데건설 시공, 롯데호텔앤리조트 운영 지원.",
             "address": {"@type": "PostalAddress", "streetAddress": "마곡중앙3로 16", "addressLocality": "강서구", "addressRegion": "서울특별시", "addressCountry": "KR"},
             "geo": {"@type": "GeoCoordinates", "latitude": 37.562971, "longitude": 126.824553}, "image": SITE_URL + "img/full/vl-lewest-01.jpg"}
-org_ld = {"@context": "https://schema.org", "@type": "Organization", "name": "실버타운연구소", "url": "https://xn--2e0b69zpxdiqbq7gu7an84b.com/", "telephone": "+82-1666-9389", "sameAs": [CHANNEL]}
+org_ld = {"@context": "https://schema.org", "@type": "Organization", "name": "VL르웨스트 김대한 팀장 입주 상담", "telephone": "+82-1666-9389", "sameAs": [CHANNEL]}
 
 page = open('template.html', encoding='utf-8').read()
 for k, v in {'%%SUITES%%': suites, **{f'%%{k}%%': reel(*v) for k, v in SHORTS.items()}, '%%MOSAIC%%': mosaic, '%%STRIP%%': strip, '%%THUMBS%%': thumbs, '%%MORE%%': str(len(GALLERY) - 8),

@@ -2298,3 +2298,6 @@ body.sec-on main>section.lf.lf.lf{display:none!important}
 @media(max-width:1100px){.lf-as{grid-template-columns:repeat(2,1fr);gap:48px 24px}}
 @media(max-width:640px){.lf-as{grid-template-columns:1fr;gap:40px}.lf-pr{gap:10px;margin-top:16px}.lf-al .lf-gl i{width:16px;flex-basis:16px}}
 @media(prefers-reduced-motion:reduce){.lf-pr{opacity:1;transform:none;transition:none}.lf-al .lf-vp .lf-sl.on img{animation:none!important}.lf-mi .lf-tk{transition:none}}
+
+/* v78 화면의 '뒤로가기' 버튼 숨김 (휴대폰·브라우저 뒤로가기로 돌아감) */
+.sec-back,.sec-back.nw-back{display:none!important}
