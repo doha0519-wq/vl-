@@ -2091,3 +2091,18 @@ html{-webkit-touch-callout:none}
 body{-webkit-user-select:none;user-select:none}
 input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 img,video,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
+
+/* ===== v67: 휴대폰 상단 — 메뉴 버튼 없앰, 로고는 첫 화면으로, "르웨스트 소식"·전화번호 크게 ===== */
+@media (max-width:900px){
+  .hd .menu-btn{display:none}
+  .hd .wrap{grid-template-columns:auto 1fr auto;column-gap:6px;padding:0 10px}
+  .hd-logo{padding:4px 4px}
+  .hd-logo .hl-m{font-size:30px}.hd-logo .hl-w{font-size:8px}
+  .vlet{gap:8px;padding:10px 16px 10px 13px}
+  .vlet-t{font-size:17.5px;letter-spacing:.08em}
+  .vlet-fly{width:31px;height:20px}.vlet-fly svg{left:-11px;width:42px;height:20px}
+  .hd-tel{font-size:16.5px;min-height:42px;padding:8px 13px 8px 11px;gap:7px}
+  .hd-tel::before{width:8px;height:8px}
+}
+@media (max-width:374px){.vlet-fly{display:block;width:26px;height:17px}.vlet-fly svg{left:-9px;width:36px;height:17px}.vlet{gap:6px;padding:9px 12px 9px 10px}.vlet-t{font-size:16px;letter-spacing:.04em}.hd-tel{font-size:15px;padding:7px 10px 7px 9px;gap:6px}.hd-logo .hl-m{font-size:27px}.hd-logo .hl-w{font-size:7.5px}}
+@media (max-width:340px){.vlet-fly{display:none}.vlet{padding:9px 12px}.vlet-t{font-size:15.5px}.hd-tel{font-size:14px;padding:7px 9px 7px 8px}}

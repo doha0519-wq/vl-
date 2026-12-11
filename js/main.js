@@ -691,8 +691,13 @@ window.VLG=(function(){
 /* 첫 페이지 메뉴의 바로가기 항목(입주 상담팀장)은 다른 항목과 같은 줄 모양으로 */
 (function(){var l=document.querySelectorAll('.hm-lk');for(var i=0;i<l.length;i++)l[i].classList.add('hm-row')})();
 
-/* 휴대폰 상단 왼쪽 VL 로고: PC에서 로고 자리를 누를 때처럼 MENU 표를 엶 */
-(function(){var l=document.querySelector('.hd-logo'),m=document.querySelector('.menu-btn');if(l&&m)l.addEventListener('click',function(){m.click()})})();
+/* 휴대폰 상단 왼쪽 VL 로고: 누르면 첫 화면으로 */
+(function(){var l=document.querySelector('.hd-logo');if(!l)return;
+  // 열려 있는 화면을 뒤로 가기와 같은 방식으로 하나씩 닫고 첫 화면 맨 위로
+  function home(n){if(window.VLG&&VLG.depth&&VLG.depth()>0&&n<10){history.back();setTimeout(function(){home(n+1)},200);return}
+    var r=document.querySelector('.hm-row[aria-expanded="true"]');if(r)r.click();
+    window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},120)}
+  l.addEventListener('click',function(){home(0)})})();
 
 /* 사진·글 저장·복사 막기: 오른쪽 버튼·길게 누르기 메뉴, 복사·잘라내기, 끌어서 가져가기, 저장·인쇄·소스 보기 단축키. 입력칸 안에서는 평소대로 */
 (function(){
