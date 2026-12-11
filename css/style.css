@@ -2234,3 +2234,45 @@ body.lfv-on{overflow:hidden}
 .hm-row .hm-t{flex:none;overflow:visible;text-overflow:clip;white-space:nowrap}
 .hm-row .hm-dot{min-width:6px}
 .hm-row .hm-en{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:clip;white-space:nowrap}
+
+/* v75 2페이지 앨범: 앨범마다 가로 자동 슬라이드 액자 (줌 인·아웃, 유리 효과, 움직이는 금색 테두리) */
+.sec.lf{background:radial-gradient(120% 60% at 50% 0,#fffdf8 0,#fbf9f4 45%,#f3ecdd 100%)}
+.lf .lf-wrap{max-width:1380px}
+.lf-fs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:34px 30px}
+.lf-fr{position:relative;aspect-ratio:4/5;border-radius:6px;opacity:0;transform:translateY(34px) scale(.965);transition:opacity 1s,transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k)*90ms)}
+.lf-fr.in{opacity:1;transform:none}
+.lf-fr.in.fl{animation:lfFloat 7s ease-in-out infinite;animation-delay:calc(var(--k)*-1.1s)}
+@keyframes lfFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.lf-fr::after{content:"";position:absolute;left:8%;right:8%;bottom:-16px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,45,20,.3),rgba(60,45,20,0));filter:blur(4px);z-index:-1}
+.lf-bd{position:absolute;inset:-5px;border-radius:9px;padding:2px;background:conic-gradient(from var(--ang),rgba(176,141,87,.28) 0 52%,#b08d57 62%,#fff3cf 71%,#e2bf78 78%,rgba(176,141,87,.28) 90% 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;animation-delay:calc(var(--k)*-1s);pointer-events:none}
+.lf-vp{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;border-radius:6px;overflow:hidden;background:#14110e;cursor:zoom-in;box-shadow:0 22px 50px rgba(60,45,20,.28)}
+.lf-vp::after{content:none}
+.lf-tk{display:flex;height:100%;transition:transform 1.05s cubic-bezier(.65,0,.2,1);will-change:transform}
+.lf-tk.nt{transition:none}
+.lf-sl{flex:0 0 100%;height:100%;overflow:hidden;display:block}
+.lf-sl img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.001);transition:none}
+.lf-vp:hover img,.lf-vp:focus-visible img{transform:scale(1.001)}
+.lf-sl.on.zi img{animation:lfZi 5.2s ease-out both}
+.lf-sl.on.zo img{animation:lfZo 5.2s ease-out both}
+@keyframes lfZi{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes lfZo{from{transform:scale(1.13) translateY(-1.5%)}to{transform:scale(1)}}
+.lf-sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,246,220,.34) 50%,rgba(255,255,255,0) 62%);transform:translateX(-120%)}
+.lf-fr.sw .lf-sh{animation:lfSh 1.15s ease-out}
+@keyframes lfSh{to{transform:translateX(120%)}}
+.lf-gl{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.42);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 6px 20px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.5);pointer-events:none;max-width:86%}
+.lf-gl i{position:relative;width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.42);overflow:hidden;flex:0 1 22px}
+.lf-gl i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f3dca4,#fff6dc);transform:scaleX(0);transform-origin:left}
+.lf-gl i.dn::after{transform:scaleX(1)}
+.lf-gl i.on::after{animation:lfPg var(--dur,4.2s) linear forwards}
+.lf-fr.hold .lf-gl i.on::after{animation-play-state:paused}
+@keyframes lfPg{to{transform:scaleX(1)}}
+.lf-na{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:28px;line-height:1;padding:0 0 4px;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .3s,background .3s,transform .3s;text-shadow:0 1px 6px rgba(0,0,0,.6);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.lf-na.pv{left:12px}.lf-na.nx{right:12px}
+.lf-fr:hover .lf-na,.lf-na:focus-visible{opacity:1}
+.lf-na:hover{background:rgba(176,141,87,.85);transform:scale(1.08)}
+.lf-vp:focus-visible{outline:2px solid #7a5a22;outline-offset:6px}
+@media(hover:hover){.lf-fr{perspective:900px}.lf-fr .lf-vp{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}.lf-fr:hover .lf-vp{transform:translateY(-4px) scale(1.012);box-shadow:0 32px 64px rgba(60,45,20,.36)}}
+@media(max-width:1100px){.lf-fs{gap:26px 20px}}
+@media(max-width:900px){.lf-fs{grid-template-columns:repeat(2,1fr);gap:22px 14px}.lf .lf-wrap{padding:0 14px}.lf-bd{inset:-4px;padding:1.5px}
+  .lf-gl{bottom:9px;gap:4px;padding:6px 9px}.lf-gl i{width:12px;flex-basis:12px;height:2.5px}.lf-na{display:none}.lf-fr::after{bottom:-11px;height:18px}}
+@media(prefers-reduced-motion:reduce){.lf-fr{opacity:1;transform:none;transition:none}.lf-fr.in.fl,.lf-bd,.lf-sl.on img,.lf-fr.sw .lf-sh{animation:none!important}.lf-tk{transition:none}}
