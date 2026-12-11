@@ -1611,3 +1611,18 @@ body.sec-on .sec-back{display:inline-flex}
 .vr-done h3{font-family:var(--ser);font-weight:400;font-size:clamp(24px,3.4vw,32px);margin:0 0 10px;color:#fff}
 .vr-done p{font-size:20px;margin:0 0 8px}
 @media(max-width:900px){.sec.vr{padding:86px 0 150px}.vr-wrap{padding:0 16px}.vr-hero{aspect-ratio:16/8.5}.vr-q{padding:24px 0}.vr-q>label:not(.vr-o),.vr-q>legend{font-size:20px}.vr-2{grid-template-columns:1fr}.vr-intro p{font-size:17px}}
+
+/* 방문 예약 폼 대표 이미지: 인물 사진(오른쪽) + 타이틀(왼쪽) */
+.vr-hero.vr-hero-p{aspect-ratio:2000/499;min-height:0;align-items:flex-start;text-align:left;padding:0 0 0 6%;background:#1c1a17}
+.vr-hero-p .vr-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%;display:block}
+.vr-hero.vr-hero-p::before{background:linear-gradient(90deg,rgba(15,13,11,.78) 0%,rgba(15,13,11,.55) 28%,rgba(15,13,11,0) 50%);z-index:1}
+.vr-hero.vr-hero-p::after{z-index:1}
+.vr-hero-p>p,.vr-hero-p>i{z-index:2}
+.vr-hero-p .vr-kt{font-size:clamp(24px,4.2vw,44px);letter-spacing:.08em;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.vr-hero-p .vr-k{text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.vr-hero-p i{margin:8px 0 7px}
+@media(max-width:900px){.vr-hero.vr-hero-p{aspect-ratio:auto;height:150px;padding-left:20px}
+  .vr-hero-p .vr-img{object-position:60% 30%}
+  .vr-hero.vr-hero-p::before{background:linear-gradient(90deg,rgba(15,13,11,.82) 0%,rgba(15,13,11,.6) 26%,rgba(15,13,11,0) 44%)}
+  .vr-hero-p .vr-k{font-size:11px;letter-spacing:.3em}.vr-hero-p .vr-kt{font-size:23px;letter-spacing:.04em}
+  .vr-hero-p .vr-ks{font-size:9px;letter-spacing:.24em}.vr-hero-p i{width:34px;margin:6px 0 5px}}
