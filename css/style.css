@@ -2357,3 +2357,13 @@ body.sec-on main>section.lf.lf.lf{display:none!important}
   body.svc-on .hd.solid:not(.ondk) .hd-tel,body.svc-on .hd.solid:not(.ondk) .hd-r .menu-btn{color:#1c1a17;text-shadow:none}
   body.svc-on .hd.solid:not(.ondk) .hd-r .menu-btn:hover{background:rgba(28,26,23,.1)}
 }
+
+/* v85 휴대폰 상단 전화번호 크게 (소식 버튼을 조금 줄여 한 줄 유지) */
+@media (max-width:900px){
+  .hd-tel{font-size:23px;letter-spacing:-.01em}
+  .vlet{gap:6px;padding:9px 12px 9px 10px}
+  .vlet-t{font-size:16px;letter-spacing:.04em}
+  .vlet-fly{width:26px;height:17px}.vlet-fly svg{left:-9px;width:36px;height:17px}
+}
+@media (max-width:374px){.hd-tel{font-size:21px}.vlet{gap:5px;padding:8px 9px 8px 8px}.vlet-t{font-size:14.5px;letter-spacing:.02em}.vlet-fly{width:22px;height:15px}.vlet-fly svg{left:-8px;width:31px;height:15px}}
+@media (max-width:340px){.hd-tel{font-size:19px}.vlet-fly{display:none}.vlet-t{font-size:14px}}
