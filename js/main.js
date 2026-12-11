@@ -339,7 +339,7 @@ window.VLG=(function(){
 /* PC: 메뉴 이미지를 박스 오른쪽에 크게 (이미지 요소를 옮겨서 확대 보기·화살표 그대로 사용) — 첫 화면·2페이지 각각 */
 (function(){
   if(!document.querySelector('.vpanel'))return;
-  var mq=window.matchMedia('(min-width:901px)'),moved=null,home=null,cvp=null,KEYS=['hm1','hm2','hm3','hm5','hm6','hm7','hm8','hm10','hm11','hm12'];
+  var mq=window.matchMedia('(min-width:901px)'),moved=null,home=null,cvp=null,KEYS=['hm1','hm2','hm3','hm5','hm6','hm7','hm8','hm12'];
   function back(){if(moved&&home){home.appendChild(moved)}moved=null;home=null;if(cvp)cvp.classList.remove('on');cvp=null;var bn=document.querySelector('.vbanner');if(bn){bn.style.height='';bn.style.width=''}if(window.__vbPlace)window.__vbPlace()}
   function lay(){
     if(!moved||!cvp)return;
@@ -444,13 +444,16 @@ window.VLG=(function(){
    들어갈 때 뒤로 가기 한 칸을 기록해 두고, 뒤로 가면 구역을 다시 접고 보던 메뉴 화면으로 돌아감 */
 (function(){var on=false,ret=0;
   function secs(){return Array.prototype.slice.call(document.querySelectorAll('main>section.show:not(.hero)'))}
-  function enter(){if(on)return;on=true;ret=window.scrollY;VLG.open('sec')}
+  var bk=document.createElement('button');bk.type='button';bk.className='sec-back';bk.innerHTML='<span aria-hidden="true">←</span> 뒤로가기';document.body.appendChild(bk);
+  bk.addEventListener('click',function(){if(!on)return;shut();VLG.release()});
+  function enter(){if(on)return;on=true;ret=window.scrollY;document.body.classList.add('sec-on');VLG.open('sec')}
   window.__secOpen=enter;window.__secIs=function(){return on};
-  VLG.reg('sec',function(){return on},function(){on=false;
+  VLG.reg('sec',function(){return on},shut);
+  function shut(){on=false;document.body.classList.remove('sec-on');
     var x=document.getElementById('onlyX'),c=document.getElementById('calc');if(x&&c&&c.classList.contains('only'))x.click();
     secs().forEach(function(s){s.classList.remove('show')});
     var v=document.querySelector('.veil');if(v)v.classList.remove('on');
-    window.scrollTo(0,ret);setTimeout(function(){window.scrollTo(0,ret)},60)});
+    window.scrollTo(0,ret);setTimeout(function(){window.scrollTo(0,ret)},60)}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
     var id=a.getAttribute('href').slice(1);if(!id)return;var s=document.getElementById(id);if(!s)return;
     var sec=s.closest('main>section');if(sec&&!sec.classList.contains('hero')){enter();sec.classList.add('show')}},true);

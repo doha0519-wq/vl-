@@ -1539,3 +1539,10 @@ main>section:not(.hero):not(.show){display:none}
 .lb .lb-calc:hover,.hm-go.calc-go:hover{color:#fff;background:linear-gradient(135deg,#f0623a,#d4432a) padding-box,conic-gradient(from var(--ca),#fff,#ffd86b,#e5532d,#c8371f,#ffd86b,#fff) border-box}
 .hm-go.calc-go{font-size:1.05em;padding:9px 22px}
 @media (prefers-reduced-motion:reduce){.lb .lb-calc,.hm-go.calc-go{animation:none}}
+
+/* 숨은 구역(계산기 등)에 들어갔을 때만 보이는 뒤로가기 버튼 */
+.sec-back{position:fixed;left:22px;bottom:26px;z-index:95;display:none;align-items:center;gap:8px;padding:14px 24px;border:0;border-radius:999px;background:#1c1a17;color:#fff;font:700 18px/1 inherit;font-family:inherit;box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 2px rgba(214,178,120,.9);cursor:pointer}
+.sec-back:hover{background:#3a332a}
+.sec-back span{font-size:22px;line-height:1}
+body.sec-on .sec-back{display:inline-flex}
+@media(max-width:900px){.sec-back{left:14px;bottom:calc(84px + env(safe-area-inset-bottom));padding:12px 20px;font-size:17px}}
