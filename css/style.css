@@ -2367,3 +2367,12 @@ body.sec-on main>section.lf.lf.lf{display:none!important}
 }
 @media (max-width:374px){.hd-tel{font-size:21px}.vlet{gap:5px;padding:8px 9px 8px 8px}.vlet-t{font-size:14.5px;letter-spacing:.02em}.vlet-fly{width:22px;height:15px}.vlet-fly svg{left:-8px;width:31px;height:15px}}
 @media (max-width:340px){.hd-tel{font-size:19px}.vlet-fly{display:none}.vlet-t{font-size:14px}}
+
+/* v86 상단 띠는 스크롤해도 완전 투명. 대신 아래 화면이 밝으면 글씨·아이콘을 진한 색으로, 어두우면 밝은 색으로 */
+.hd,.hd.solid,body.svc-on .hd.solid:not(.ondk){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}
+.hd.solid:not(.ondk) .hd-logo,.hd.solid:not(.ondk) .hd-logo .hl-m,.hd.solid:not(.ondk) .hd-logo .hl-w{color:#4a3510;animation:none;text-shadow:0 0 6px #fbf9f4,0 0 12px #fbf9f4,0 0 2px #fbf9f4}
+.hd.solid:not(.ondk) .hd-tel,body.svc-on .hd.solid:not(.ondk) .hd-tel{color:#1c1a17;text-shadow:0 0 6px #fbf9f4,0 0 12px #fbf9f4,0 0 2px #fbf9f4}
+.hd.solid:not(.ondk) .hd-r .menu-btn,body.svc-on .hd.solid:not(.ondk) .hd-r .menu-btn{color:#1c1a17;filter:drop-shadow(0 0 4px #fbf9f4)}
+.hd.solid:not(.ondk) .vlet{background:#1c1a17;box-shadow:0 4px 14px rgba(28,26,23,.22)}
+.hd.solid.ondk .hd-logo,.hd.solid.ondk .hd-logo .hl-m,.hd.solid.ondk .hd-logo .hl-w{color:#fff}
+.hd.solid.ondk .hd-tel,.hd.solid.ondk .hd-r .menu-btn{color:#fff}

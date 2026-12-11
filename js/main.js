@@ -39,7 +39,7 @@ window.VLG=(function(){
     hd.classList.toggle('solid',y>lim);hdDark();body.classList.toggle('past',y>h*.6);
     if(!touchDev)par()}
   // 휴대폰: 메뉴 바 배경이 투명하므로 아래 화면이 어두우면 글씨를 밝게
-  var dkSecs=$$('.hero,.sec.dark,.band,.cta,.ft,.sv-hero,.vr-full'),mqM=window.matchMedia('(max-width:900px)');
+  var dkSecs=$$('.hero,.sec.dark,.band,.cta,.ft,.sv-hero,.vr-full,.lf-fr,.lf-mi'),mqM=window.matchMedia('(max-width:900px)');
   function hdDark(){var p=hd.offsetHeight/2,dk=false;
     for(var i=0;i<dkSecs.length;i++){var r=dkSecs[i].getBoundingClientRect();if(r.top<=p&&r.bottom>p){dk=true;break}}hd.classList.toggle('ondk',dk)}
   // 스크롤 이벤트마다 계산하지 않고 화면 1프레임에 한 번만 → 끊김 방지
@@ -706,7 +706,9 @@ window.VLG=(function(){
     var r=document.querySelector('.hm-row[aria-expanded="true"]');if(r)r.click();
     window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},120)}
   // VL 로고 = 뒤로가기: 열린 화면이 있으면 한 단계 뒤로, 없으면 첫 화면 맨 위로
-  l.addEventListener('click',function(){if(window.VLG&&VLG.depth&&VLG.depth()>0){history.back();return}home(0)});
+  l.addEventListener('click',function(){var pc=window.matchMedia&&window.matchMedia('(min-width:901px)').matches;
+    // PC: 열린 화면을 모두 닫고 첫 메인 화면 맨 위로 / 휴대폰: 한 단계 뒤로
+    if(!pc&&window.VLG&&VLG.depth&&VLG.depth()>0){history.back();return}home(0)});
   l.setAttribute('aria-label','뒤로 가기 · 첫 화면으로')})();
 
 /* 사진·글 저장·복사 막기: 오른쪽 버튼·길게 누르기 메뉴, 복사·잘라내기, 끌어서 가져가기, 저장·인쇄·소스 보기 단축키. 입력칸 안에서는 평소대로 */
