@@ -421,3 +421,10 @@ window.VLG=(function(){
     new IntersectionObserver(function(es){es.forEach(function(e){on=e.isIntersecting;if(on){load();play()}else if(!done)v.pause()})},{threshold:.5}).observe(sec);
   }else{on=true;load()}
 })();
+
+/* 세대 내부: 대표 사진을 누르면 펼쳐보기 */
+(function(){var c=document.getElementById('uCover'),m=document.getElementById('uMore');if(!c||!m)return;
+  c.addEventListener('click',function(){var o=!m.classList.contains('open');m.classList.toggle('open',o);c.setAttribute('aria-expanded',o);
+    document.getElementById('uCoverT').textContent=o?'접기':'펼쳐보기';
+    if(o)setTimeout(function(){try{m.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},350)});
+})();

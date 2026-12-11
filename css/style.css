@@ -1497,3 +1497,20 @@ body.hm-open .hero2.hm-on .figbar{position:absolute}
 #calc .seg.big-seg button{min-height:118px;padding:14px 2px 12px}#calc .seg.big-seg button b{font-size:30px;line-height:1;margin:0 0 12px}#calc .seg.big-seg button span{display:block;font-size:15.5px;font-weight:600;line-height:1.55;opacity:1;white-space:nowrap}#calc .seg.big-seg button span i{display:block;font-style:normal;font-size:13.5px;font-weight:500;opacity:.75;letter-spacing:.04em}
 @media (max-width:700px){#calc .seg.big-seg button span{font-size:15px}}
 @media (max-width:700px){#calc .seg.big-seg button span{font-size:13.5px;letter-spacing:-.02em}}
+
+/* 세대 내부 펼쳐보기 */
+.ucover{all:unset;box-sizing:border-box;display:block;position:relative;width:100%;aspect-ratio:16/7;overflow:hidden;cursor:pointer;background:var(--stone)}
+.ucover img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.ucover:hover img{transform:scale(1.04)}
+.ucover::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(12,11,10,.72))}
+.ucover-l{position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 30px;color:var(--ivory)}
+.ucover-l b{font-family:var(--ser);font-weight:400;font-size:26px;letter-spacing:.02em}
+.ucover-l i{width:56px;height:56px;border:1px solid var(--ch2);border-radius:50%;position:relative;flex:none;transition:transform .5s var(--ease),background .3s}
+.ucover-l i::before,.ucover-l i::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:1.5px;background:var(--ch2);transform:translate(-50%,-50%)}
+.ucover-l i::after{transform:translate(-50%,-50%) rotate(90deg);transition:opacity .3s}
+.ucover[aria-expanded=true] .ucover-l i{transform:rotate(180deg)}.ucover[aria-expanded=true] .ucover-l i::after{opacity:0}
+.ucover:focus-visible{outline:3px solid var(--ch);outline-offset:4px}
+.umore{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.umore>div{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .7s}
+.umore.open{grid-template-rows:1fr}.umore.open>div{visibility:visible;transition:none;padding-top:14px}
+@media (max-width:900px){.ucover{aspect-ratio:4/3}.ucover-l{padding:18px 16px}.ucover-l b{font-size:22px}.ucover-l i{width:48px;height:48px}.umore.open>div{padding-top:8px}}
