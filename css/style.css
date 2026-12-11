@@ -2395,3 +2395,13 @@ body.lfv-on .kko{display:none}
   .hd .vlet,.hd .hd-r{transition:opacity .3s ease,visibility .3s}
   body.scr .hd .vlet,body.scr .hd .hd-r,body.sec-on .hd .vlet,body.sec-on .hd .hd-r{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 }
+
+/* v89 — 카카오 버튼을 전화·예약 버튼과 같은 간격·가운데 줄에 맞추고 함께 움직이게 + 스크롤 중에는 세 버튼을 흐리게(멈추면 2.2초 뒤 복귀) */
+.kko{right:34px;bottom:318px;width:76px;height:76px;transition:transform .25s ease,opacity .5s ease,bottom .35s var(--ease)}
+@media (max-height:820px) and (min-width:901px){.kko{bottom:310px}}
+body.sec-on.past .kko{bottom:calc(254px + env(safe-area-inset-bottom))}
+@media (max-width:900px){
+  .kko{right:17px;bottom:229px;width:58px;height:58px}
+  body.sec-on.past .kko{bottom:calc(189px + env(safe-area-inset-bottom))}
+}
+body.scrl:not(.hm-open) .orbit,body.scrl:not(.hm-open) .kko{opacity:.13!important;transition:opacity .25s ease,bottom .35s var(--ease)!important}

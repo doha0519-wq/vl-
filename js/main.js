@@ -833,3 +833,8 @@ window.VLG=(function(){
 /* 스크롤을 조금이라도 내리면 body.scr (모바일 상단에서 소식·전화번호 숨김용) */
 (function(){function u(){try{document.body.classList.toggle('scr',(window.scrollY||0)>40)}catch(e){}}
   window.addEventListener('scroll',u,{passive:true});window.addEventListener('pageshow',u);u()})();
+/* 스크롤하는 동안 body.scrl (둥근 버튼 흐리게) → 멈추고 2.2초 뒤 해제 */
+(function(){var t=0,last=window.scrollY||0;
+  window.addEventListener('scroll',function(){var y=window.scrollY||0;if(Math.abs(y-last)<2)return;last=y;
+    try{document.body.classList.add('scrl');clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('scrl')},2200)}catch(e){}},{passive:true});
+})();
