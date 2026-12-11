@@ -702,7 +702,9 @@ window.VLG=(function(){
   function home(n){if(window.VLG&&VLG.depth&&VLG.depth()>0&&n<10){history.back();setTimeout(function(){home(n+1)},200);return}
     var r=document.querySelector('.hm-row[aria-expanded="true"]');if(r)r.click();
     window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},120)}
-  l.addEventListener('click',function(){home(0)})})();
+  // VL 로고 = 뒤로가기: 열린 화면이 있으면 한 단계 뒤로, 없으면 첫 화면 맨 위로
+  l.addEventListener('click',function(){if(window.VLG&&VLG.depth&&VLG.depth()>0){history.back();return}home(0)});
+  l.setAttribute('aria-label','뒤로 가기 · 첫 화면으로')})();
 
 /* 사진·글 저장·복사 막기: 오른쪽 버튼·길게 누르기 메뉴, 복사·잘라내기, 끌어서 가져가기, 저장·인쇄·소스 보기 단축키. 입력칸 안에서는 평소대로 */
 (function(){
