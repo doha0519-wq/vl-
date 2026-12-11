@@ -1988,3 +1988,57 @@ body.nw-on:not(.sec-on) .sec-back.nw-back{display:inline-flex}
 #calc.cl .folio .acts .b-ln:hover{background:#f6ecd6;color:#1c1a17;border-color:#7a5a22}
 #calc.cl .calc-note{color:#6a6258}
 @media (min-width:1001px){#calc.cl .calc .form{border-bottom-color:#e4dccb}}
+
+/* ===== v63: 입주 상담팀장 소개 페이지 + 첫 페이지 메뉴 바로가기 줄 ===== */
+a.hm-lk{text-decoration:none;box-sizing:border-box}
+.hm-lk .hm-arw{position:absolute;right:0;top:50%;transform:translateY(-50%);font-family:Arial,sans-serif;font-size:19px;line-height:1;color:#ecd9ad;text-shadow:0 0 6px rgba(0,0,0,.8);transition:transform .3s}
+.hm-lk:hover .hm-arw{transform:translate(4px,-50%)}
+.hm-lk .hm-en{margin-right:25px}
+.cs-hero{height:75vh;min-height:440px}
+.cs-hero .cs-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
+.cs-hero::after{height:64%}
+.cs-ov{max-width:1100px;padding-bottom:48px;pointer-events:auto}
+.cs-ov .cs-en{font-family:var(--lat);font-style:italic;letter-spacing:.06em}
+.cs-ov .cs-nm{font-size:clamp(30px,4.6vw,56px);letter-spacing:.01em;font-weight:400;word-break:keep-all}
+.cs-ov .cs-nm b{font-weight:600;color:#f6e3b4;white-space:nowrap}
+.cs-sub{margin:12px 0 0;font-size:clamp(18px,1.9vw,24px);color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.75)}
+.cs .cs-hi{margin:10px 0 54px;padding:28px 30px;background:#fff;border:1px solid var(--ln);border-left:4px solid var(--gd);font-family:var(--ser);font-size:clamp(20px,2.2vw,25px);line-height:1.75;color:#1c1a17;word-break:keep-all}
+.cs-h{margin:0 0 22px;font-family:var(--ser);font-weight:400;font-size:clamp(26px,3.4vw,36px);color:#1c1a17}
+.cs-h small{display:block;font-family:var(--lat);font-size:14px;letter-spacing:.34em;color:var(--gd);margin-bottom:6px}
+.cs-steps{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:none}
+.cs-steps li{position:relative;background:#fff;border:1px solid var(--ln);border-top:3px solid var(--gd);padding:22px 16px 22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cs-steps li:not(:last-child)::after{content:"";position:absolute;right:-10px;top:34px;width:9px;height:9px;border-top:2px solid var(--gd);border-right:2px solid var(--gd);transform:rotate(45deg);background:transparent;z-index:1}
+.cs-steps b{font-family:var(--lat);font-weight:500;font-size:30px;line-height:1;color:var(--gd);font-variant-numeric:lining-nums}
+.cs-steps strong{font-size:19px;line-height:1.4;color:#1c1a17;word-break:keep-all}
+.cs-steps span{font-size:16px;line-height:1.6;color:#4a4339;word-break:keep-all}
+.cs-fig{margin:0 0 56px}
+.cs-fig img{display:block;width:100%;height:auto;border-radius:4px}
+.cs-fig figcaption{margin-top:8px;font-size:14px;color:var(--mt);text-align:right}
+.cs-pr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cs-pr li{background:#f3ede0;border:1px solid var(--ln);padding:28px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.cs-pr b{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--gd);border-radius:50%;font-family:var(--lat);font-weight:500;font-size:22px;color:var(--gd);margin-bottom:6px}
+.cs-pr strong{font-family:var(--ser);font-weight:500;font-size:22px;color:#1c1a17;word-break:keep-all}
+.cs-pr span{font-size:16.5px;color:#4a4339}
+.cs .cs-src{margin:20px 0 0;text-align:center;font-size:15.5px}
+@media(max-width:900px){
+  .hm-lk .hm-arw{font-size:17px}
+  /* 휴대폰: 사진은 인물이 잘리지 않게 가로 전체로 온전히, 제목은 사진 바로 아래 진한 띠에 */
+  .sv-hero.cs-hero{height:auto;min-height:0;background:#14110e}
+  .cs-hero .cs-img{position:static;height:auto;aspect-ratio:16/9}
+  .cs-hero::after{display:none}
+  .sv-ov.cs-ov{position:relative;padding:18px 16px 24px;margin-top:-34px;background:linear-gradient(180deg,rgba(20,17,14,0),#14110e 34px)}
+  .cs-ov .cs-en{font-size:15px}
+  .cs-ov .cs-nm{font-size:27px;line-height:1.3}
+  .cs-sub{font-size:16.5px;margin-top:8px}
+  .cs .cs-hi{padding:20px 18px;margin-bottom:40px;font-size:19px}
+  .cs-steps{grid-template-columns:1fr;gap:10px;margin-bottom:40px}
+  .cs-steps li{display:grid;grid-template-columns:52px 1fr;column-gap:6px;row-gap:2px;padding:16px 14px;border-top:1px solid var(--ln);border-left:3px solid var(--gd)}
+  .cs-steps b{grid-row:1/3;font-size:28px;align-self:center}
+  .cs-steps li:not(:last-child)::after{right:auto;left:26px;top:auto;bottom:-8px;transform:rotate(135deg)}
+  .cs-fig{margin:0 -16px 40px}.cs-fig img{border-radius:0}.cs-fig figcaption{padding:0 16px;font-size:13px}
+  .cs-pr{grid-template-columns:1fr;gap:10px}
+  .cs-pr li{flex-direction:row;flex-wrap:wrap;text-align:left;padding:16px 16px;gap:4px 14px}
+  .cs-pr b{margin:0;width:40px;height:40px}
+  .cs-pr strong{font-size:20px;flex:1}
+  .cs-pr span{flex-basis:100%;padding-left:54px}
+}

@@ -687,3 +687,6 @@ window.VLG=(function(){
   b.addEventListener('click',show);
   d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.pvd-x'))hide()});
 })();
+
+/* 첫 페이지 메뉴의 바로가기 항목(입주 상담팀장)은 다른 항목과 같은 줄 모양으로 */
+(function(){var l=document.querySelectorAll('.hm-lk');for(var i=0;i<l.length;i++)l[i].classList.add('hm-row')})();
