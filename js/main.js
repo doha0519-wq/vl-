@@ -725,30 +725,25 @@ window.VLG=(function(){
     if(reduce){vid.controls=true}
     else if('IntersectionObserver' in window){new IntersectionObserver(function(en){var on=en[0].isIntersecting&&en[0].intersectionRatio>=.35;
       if(on&&!held&&v.hidden){var p=vid.play();if(p&&p.catch)p.catch(function(){})}else if(!on&&!vid.paused)vid.pause()},{threshold:[0,.35,.6]}).observe(vid)}}
-  // 앨범 액자: 가로 자동 슬라이드 + 줌 인·아웃
+  // 앨범: 큰 대표 사진(테두리·유리·줌 효과) + 아래 작은 사진 2장만 가로 자동 슬라이드
   var FR=[];
-  Array.prototype.forEach.call(sec.querySelectorAll('.lf-fr'),function(fr,k){
-    var tk=fr.querySelector('.lf-tk'),vp=fr.querySelector('.lf-vp'),sl=tk.children,n=sl.length,segs=fr.querySelector('.lf-gl').children,i=0,tm=null,vis=false,hold=false,DUR=4200+k*230;
+  Array.prototype.forEach.call(sec.querySelectorAll('.lf-al'),function(al,k){
+    var fr=al.querySelector('.lf-fr'),segs=fr.querySelector('.lf-gl').children,R=segs.length,tm=null,t2=null,vis=false,DUR=3600+k*210;
     fr.style.setProperty('--dur',DUR+'ms');
-    function load(j){var im=sl[(j+n)%n].querySelector('img');if(im&&!im.getAttribute('src')&&im.getAttribute('data-src'))im.src=im.getAttribute('data-src')}
-    function paint(){for(var j=0;j<n;j++){sl[j].classList.remove('on','zi','zo');segs[j].classList.remove('on');segs[j].classList.toggle('dn',j<i)}
-      void tk.offsetWidth;sl[i].classList.add('on',(i+k)%2?'zo':'zi');if(vis&&!reduce)segs[i].classList.add('on');else segs[i].classList.add('dn');
-      vp.setAttribute('data-i',i);load(i+1);load(i+2)}
-    function go(j,quiet){i=(j+n)%n;tk.style.transform='translateX('+(-i*100)+'%)';paint();
-      if(!quiet){fr.classList.remove('sw');void fr.offsetWidth;fr.classList.add('sw')}}
-    function run(){clearInterval(tm);tm=null;if(vis&&!hold&&!reduce&&v.hidden)tm=setInterval(function(){go(i+1)},DUR)}
-    function setHold(h){hold=h;fr.classList.toggle('hold',h);run()}
-    fr.querySelector('.pv').addEventListener('click',function(){go(i-1);run()});
-    fr.querySelector('.nx').addEventListener('click',function(){go(i+1);run()});
-    fr.addEventListener('mouseenter',function(){setHold(true)});fr.addEventListener('mouseleave',function(){setHold(false)});
-    var sx=null,sy=0,moved=false;
-    vp.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;moved=false},{passive:true});
-    vp.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
-      if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.3){moved=true;go(i+(dx<0?1:-1));run();setTimeout(function(){moved=false},400)}},{passive:true});
-    vp.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopImmediatePropagation()}},true);
+    var M=Array.prototype.map.call(al.querySelectorAll('.lf-mi'),function(b){var tk=b.querySelector('.lf-tk'),m={b:b,tk:tk,base:+b.getAttribute('data-base')||0,pos:0};
+      if(R>1)tk.appendChild(tk.children[0].cloneNode(true));return m});
+    function load(m,j){var c=m.tk.children[j%(R+1)],im=c&&c.querySelector('img');if(im&&!im.getAttribute('src')&&im.getAttribute('data-src'))im.src=im.getAttribute('data-src')}
+    function set(m){m.tk.style.transform='translateX('+(-m.pos*100)+'%)';m.b.setAttribute('data-i',((m.pos%R)+m.base)%R+1)}
+    function step(m){if(R<2)return;load(m,m.pos+1);load(m,m.pos+2);m.pos++;set(m);
+      if(m.pos>=R)setTimeout(function(){if(m.pos<R)return;m.tk.classList.add('nt');m.pos=0;set(m);void m.tk.offsetWidth;m.tk.classList.remove('nt')},1000)}
+    function paint(){var i=M[0]?M[0].pos%R:0;for(var j=0;j<R;j++){segs[j].classList.remove('on');segs[j].classList.toggle('dn',j<i)}
+      void fr.offsetWidth;if(vis&&!reduce&&R>1)segs[i].classList.add('on');else segs[i].classList.add('dn')}
+    function tick(){step(M[0]);paint();fr.classList.remove('sw');void fr.offsetWidth;fr.classList.add('sw');
+      clearTimeout(t2);t2=setTimeout(function(){if(tm)step(M[1])},DUR/2)}
+    function run(){clearInterval(tm);clearTimeout(t2);tm=null;if(vis&&!reduce&&v.hidden&&R>1)tm=setInterval(tick,DUR);al.classList.toggle('go',!!tm)}
     if('IntersectionObserver' in window){new IntersectionObserver(function(en){vis=en[0].isIntersecting;
-      if(vis){fr.classList.add('in');setTimeout(function(){if(!reduce)fr.classList.add('fl')},1400);for(var j=0;j<n;j++)if(j<3)load(j);paint()}run()},{threshold:.25}).observe(fr)}
-    else{vis=true;fr.classList.add('in')}
+      if(vis){fr.classList.add('in');al.classList.add('in');setTimeout(function(){if(!reduce)fr.classList.add('fl')},1400);paint()}run()},{threshold:.12}).observe(al)}
+    else{vis=true;fr.classList.add('in');al.classList.add('in')}
     paint();FR.push({run:run})});
   function runAll(){FR.forEach(function(f){f.run()})}
   // 메뉴 → 2페이지
