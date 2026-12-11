@@ -123,6 +123,11 @@ window.VLG=(function(){
       $('#liWell').hidden=!w;put('rWellT',add.golf?'골프 + 헬스 + 사우나':'헬스 + 사우나');put('rWell',man(w));
       put('oDep',won(t.lo)+' ~ '+won(t.hi));
     }
+    var sec=$('#calc');
+    window.__calcOnly=function(tt){var k=-1;T.forEach(function(x,i){if(x.t===String(tt))k=i});if(k<0)return;
+      st.t=k;$$('button',ct).forEach(function(x,n){x.setAttribute('aria-pressed',n===k)});
+      sec.classList.add('only');put('onlyT',T[k].t+'타입 생활비');put('onlyS','실사용 '+T[k].sz);put('pplNo','1');calc()};
+    var ox=$('#onlyX');if(ox)ox.addEventListener('click',function(){sec.classList.remove('only');put('pplNo','2')});
     calc();
   }
 
@@ -154,9 +159,16 @@ window.VLG=(function(){
   lb.addEventListener('touchend',function(e){if(e.touches.length<2)setTimeout(function(){pin=null},0);if(!e.touches.length)pan=null});
   function show(i,first){zr();idx=(i+list.length)%list.length;var it=list[idx];
     $('.lb .cnt').textContent=String(idx+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');$('.lb .bar i').style.width=((idx+1)/list.length*100)+'%';
-    function swap(){lbImg.onload=function(){lbImg.classList.remove('sw')};var src=(it.wide&&mqPC.matches)?it.wide:it.full;lb.classList.toggle('wide',src!==it.full);lbImg.src=src;lbImg.alt=it.cap;lbCap.textContent=it.cap;if(lbImg.complete)lbImg.classList.remove('sw')}
+    function swap(){lbImg.onload=function(){lbImg.classList.remove('sw')};var src=(it.wide&&mqPC.matches)?it.wide:it.full;lb.classList.toggle('wide',src!==it.full);lbImg.src=src;lbImg.alt=it.cap;lbCap.textContent=it.cap;lbCalc(it.cap);if(lbImg.complete)lbImg.classList.remove('sw')}
     clearTimeout(lbT);if(first||reduce){swap();return}lbImg.classList.add('sw');lbT=setTimeout(swap,260)}
   function items(g){return $$('[data-full][data-g="'+g+'"]').filter(function(e){return !e.hidden})}
+  var lbCb=$('.lb-calc');
+  function lbCalc(cap){if(!lbCb)return;var m=/^(\d+)[A-Z]?타입 평면도/.exec(cap||''),ok=m&&(window.VL_TYPES||[]).some(function(x){return x.t===m[1]});
+    lbCb.hidden=!ok;if(ok){lbCb.dataset.t=m[1];lbCb.textContent=m[1]+'타입 생활비 계산하기'}}
+  if(lbCb)lbCb.addEventListener('click',function(e){e.stopPropagation();var tt=lbCb.dataset.t;close();
+    var r=$('.hm-row[aria-expanded="true"]');if(r)r.click();
+    setTimeout(function(){var s=$('#calc');if(!s)return;s.classList.add('show');if(window.__calcOnly)window.__calcOnly(tt);
+      window.scrollTo(0,s.getBoundingClientRect().top+window.scrollY)},450)});
   function open(g,el){lb.classList.toggle('big',!!(el&&el.closest('.hero')));var a=items(g);list=a.map(function(e){return{full:e.dataset.full,wide:e.dataset.wide,cap:e.dataset.cap}});show(a.indexOf(el),true);lb.classList.add('on');body.style.overflow='hidden';$('.lb .x').focus();
     // 휴대폰 뒤로가기를 누르면 사이트를 나가지 않고 크게 보기만 닫히도록 기록을 하나 남김
     VLG.open('lb')}

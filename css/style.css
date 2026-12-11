@@ -1519,3 +1519,13 @@ main>section:not(.hero):not(.show){display:none}
 /* 오시는 길: 지하철·차량 안내 */
 .hm-way li b{display:block;color:#ecd9ad;font-weight:700;letter-spacing:.04em}.hm-way li.sub::before{display:none}.hm-way li.sub{color:#e9dfcd}.hm-way li:nth-child(3){margin-top:8px}.open>.hm-d .hm-way li:nth-child(4){transition-delay:.24s}#hm12 .hm-go+.hm-go{margin-left:8px}
 .hm-d .hm-way li{margin:0!important;padding-top:0;padding-bottom:0;line-height:1.5}.hm-d .hm-way li.sub{font-size:.93em;margin-top:2px!important}.hm-d .hm-way li:nth-child(3){margin-top:10px!important}
+/* 평면도 창의 타입별 생활비 계산 버튼 + 한 타입만 계산하는 모드 */
+.lb-calc{order:9;margin-top:16px;padding:14px 28px;min-height:52px;border:0;border-radius:999px;background:var(--ch);color:#1a1714;font-size:18px;font-weight:700;cursor:pointer;font-family:var(--sans);z-index:3}
+.lb-calc[hidden]{display:none}.lb-calc:hover{background:var(--ch2)}
+.only-h{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--ch);background:rgba(176,141,87,.16);padding:18px 20px;margin-bottom:8px}
+.only-h p{margin:0}.only-h b{display:block;font-family:var(--ser);font-weight:500;font-size:28px;color:var(--ivory)}.only-h span{font-size:15.5px;color:#c9bdac}
+.only-h button{background:transparent;border:1px solid var(--lineL);color:var(--ivory);min-height:46px;padding:6px 16px;font-size:15.5px;cursor:pointer;border-radius:999px}
+#calc.only .only-h{display:flex}#calc.only .qn-type,#calc.only #cType{display:none}#calc.only .only-h+.qn-type+.seg+.qn{margin-top:28px}
+.lb .lb-calc{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:auto;height:auto;min-height:54px;padding:12px 26px;border:0;border-radius:999px;background:var(--ch);color:#1a1714;font-size:18px;font-weight:700;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.5)}.lb .lb-calc:hover{background:var(--ch2);color:#1a1714}.lb .lb-calc:not([hidden])~.zhint{display:none}.lb.zoomed .lb-calc{opacity:0;pointer-events:none}
+@media (max-width:700px){.lb .lb-calc{font-size:16.5px;padding:10px 20px;bottom:34px}}
+@media (min-width:701px){.lb .lb-calc{left:auto;right:28px;bottom:28px;transform:none}}
