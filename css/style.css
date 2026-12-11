@@ -1776,3 +1776,17 @@ body.svc-on .hd.solid:not(.ondk) .menu-btn,body.svc-on .hd.solid:not(.ondk) .hd-
 @media(max-width:900px){body.svc-on.hm-open .orbit{opacity:1!important;pointer-events:auto}}
 .sv-hero .sv-ct{left:auto;right:140px;transform:none;bottom:22px}
 @media(max-width:900px){.sv-hero .sv-ct{right:10px;bottom:8px}.sv-ov{padding-bottom:40px}}
+/* ===== 우측 버튼: 메인 1·2·3페이지에서는 각 페이지 화면에 붙어 함께 넘어감 (세부 페이지에서는 기존처럼 화면 고정) ===== */
+body:not(.sec-on) .hero .orbit{position:absolute}
+body:not(.sec-on) #top .orbit{bottom:92px}
+body:not(.sec-on) #top .orbit.o2{bottom:200px}
+body:not(.sec-on) .hero2 .orbit{bottom:calc(24px + env(safe-area-inset-bottom))}
+body:not(.sec-on) .hero2 .orbit.o2{bottom:calc(134px + env(safe-area-inset-bottom))}
+@media (max-height:820px) and (min-width:901px){body:not(.sec-on) #top .orbit{bottom:84px}body:not(.sec-on) #top .orbit.o2{bottom:192px}}
+@media (max-width:900px){body:not(.sec-on) #top .orbit{bottom:62px}body:not(.sec-on) #top .orbit.o2{bottom:142px}
+  body:not(.sec-on) .hero2 .orbit{bottom:calc(14px + env(safe-area-inset-bottom))}body:not(.sec-on) .hero2 .orbit.o2{bottom:calc(98px + env(safe-area-inset-bottom))}}
+body.sec-on .hero2 .orbit{display:none}
+/* 휴대폰: 서비스 탭 6개를 3칸×2줄로 한 화면에 */
+@media(max-width:900px){.svc .sv-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow:visible;padding:0;margin-bottom:26px}
+  .svc .sv-tabs a{padding:10px 4px;font-size:16px;text-align:center;min-width:0}
+  .svc .sv-cr{text-align:left;font-size:13px;margin-bottom:16px}}

@@ -537,3 +537,6 @@ window.VLG=(function(){
   document.addEventListener('click',function(){[60,500,1100].forEach(function(ms){setTimeout(upd,ms)})},true);
   window.addEventListener('popstate',function(){setTimeout(upd,120)});
 })();
+/* 우측 버튼을 2·3페이지에도 하나씩 두어, 페이지를 넘길 때 화면과 함께 움직이게 */
+(function(){var o=document.querySelectorAll('#top>.orbit');['spaces','guide'].forEach(function(id){var h=document.getElementById(id);if(!h)return;
+  for(var i=0;i<o.length;i++)h.appendChild(o[i].cloneNode(true))})})();
