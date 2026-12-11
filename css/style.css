@@ -1843,3 +1843,9 @@ button.vlet{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
 .hm-go2 .hm-go+.hm-go{margin-left:0}
 button.btn{font-family:inherit;cursor:pointer}
 @media(min-width:901px){.vpanel .hm-ex{position:absolute;left:0;right:0;top:100%;margin-top:4px!important}}
+
+/* 르웨스트 소식이 열려 있는 동안의 뒤로가기 버튼 · 메인 메뉴로 버튼 */
+body.sec-on .sec-back.nw-back{display:none}
+body.nw-on:not(.sec-on) .sec-back.nw-back{display:inline-flex}
+.nw-home{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:9px 18px;border:1px solid rgba(236,217,173,.75);border-radius:999px;background:rgba(24,21,18,.45);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background .25s,color .25s}
+.nw-home:hover,.nw-home:focus-visible{background:#ecd9ad;color:#1a1714;outline:none}

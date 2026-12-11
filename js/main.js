@@ -642,3 +642,22 @@ window.VLG=(function(){
   if(window.MutationObserver){new MutationObserver(sync).observe(im,{attributes:true,attributeFilter:['src','style','class']});new MutationObserver(sync).observe(lb,{attributes:true,attributeFilter:['class']})}
   im.addEventListener('load',sync);window.addEventListener('resize',sync);
 })();
+
+/* 르웨스트 소식이 열려 있을 때: 뒤로 가기·영상 닫기·ESC·뒤로가기 버튼 어느 쪽이든 소식을 닫고 메인 메뉴로 */
+(function(){var top=document.getElementById('top'),bn=document.querySelector('.vbanner');if(!top)return;
+  var NW=['hm1','hm2','hm3','hm4'];
+  function row(){for(var i=0;i<NW.length;i++){var r=document.querySelector('.hm-row[aria-controls="'+NW[i]+'"]');if(r&&r.getAttribute('aria-expanded')==='true')return r}return null}
+  function home(){var r=row();if(r)r.click()}
+  var bk=document.createElement('button');bk.type='button';bk.className='sec-back nw-back';bk.innerHTML='<span aria-hidden="true">←</span> 뒤로가기';document.body.appendChild(bk);
+  bk.addEventListener('click',home);
+  var hb=document.querySelector('.nw-home');if(hb)hb.addEventListener('click',home);
+  function mode(){document.body.classList.toggle('nw-on',!!row())}
+  if(window.MutationObserver){var mo=new MutationObserver(mode);NW.forEach(function(k){var r=document.querySelector('.hm-row[aria-controls="'+k+'"]');if(r)mo.observe(r,{attributes:true,attributeFilter:['aria-expanded']})});
+    // 영상 창이 닫혔는데(× 또는 뒤로 가기) 소식 항목이 그대로면 함께 닫음. 다른 소식 항목으로 넘어가는 중이면 영상이 곧 다시 열리므로 그대로 둠
+    if(bn){var was=bn.classList.contains('on');new MutationObserver(function(){var now=bn.classList.contains('on');
+      if(was&&!now)setTimeout(function(){var lb=document.querySelector('.lb');if(!bn.classList.contains('on')&&row()&&!(lb&&lb.classList.contains('on')))home()},120);
+      was=now}).observe(bn,{attributes:true,attributeFilter:['class']})}}
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var lb=document.querySelector('.lb'),np=document.getElementById('nwp'),nv=document.getElementById('nav');
+    if((lb&&lb.classList.contains('on'))||(np&&np.classList.contains('on'))||(nv&&nv.classList.contains('on')))return;home()});
+  mode();
+})();
