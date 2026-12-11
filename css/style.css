@@ -2123,3 +2123,6 @@ img,video,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 /* ===== v69: 우측 원형 버튼 — 페이지에 붙어 같이 넘어가지 않고 화면 같은 자리에 고정 ===== */
 body:not(.sec-on) .hero .orbit{position:fixed}
 body:not(.sec-on) #guide .orbit{display:none}
+
+/* v70 식사 체험 */
+.vr-meal{margin:4px 0 14px}.vr-mn{margin:-4px 0 14px;font-weight:700}

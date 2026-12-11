@@ -488,7 +488,12 @@ window.VLG=(function(){
   function p2(n){return (n<10?'0':'')+n}
   function tomorrow(){var d=new Date();d.setDate(d.getDate()+1);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
   dt.min=tomorrow();
-  for(var m=600;m<=1080;m+=30){var o=document.createElement('option');o.value=o.textContent=p2(Math.floor(m/60))+':'+p2(m%60);tm.appendChild(o)}
+  var ml=$('vrMeal'),mn=$('vrMealN');
+  function times(){var keep=tm.value,L=[],m;if(ml&&ml.checked)L=['16:00','17:00'];else for(m=600;m<=1080;m+=30)L.push(p2(Math.floor(m/60))+':'+p2(m%60));
+    while(tm.options.length>1)tm.remove(1);
+    L.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=(ml&&ml.checked)?(v==='16:00'?'오후 4시 (16:00)':'오후 5시 (17:00)'):v;tm.appendChild(o)});
+    tm.value=L.indexOf(keep)>-1?keep:'';if(mn)mn.hidden=!(ml&&ml.checked)}
+  times();if(ml)ml.addEventListener('change',times);
   ph.addEventListener('input',function(){var d=ph.value.replace(/\D/g,'').slice(0,11);
     ph.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.length<11?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7)});
   function mark(box,bad){var e=box.querySelector('.vr-e');box.classList.toggle('bad',bad);if(e)e.hidden=!bad;return bad}
@@ -508,7 +513,7 @@ window.VLG=(function(){
     var b=new URLSearchParams();
     b.append('name',$('vrName').value.trim());b.append('phone',ph.value);b.append('people',$('vrPeople').value.trim());b.append('residence',$('vrRes').value.trim());
     b.append('plan',vals('plan')[0]);b.append('types',vals('types').join(', '));b.append('visitDate',dt.value);b.append('visitTime',tm.value);
-    b.append('message',$('vrMsg').value.trim());b.append('agree','동의합니다');b.append('page',location.href);b.append('website',f.elements.website.value);
+    var meal=!!(ml&&ml.checked),msg=$('vrMsg').value.trim();b.append('meal',meal?'식사 체험 신청':'');b.append('message',(meal?'[식사 체험 신청] ':'')+msg);b.append('agree','동의합니다');b.append('page',location.href);b.append('website',f.elements.website.value);
     busy=true;go.disabled=true;go.textContent='접수하는 중입니다…';
     fetch(URL_,{method:'POST',body:b}).then(function(r){return r.json()}).then(function(j){if(!j||j.result!=='ok')throw 0;
       f.hidden=true;done.hidden=false;try{done.scrollIntoView({block:'center'});done.focus({preventScroll:true})}catch(_){}
