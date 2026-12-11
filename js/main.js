@@ -779,8 +779,11 @@ window.VLG=(function(){
   var t=null;
   function fit(){if(document.querySelector('#top .hm-row[aria-expanded="true"]')||document.getElementById('top').classList.contains('news-on'))return;
     var i;for(i=0;i<rows.length;i++){rows[i].style.paddingTop='';rows[i].style.paddingBottom=''}g.style.marginTop='';
+    // 메뉴 줄 사이 간격을 기본보다 조금 좁게
+    var base=Math.max(1,(parseFloat(getComputedStyle(rows[0]).paddingTop)||0)*.68);
+    for(i=0;i<rows.length;i++){rows[i].style.paddingTop=base+'px';rows[i].style.paddingBottom=base+'px'}
     var over=(oy(g)+g.offsetHeight)-(oy(fb)-8);if(over<=0)return;
-    var base=parseFloat(getComputedStyle(rows[0]).paddingTop)||0,v=Math.max(1,base-over/(rows.length*2));
+    var v=Math.max(1,base-over/(rows.length*2));
     for(i=0;i<rows.length;i++){rows[i].style.paddingTop=v+'px';rows[i].style.paddingBottom=v+'px'}
     var rest=(oy(g)+g.offsetHeight)-(oy(fb)-8);if(rest>0)g.style.marginTop=(-Math.min(rest,40))+'px'}
   function oy(e){var y=0,top=document.getElementById('top');while(e&&e!==top){y+=e.offsetTop;e=e.offsetParent}return y}

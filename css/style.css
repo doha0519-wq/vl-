@@ -10,8 +10,8 @@
   --ch:#b08d57; --ch2:#cfb282; --ch3:#e6d5b3;
   --line:rgba(26,23,20,.14); --lineL:rgba(244,238,227,.18);
   --fs:19.5px; --max:1240px;
-  --lat:"Cormorant Garamond","Times New Roman",serif;
-  --ser:"Noto Serif KR","Nanum Myeongjo",serif;
+  --lat:var(--sans);
+  --ser:var(--sans);
   --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --ease:cubic-bezier(.22,.61,.12,1);
 }
@@ -1384,7 +1384,7 @@ body.hm-open .hero2.hm-on .figbar{position:absolute}
 .ty-chip{min-height:56px;border:1px solid rgba(236,217,173,.55);background:rgba(20,18,16,.35);color:#fff;cursor:pointer;
   font-family:var(--lat);font-size:28px;font-weight:500;line-height:1;display:flex;align-items:baseline;justify-content:center;gap:4px;padding:12px 6px;
   transition:background .3s,color .3s,border-color .3s}
-.ty-chip small{font-family:'Noto Serif KR',serif;font-size:13px;color:#ecd9ad;transition:color .3s}
+.ty-chip small{font-family:var(--sans);font-size:13px;color:#ecd9ad;transition:color .3s}
 .ty-chip:hover,.ty-chip:focus-visible{background:rgba(255,255,255,.55);color:#1a1714;border-color:#fff}
 .ty-chip:hover small,.ty-chip:focus-visible small{color:#6b4f20}
 .ty-chip:active{background:rgba(255,255,255,.7);color:#1a1714}
