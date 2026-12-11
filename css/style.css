@@ -2301,3 +2301,8 @@ body.sec-on main>section.lf.lf.lf{display:none!important}
 
 /* v78 화면의 '뒤로가기' 버튼 숨김 (휴대폰·브라우저 뒤로가기로 돌아감) */
 .sec-back,.sec-back.nw-back{display:none!important}
+
+/* v79 방문 예약 안내 문구 간결하게 */
+.vr-intro h2.vr-h{display:flex;align-items:center;gap:10px;font-size:clamp(22px,3vw,30px);font-weight:600;margin:0 0 10px;line-height:1.3}
+.vr-h svg{flex:none;width:1.25em;height:1.25em;padding:.22em;border-radius:50%;background:#7a5a22;color:#fff;box-sizing:border-box}
+.vr-intro .vr-tel{margin:6px 0 10px}.vr-intro .vr-tel a{font-size:1.5em}
