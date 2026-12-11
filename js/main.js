@@ -457,11 +457,11 @@ window.VLG=(function(){
 (function(){var on=false,ret=0;
   function secs(){return Array.prototype.slice.call(document.querySelectorAll('main>section.show:not(.hero)'))}
   var bk=document.createElement('button');bk.type='button';bk.className='sec-back';bk.innerHTML='<span aria-hidden="true">←</span> 뒤로가기';document.body.appendChild(bk);
-  bk.addEventListener('click',function(){if(!on)return;shut();VLG.release()});
+  bk.addEventListener('click',function(){if(!on)return;if(window.__cvBack&&window.__cvBack()){VLG.release();return}shut();VLG.release()});
   function enter(){if(on)return;on=true;ret=window.scrollY;document.body.classList.add('sec-on');VLG.open('sec')}
   window.__secOpen=enter;window.__secIs=function(){return on};
   VLG.reg('sec',function(){return on},shut);
-  function shut(){on=false;document.body.classList.remove('sec-on');
+  function shut(){on=false;document.body.classList.remove('sec-on');if(window.__cvReset)window.__cvReset();
     var x=document.getElementById('onlyX'),c=document.getElementById('calc');if(x&&c&&c.classList.contains('only'))x.click();
     secs().forEach(function(s){s.classList.remove('show')});
     var v=document.querySelector('.veil');if(v)v.classList.remove('on');
@@ -539,7 +539,9 @@ window.VLG=(function(){
 })();
 /* 우측 버튼을 2·3페이지에도 하나씩 두어, 페이지를 넘길 때 화면과 함께 움직이게 */
 (function(){var o=document.querySelectorAll('#top>.orbit');['spaces','guide'].forEach(function(id){var h=document.getElementById(id);if(!h)return;
-  for(var i=0;i<o.length;i++)h.appendChild(o[i].cloneNode(true))})})();
+  for(var i=0;i<o.length;i++)(function(src){var c=src.cloneNode(true);h.appendChild(c);
+    // 복제한 버튼도 원래 버튼과 똑같이 동작하게 (페이지 안 이동 버튼만)
+    if((c.getAttribute('href')||'').charAt(0)==='#')c.addEventListener('click',function(e){e.preventDefault();src.click()})})(o[i])})})();
 
 /* 1페이지 메뉴 전환: 공간 메뉴(기본) ↔ 르웨스트 소식 메뉴(소식 항목이 열려 있는 동안) */
 (function(){var top=document.getElementById('top');if(!top)return;
@@ -564,4 +566,79 @@ window.VLG=(function(){
         if(r.getAttribute('aria-expanded')!=='true')r.click()},380);return}
     if(e.target===p||e.target.closest('.nwp-x'))hide()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOn())hide()});
+})();
+
+/* 계산기 '이 조건으로 상담 신청' → 방문 예약 폼 (고른 조건을 미리 채움, 뒤로 가면 계산기로) */
+(function(){var btn=document.querySelector('.calc-visit'),calc=document.getElementById('calc'),vis=document.getElementById('visit');if(!btn||!calc||!vis)return;
+  var on=false,y0=0;
+  function fill(){
+    var ft=(document.getElementById('fType')||{}).textContent||'',m=/^(\d+)타입/.exec(ft),tp=m?m[1]:'';
+    var two=!!document.querySelector('#cPpl button[data-v="2"][aria-pressed="true"]');
+    var adds=[].map.call(document.querySelectorAll('#cAdd button[aria-pressed="true"] .nm'),function(n){return n.firstChild?n.firstChild.textContent.trim():''}).filter(Boolean);
+    var tot=(document.getElementById('tMonth')||{}).textContent||'';
+    [].forEach.call(vis.querySelectorAll('input[name="types"]'),function(c){c.checked=!!tp&&c.value.indexOf(tp+'타입')===0});
+    var pe=document.getElementById('vrPeople');if(pe)pe.value=two?'2인 (부부)':'1인';
+    var line='[생활비 계산기] '+(tp?tp+'타입':'')+' · '+(two?'2인':'1인')+' · 추가: '+(adds.length?adds.join(', '):'없음')+' · 한 달 예상 생활비 '+tot+'만원';
+    var ms=document.getElementById('vrMsg');if(ms){var rest=ms.value.split('\n').filter(function(l){return l.indexOf('[생활비 계산기]')!==0}).join('\n').replace(/^\n+/,'');ms.value=line+(rest?'\n'+rest:'')}
+    [].forEach.call(vis.querySelectorAll('.vr-e'),function(e){e.hidden=true});
+  }
+  function top(el){return el.getBoundingClientRect().top+window.scrollY}
+  function back(){if(!on)return false;on=false;vis.classList.remove('show');calc.classList.add('show');window.scrollTo(0,y0);setTimeout(function(){window.scrollTo(0,y0)},60);return true}
+  window.__cvBack=back;window.__cvReset=function(){on=false};
+  VLG.reg('cv',function(){return on},back);
+  btn.addEventListener('click',function(){if(on)return;if(window.__secOpen)window.__secOpen();
+    y0=window.scrollY;fill();on=true;calc.classList.remove('show');vis.classList.add('show');
+    window.scrollTo(0,top(vis));setTimeout(function(){window.scrollTo(0,top(vis))},60);VLG.open('cv')});
+})();
+
+/* 오시는 길 약도 위 표시: VL르웨스트 핀, 지하철 출구, 걸어오는 길 (약도와 같은 좌표 1600×1200) */
+(function(){
+  var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches,N=0;
+  function svg(){var u='mo'+(++N),an=!RM;
+    function route(id,d,col,cas,dur){
+      var s='<path d="'+d+'" fill="none" stroke="'+cas+'" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>'+
+        '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="22 18" opacity="'+(an?'.3':'1')+'"/>';
+      if(an)s+='<mask id="'+u+id+'m" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><path d="'+d+'" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;0;0" keyTimes="0;0.85;1" dur="'+dur+'s" repeatCount="indefinite"/></path></mask>'+
+        '<g mask="url(#'+u+id+'m)"><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="22 18"/></g>';
+      return s}
+    function walker(d,col,dur){if(!an)return '';
+      return '<g><animateMotion dur="'+dur+'s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear" path="'+d+'"/>'+
+        '<circle r="27" fill="'+col+'" stroke="#fff" stroke-width="5"/><circle cy="-12" r="5.5" fill="#fff"/>'+
+        '<path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M0 -5V5M-8 0L0 -3L8 1"/>'+
+        '<path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M0 5L-7 15M0 5L7 15"><animate attributeName="d" values="M0 5L-7 15M0 5L7 15;M0 5L-1 16M0 5L2 16;M0 5L-7 15M0 5L7 15" dur=".7s" repeatCount="indefinite"/></path></g>'}
+    function pulse(x,y,col,r0,r1,dur,w){if(!an)return '';
+      return '<circle cx="'+x+'" cy="'+y+'" r="'+r0+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"><animate attributeName="r" values="'+r0+';'+r1+'" dur="'+dur+'s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="'+dur+'s" repeatCount="indefinite"/></circle>'}
+    function exit(x,y,col){return pulse(x,y,col,14,40,2.2,5)+'<circle cx="'+x+'" cy="'+y+'" r="15" fill="'+col+'" stroke="#fff" stroke-width="5"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="#fff"/>'}
+    var BL='#1f86cc',GD='#c9a04e',PU='#7a4fa6',R1='M1116 301H1160V731H752V724',R2='M883 1062V745H734V724';
+    return '<svg class="map-ov" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'+
+      route('a',R1,BL,GD,5.6)+route('b',R2,PU,'#fff',4.6)+
+      exit(1116,301,BL)+exit(883,1062,PU)+
+      // 라벨
+      '<g font-weight="700" text-anchor="middle">'+
+      '<rect x="1186" y="436" width="400" height="110" rx="14" fill="#fff" stroke="'+BL+'" stroke-width="4"/><rect x="1186" y="436" width="400" height="12" rx="6" fill="'+GD+'"/>'+
+      '<text x="1386" y="490" font-size="38" fill="#1c1a17">마곡나루역 5번 출구</text><text x="1386" y="530" font-size="33" fill="'+BL+'">도보 약 4분</text>'+
+      '<rect x="905" y="812" width="552" height="68" rx="14" fill="#fff" stroke="'+PU+'" stroke-width="4"/>'+
+      '<text x="1181" y="859" font-size="37" fill="#1c1a17">마곡역 2번 출구 · <tspan fill="'+PU+'">도보 약 3분</tspan></text>'+
+      '<rect x="34" y="894" width="540" height="66" rx="33" fill="#1c1a17" stroke="#e2bf78" stroke-width="3"/>'+
+      '<text x="304" y="939" font-size="33" fill="#f1dfb4">지하 2층 공공보행통로로도 연결</text>'+
+      '</g>'+
+      walker(R1,BL,5.6)+walker(R2,PU,4.6)+
+      // VL르웨스트 핀 + 말풍선
+      pulse(742,600,GD,18,80,2.4,7)+(an?'<circle cx="742" cy="600" r="18" fill="none" stroke="'+GD+'" stroke-width="7" opacity="0"><animate attributeName="r" values="18;80" dur="2.4s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle>':'')+
+      '<path d="M742 600C742 600 706 556 706 530a36 36 0 1 1 72 0C778 556 742 600 742 600Z" fill="'+GD+'" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><circle cx="742" cy="530" r="13" fill="#fff"/>'+
+      '<g text-anchor="middle"><path d="M728 480L742 494L756 480Z" fill="#1c1a17"/><rect x="566" y="376" width="352" height="106" rx="14" fill="#1c1a17" stroke="#e2bf78" stroke-width="3"/>'+
+      '<text x="742" y="423" font-size="40" font-weight="700" fill="#fff">VL르웨스트</text><text x="742" y="464" font-size="32" fill="#f1dfb4">마곡중앙3로 16</text></g>'+
+      '</svg>'}
+  // 메뉴 안 약도
+  [].forEach.call(document.querySelectorAll('.hm-sl-v img[src*="yakdo-vl"]'),function(im){im.insertAdjacentHTML('afterend',svg())});
+  // 크게 보기 화면
+  var lb=document.querySelector('.lb'),im=lb&&lb.querySelector('img');if(!lb||!im)return;
+  var box=document.createElement('div');box.className='lb-map';box.hidden=true;lb.appendChild(box);var has=false;
+  function sync(){var isMap=(im.getAttribute('src')||'').indexOf('yakdo-vl')>-1&&lb.classList.contains('on');
+    if(!isMap){if(has){box.innerHTML='';has=false}box.hidden=true;return}
+    if(!has){box.innerHTML=svg().replace('xMidYMid slice','xMidYMid meet');has=true}
+    box.hidden=false;box.style.left=im.offsetLeft+'px';box.style.top=im.offsetTop+'px';box.style.width=im.offsetWidth+'px';box.style.height=im.offsetHeight+'px';
+    box.style.transform=im.style.transform;box.classList.toggle('sw',im.classList.contains('sw'))}
+  if(window.MutationObserver){new MutationObserver(sync).observe(im,{attributes:true,attributeFilter:['src','style','class']});new MutationObserver(sync).observe(lb,{attributes:true,attributeFilter:['class']})}
+  im.addEventListener('load',sync);window.addEventListener('resize',sync);
 })();

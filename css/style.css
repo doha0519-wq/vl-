@@ -1827,3 +1827,19 @@ button.vlet{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
 @media (max-width:900px){.vlet{gap:8px;padding:9px 17px 9px 13px}.vlet-t{font-size:17px}
   .vlet-fly{width:31px;height:20px}.vlet-fly svg{left:-11px;width:42px;height:20px}.nwp{padding-top:76px}}
 @media (max-width:360px){.vlet{padding:8px 13px 8px 11px}.vlet-t{font-size:15.5px}}
+
+/* ===== 오시는 길 약도 위 표시 ===== */
+.map-ov{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;font-family:inherit}
+.lb-map{position:absolute;pointer-events:none;transition:opacity .45s var(--ease),transform .7s var(--ease)}
+.lb-map.sw{opacity:0}
+.lb.zoomed .lb-map{transition:transform .12s ease-out}
+.lb-map .map-ov{position:absolute;inset:0}
+.hm-ex{list-style:none;margin:8px 0 0!important;padding:0!important;font-size:15px;line-height:1.55;color:#f3ece0;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.hm-ex li{position:relative;margin:0!important;padding:0 0 0 14px!important;opacity:1!important;transform:none!important}
+.hm-ex li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#ecd9ad}
+.hm-ex li:nth-child(1)::before{background:#58b4ee}.hm-ex li:nth-child(2)::before{background:#b48ad8}
+.vpanel .hm-ex{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;margin-top:4px!important;font-size:15px}
+.hm-go2{display:flex;flex-wrap:wrap;gap:0 8px}
+.hm-go2 .hm-go+.hm-go{margin-left:0}
+button.btn{font-family:inherit;cursor:pointer}
+@media(min-width:901px){.vpanel .hm-ex{position:absolute;left:0;right:0;top:100%;margin-top:4px!important}}
