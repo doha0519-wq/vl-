@@ -500,9 +500,9 @@ window.VLG=(function(){
   function vals(n){return Array.prototype.slice.call(f.querySelectorAll('[name="'+n+'"]:checked')).map(function(x){return x.value})}
   function check(){var first=null;
     function t(box,bad){if(mark(box,bad)&&!first)first=box}
-    ['vrName','vrPeople','vrRes'].forEach(function(i){var el=$(i);t(el.closest('.vr-q'),!el.value.trim())});
+    ['vrName','vrRes'].forEach(function(i){var el=$(i);t(el.closest('.vr-q'),!el.value.trim())});
     t(ph.closest('.vr-q'),!/^01[016789]-\d{3,4}-\d{4}$/.test(ph.value));
-    t($('vrPlan'),!vals('plan').length);t($('vrTypes'),!vals('types').length);
+    t($('vrPeople'),!vals('people').length);t($('vrPlan'),!vals('plan').length);t($('vrTypes'),!vals('types').length);
     t(dt.closest('.vr-q'),!!dt.value&&dt.value<tomorrow());
     t($('vrAgree'),!vals('agree').length);
     return first}
@@ -511,7 +511,7 @@ window.VLG=(function(){
   f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;fail.hidden=true;
     var bad=check();if(bad){try{bad.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){bad.scrollIntoView()}var x=bad.querySelector('input,select,textarea');if(x)try{x.focus({preventScroll:true})}catch(_){}return}
     var b=new URLSearchParams();
-    b.append('name',$('vrName').value.trim());b.append('phone',ph.value);b.append('people',$('vrPeople').value.trim());b.append('residence',$('vrRes').value.trim());
+    b.append('name',$('vrName').value.trim());b.append('phone',ph.value);b.append('people',vals('people').join(', '));b.append('residence',$('vrRes').value.trim());
     b.append('plan',vals('plan')[0]);b.append('types',vals('types').join(', '));b.append('visitDate',dt.value);b.append('visitTime',tm.value);
     var meal=!!(ml&&ml.checked),msg=$('vrMsg').value.trim();b.append('meal',meal?'식사 체험 신청':'');b.append('message',(meal?'[식사 체험 신청] ':'')+msg);b.append('agree','동의합니다');b.append('page',location.href);b.append('website',f.elements.website.value);
     busy=true;go.disabled=true;go.textContent='접수하는 중입니다…';
@@ -582,7 +582,7 @@ window.VLG=(function(){
     var adds=[].map.call(document.querySelectorAll('#cAdd button[aria-pressed="true"] .nm'),function(n){return n.firstChild?n.firstChild.textContent.trim():''}).filter(Boolean);
     var tot=(document.getElementById('tMonth')||{}).textContent||'';
     [].forEach.call(vis.querySelectorAll('input[name="types"]'),function(c){c.checked=!!tp&&c.value.indexOf(tp+'타입')===0});
-    var pe=document.getElementById('vrPeople');if(pe)pe.value=two?'2인 (부부)':'1인';
+    var pe=document.querySelector('#vrPeople input[value="'+(two?'2인':'1인')+'"]');if(pe)pe.checked=true;
     var line='[생활비 계산기] '+(tp?tp+'타입':'')+' · '+(two?'2인':'1인')+' · 추가: '+(adds.length?adds.join(', '):'없음')+' · 한 달 예상 생활비 '+tot+'만원';
     var ms=document.getElementById('vrMsg');if(ms){var rest=ms.value.split('\n').filter(function(l){return l.indexOf('[생활비 계산기]')!==0}).join('\n').replace(/^\n+/,'');ms.value=line+(rest?'\n'+rest:'')}
     [].forEach.call(vis.querySelectorAll('.vr-e'),function(e){e.hidden=true});

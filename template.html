@@ -350,8 +350,10 @@
         <input id="vrName" name="name" type="text" autocomplete="name" maxlength="30" required placeholder="예) 홍길동"><p class="vr-e" hidden>성함을 적어 주세요</p></div>
       <div class="vr-q"><label for="vrPhone"><b>2</b>상담자 연락처 <span class="vr-s">*</span></label>
         <input id="vrPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" required placeholder="010-0000-0000"><p class="vr-e" hidden>휴대폰 번호를 정확히 적어 주세요 (예: 010-1234-5678)</p></div>
-      <div class="vr-q"><label for="vrPeople"><b>3</b>입주 인원 <span class="vr-s">*</span></label>
-        <input id="vrPeople" name="people" type="text" maxlength="30" required placeholder="예) 1인, 2인"><p class="vr-e" hidden>입주 인원을 적어 주세요</p></div>
+      <fieldset class="vr-q" id="vrPeople"><legend><b>3</b>입주 인원 <span class="vr-s">*</span> <small>한 가지 선택</small></legend>
+        <label class="vr-o"><input type="radio" name="people" value="1인"><span><strong>1인</strong> 입주</span></label>
+        <label class="vr-o"><input type="radio" name="people" value="2인"><span><strong>2인</strong> 입주 (부부 등)</span></label>
+        <p class="vr-e" hidden>입주 인원을 골라 주세요</p></fieldset>
       <div class="vr-q"><label for="vrRes"><b>4</b>부모님 현재 거주지 <span class="vr-s">*</span></label>
         <input id="vrRes" name="residence" type="text" maxlength="60" required placeholder="예) 서울 강서구"><p class="vr-e" hidden>현재 거주지를 적어 주세요</p></div>
       <fieldset class="vr-q" id="vrPlan"><legend><b>5</b>입주 계획 <span class="vr-s">*</span> <small>한 가지 선택</small></legend>
@@ -370,9 +372,8 @@
         <div class="vr-2"><label class="vr-f"><span>날짜</span><input id="vrDate" name="visitDate" type="date"></label>
           <label class="vr-f"><span>시간</span><select id="vrTime" name="visitTime"><option value="">시간 선택</option></select></label></div>
         <p class="vr-e" hidden>방문 날짜는 내일부터 고를 수 있어요</p></fieldset>
-      <div class="vr-q"><label for="vrMsg"><b>8</b>문의 내용</label>
-        <textarea id="vrMsg" name="message" rows="4" maxlength="1000" placeholder="궁금하신 점을 편하게 적어 주세요"></textarea></div>
-      <fieldset class="vr-q" id="vrAgree"><legend><b>9</b>개인정보 수집 및 이용 동의 <span class="vr-s">*</span></legend>
+      <input type="hidden" id="vrMsg" name="message" value="">
+      <fieldset class="vr-q" id="vrAgree"><legend><b>8</b>개인정보 수집 및 이용 동의 <span class="vr-s">*</span></legend>
         <dl class="vr-pv"><dt>수집 항목</dt><dd>이름, 연락처</dd><dt>목적</dt><dd>상담을 위한 전화 안내 및 방문 예약 확인, 개인 메신저로 자료 전달</dd><dt>보유기간</dt><dd>상담 신청 후 1년 이내</dd></dl>
         <label class="vr-o"><input type="checkbox" name="agree" value="동의합니다"><span><strong>동의합니다</strong></span></label>
         <p class="vr-e" hidden>동의해 주셔야 접수할 수 있어요</p></fieldset>
