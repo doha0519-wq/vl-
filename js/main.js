@@ -36,7 +36,7 @@ window.VLG=(function(){
   function onScroll(){tick=false;var y=window.scrollY,h=HH;hd.classList.toggle('solid',y>h-120);hdDark();body.classList.toggle('past',y>h*.6);
     if(!touchDev)par()}
   // 휴대폰: 메뉴 바 배경이 투명하므로 아래 화면이 어두우면 글씨를 밝게
-  var dkSecs=$$('.hero,.sec.dark,.band,.cta,.ft'),mqM=window.matchMedia('(max-width:900px)');
+  var dkSecs=$$('.hero,.sec.dark,.band,.cta,.ft,.sv-hero'),mqM=window.matchMedia('(max-width:900px)');
   function hdDark(){var p=hd.offsetHeight/2,dk=false;
     for(var i=0;i<dkSecs.length;i++){var r=dkSecs[i].getBoundingClientRect();if(r.top<=p&&r.bottom>p){dk=true;break}}hd.classList.toggle('ondk',dk)}
   // 스크롤 이벤트마다 계산하지 않고 화면 1프레임에 한 번만 → 끊김 방지
@@ -526,3 +526,14 @@ window.VLG=(function(){
   sl.querySelector('.nx').addEventListener('click',function(){go(cur()+1)});
   tr.addEventListener('scroll',function(){if(ct)ct.textContent=cur()+1},{passive:true});
 })})();
+
+/* 서비스 세부 페이지(밝은 바탕)의 본문 위에 있을 때 우측 버튼·뒤로가기 버튼을 밝은 바탕용으로 */
+(function(){var tk=false;
+  function upd(){tk=false;var s=document.querySelector('main>section.svc.show'),on=false;
+    if(s){var y=window.innerHeight-170,r=s.getBoundingClientRect(),h=s.querySelector('.sv-hero').getBoundingClientRect();on=r.top<y&&r.bottom>y&&h.bottom<y}
+    document.body.classList.toggle('on-light',on);document.body.classList.toggle('svc-on',!!s)}
+  function q(){if(!tk){tk=true;requestAnimationFrame(upd)}}
+  window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);
+  document.addEventListener('click',function(){[60,500,1100].forEach(function(ms){setTimeout(upd,ms)})},true);
+  window.addEventListener('popstate',function(){setTimeout(upd,120)});
+})();
