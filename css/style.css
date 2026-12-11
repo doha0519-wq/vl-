@@ -1819,3 +1819,11 @@ button.vlet{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
 /* 1페이지 '오시는 길'이 열려 있을 때(PC): 글 상자를 2페이지와 같은 폭으로, 숫자 띠는 잠시 숨겨 버튼이 가리지 않게 */
 @media(min-width:901px){#top:has(.hm-row[aria-controls="hm14"][aria-expanded="true"]) .hero-glass{width:472px}
   #top:has(.hm-row[aria-controls="hm14"][aria-expanded="true"]) .figbar{opacity:0;visibility:hidden}}
+/* ===== 르웨스트 소식 버튼 키움 (PC 약 1.3배, 휴대폰은 좌우 버튼과 겹치지 않는 선에서) ===== */
+.vlet{gap:13px;padding:9px 29px 9px 21px}
+.vlet-t{font-size:23.5px}
+.vlet-fly{width:44px;height:29px}.vlet-fly svg{left:-16px;width:60px;height:29px}
+.nwp{padding-top:94px}
+@media (max-width:900px){.vlet{gap:8px;padding:9px 17px 9px 13px}.vlet-t{font-size:17px}
+  .vlet-fly{width:31px;height:20px}.vlet-fly svg{left:-11px;width:42px;height:20px}.nwp{padding-top:76px}}
+@media (max-width:360px){.vlet{padding:8px 13px 8px 11px}.vlet-t{font-size:15.5px}}
