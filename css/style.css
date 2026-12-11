@@ -2276,3 +2276,8 @@ body.lfv-on{overflow:hidden}
 @media(max-width:900px){.lf-fs{grid-template-columns:repeat(2,1fr);gap:22px 14px}.lf .lf-wrap{padding:0 14px}.lf-bd{inset:-4px;padding:1.5px}
   .lf-gl{bottom:9px;gap:4px;padding:6px 9px}.lf-gl i{width:12px;flex-basis:12px;height:2.5px}.lf-na{display:none}.lf-fr::after{bottom:-11px;height:18px}}
 @media(prefers-reduced-motion:reduce){.lf-fr{opacity:1;transform:none;transition:none}.lf-fr.in.fl,.lf-bd,.lf-sl.on img,.lf-fr.sw .lf-sh{animation:none!important}.lf-tk{transition:none}}
+
+/* v76 세부 페이지는 단독 화면: 열려 있는 동안 첫 화면·앨범을 접어 위로 스크롤되지 않게 */
+body.sec-on #top{height:0!important;min-height:0!important;padding:0!important;margin:0!important;overflow:visible!important}
+body.sec-on #top>*:not(.orbit){display:none!important}
+body.sec-on main>section.lf.lf.lf{display:none!important}
