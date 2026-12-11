@@ -468,7 +468,10 @@ window.VLG=(function(){
     window.scrollTo(0,ret);setTimeout(function(){window.scrollTo(0,ret)},60)}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
     var id=a.getAttribute('href').slice(1);if(!id)return;var s=document.getElementById(id);if(!s)return;
-    var sec=s.closest('main>section');if(sec&&!sec.classList.contains('hero')){enter();sec.classList.add('show')}},true);
+    var sec=s.closest('main>section');if(sec&&!sec.classList.contains('hero')){enter();
+      // 서비스 세부 페이지는 한 번에 하나만 보이게 (탭으로 넘길 때 앞의 것이 쌓이지 않도록)
+      if(sec.classList.contains('svc')||document.querySelector('main>section.svc.show'))secs().forEach(function(x){if(x!==sec)x.classList.remove('show')});
+      sec.classList.add('show')}},true);
   var h=location.hash.slice(1),s=h&&document.getElementById(h);if(s){var sec=s.closest('main>section');if(sec)sec.classList.add('show')}
 })();
 
@@ -513,3 +516,13 @@ window.VLG=(function(){
     }).then(function(){busy=false;go.disabled=false;go.textContent='방문 예약 접수하기'});
   });
 })();
+
+/* 서비스 세부 페이지 사진 넘겨보기 */
+(function(){Array.prototype.slice.call(document.querySelectorAll('.sv-sl')).forEach(function(sl){
+  var tr=sl.querySelector('.sv-tr'),n=tr.children.length,ct=sl.querySelector('.sv-ct b');if(n<2)return;
+  function cur(){return Math.round(tr.scrollLeft/(tr.clientWidth||1))}
+  function go(i){i=(i+n)%n;tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'})}
+  sl.querySelector('.pv').addEventListener('click',function(){go(cur()-1)});
+  sl.querySelector('.nx').addEventListener('click',function(){go(cur()+1)});
+  tr.addEventListener('scroll',function(){if(ct)ct.textContent=cur()+1},{passive:true});
+})})();
