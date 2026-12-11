@@ -540,3 +540,28 @@ window.VLG=(function(){
 /* 우측 버튼을 2·3페이지에도 하나씩 두어, 페이지를 넘길 때 화면과 함께 움직이게 */
 (function(){var o=document.querySelectorAll('#top>.orbit');['spaces','guide'].forEach(function(id){var h=document.getElementById(id);if(!h)return;
   for(var i=0;i<o.length;i++)h.appendChild(o[i].cloneNode(true))})})();
+
+/* 1페이지 메뉴 전환: 공간 메뉴(기본) ↔ 르웨스트 소식 메뉴(소식 항목이 열려 있는 동안) */
+(function(){var top=document.getElementById('top');if(!top)return;
+  var NW=['hm1','hm2','hm3','hm4'],SP=['hm5','hm6','hm7','hm8','hm13'];
+  function ex(k){var r=document.querySelector('.hm-row[aria-controls="'+k+'"]');return !!r&&r.getAttribute('aria-expanded')==='true'}
+  function sync(){top.classList.toggle('news-on',NW.some(ex));top.classList.toggle('hero2',SP.some(ex))}
+  if(window.MutationObserver){var mo=new MutationObserver(sync);NW.concat(SP).forEach(function(k){var r=document.querySelector('.hm-row[aria-controls="'+k+'"]');if(r)mo.observe(r,{attributes:true,attributeFilter:['aria-expanded']})})}
+  sync();
+})();
+/* 르웨스트 소식 패널: 상단 가운데 버튼을 누르면 4개 메뉴가 열림 */
+(function(){var p=document.getElementById('nwp'),b=document.querySelector('.vlet');if(!p||!b)return;
+  function isOn(){return p.classList.contains('on')}
+  function show(){p.classList.add('on');p.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');VLG.open('nw');var f=p.querySelector('ol button');if(f)try{f.focus({preventScroll:true})}catch(e){}}
+  function hide(){var was=isOn();p.classList.remove('on');p.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');if(was)VLG.release()}
+  VLG.reg('nw',isOn,hide);
+  b.addEventListener('click',function(){if(isOn())hide();else show()});
+  p.addEventListener('click',function(e){
+    var it=e.target.closest('[data-nw]');
+    if(it){var k=it.getAttribute('data-nw');hide();
+      setTimeout(function(){var r=document.querySelector('.hm-row[aria-controls="'+k+'"]');if(!r)return;
+        if(window.scrollY>2)window.scrollTo(0,0);
+        if(r.getAttribute('aria-expanded')!=='true')r.click()},380);return}
+    if(e.target===p||e.target.closest('.nwp-x'))hide()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOn())hide()});
+})();

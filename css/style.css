@@ -1780,13 +1780,39 @@ body.svc-on .hd.solid:not(.ondk) .menu-btn,body.svc-on .hd.solid:not(.ondk) .hd-
 body:not(.sec-on) .hero .orbit{position:absolute}
 body:not(.sec-on) #top .orbit{bottom:92px}
 body:not(.sec-on) #top .orbit.o2{bottom:200px}
-body:not(.sec-on) .hero2 .orbit{bottom:calc(24px + env(safe-area-inset-bottom))}
-body:not(.sec-on) .hero2 .orbit.o2{bottom:calc(134px + env(safe-area-inset-bottom))}
+body:not(.sec-on) #guide .orbit{bottom:calc(24px + env(safe-area-inset-bottom))}
+body:not(.sec-on) #guide .orbit.o2{bottom:calc(134px + env(safe-area-inset-bottom))}
 @media (max-height:820px) and (min-width:901px){body:not(.sec-on) #top .orbit{bottom:84px}body:not(.sec-on) #top .orbit.o2{bottom:192px}}
 @media (max-width:900px){body:not(.sec-on) #top .orbit{bottom:62px}body:not(.sec-on) #top .orbit.o2{bottom:142px}
-  body:not(.sec-on) .hero2 .orbit{bottom:calc(14px + env(safe-area-inset-bottom))}body:not(.sec-on) .hero2 .orbit.o2{bottom:calc(98px + env(safe-area-inset-bottom))}}
-body.sec-on .hero2 .orbit{display:none}
+  body:not(.sec-on) #guide .orbit{bottom:calc(14px + env(safe-area-inset-bottom))}body:not(.sec-on) #guide .orbit.o2{bottom:calc(98px + env(safe-area-inset-bottom))}}
+body.sec-on #guide .orbit{display:none}
 /* 휴대폰: 서비스 탭 6개를 3칸×2줄로 한 화면에 */
 @media(max-width:900px){.svc .sv-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow:visible;padding:0;margin-bottom:26px}
   .svc .sv-tabs a{padding:10px 4px;font-size:16px;text-align:center;min-width:0}
   .svc .sv-cr{text-align:left;font-size:13px;margin-bottom:16px}}
+
+/* ===== 1페이지: 공간 메뉴 기본, 소식 메뉴는 소식 항목이 열려 있을 때만 ===== */
+#top .hmenu.nw{display:none}
+#top.news-on .hmenu.nw{display:block}
+#top.news-on .hmenu.sp{display:none}
+@media(max-width:900px){#top .figbar{padding-right:6px}}
+/* ===== 르웨스트 소식 패널 ===== */
+button.vlet{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.nwp{position:fixed;inset:0;z-index:99;display:flex;justify-content:center;align-items:flex-start;padding:86px 16px 16px;background:rgba(10,9,8,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.nwp.on{opacity:1;visibility:visible;transition:opacity .3s}
+.nwp-c{width:min(440px,100%);max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow:auto;padding:26px 24px 20px;background:rgba(22,19,16,.96);border:1px solid rgba(226,191,120,.55);box-shadow:0 24px 60px rgba(0,0,0,.5);color:#fbf8f2;transform:translateY(-12px);transition:transform .35s var(--ease)}
+.nwp.on .nwp-c{transform:none}
+.nwp-k{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 6px;font-family:var(--lat);font-size:13px;letter-spacing:.32em;color:#e2bf78}
+.nwp-k i{width:28px;height:1px;background:rgba(226,191,120,.6)}
+.nwp-t{margin:0 0 14px;text-align:center;font-family:var(--ser);font-size:26px;font-weight:300;letter-spacing:.06em;color:#fff}
+.nwp ol{list-style:none;margin:0;padding:0;border-top:1px solid rgba(226,191,120,.35)}
+.nwp ol li{border-bottom:1px solid rgba(226,191,120,.35)}
+.nwp ol button{display:flex;align-items:baseline;gap:14px;width:100%;min-height:64px;padding:16px 8px;border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .25s}
+.nwp ol button:hover,.nwp ol button:focus-visible{background:rgba(226,191,120,.16);outline:none}
+.nwp ol .n{flex:none;width:30px;font-family:var(--lat);font-size:17px;color:#e2bf78}
+.nwp ol b{font-size:22px;font-weight:700;letter-spacing:.02em}
+.nwp ol em{margin-left:auto;font-family:var(--lat);font-style:italic;font-size:16px;color:#d8cbb4}
+.nwp ol button::after{content:"→";color:#e2bf78;font-size:18px;margin-left:10px}
+.nwp-x{display:block;width:100%;margin-top:16px;min-height:52px;border:1px solid rgba(255,255,255,.55);background:none;color:#fff;font:inherit;font-size:18px;cursor:pointer}
+.nwp-x:hover{background:rgba(255,255,255,.14)}
+@media(max-width:900px){.nwp{padding-top:74px}.nwp-c{padding:22px 16px 16px}.nwp ol b{font-size:21px}.nwp ol em{font-size:14px}}
