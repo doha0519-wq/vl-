@@ -690,3 +690,6 @@ window.VLG=(function(){
 
 /* 첫 페이지 메뉴의 바로가기 항목(입주 상담팀장)은 다른 항목과 같은 줄 모양으로 */
 (function(){var l=document.querySelectorAll('.hm-lk');for(var i=0;i<l.length;i++)l[i].classList.add('hm-row')})();
+
+/* 휴대폰 상단 왼쪽 VL 로고: PC에서 로고 자리를 누를 때처럼 MENU 표를 엶 */
+(function(){var l=document.querySelector('.hd-logo'),m=document.querySelector('.menu-btn');if(l&&m)l.addEventListener('click',function(){m.click()})})();

@@ -2056,3 +2056,32 @@ body.svc-on .hd.solid:not(.ondk) .vlet::before{display:none}
 body.svc-on .hd.solid:not(.ondk) .vlet .vlet-t{color:#fff!important;-webkit-text-fill-color:#fff;background:none;text-shadow:none;animation:none;opacity:1}
 body.svc-on .hd.solid:not(.ondk) .vlet svg{stroke:#f0d9a4!important}
 body.svc-on .hd.solid:not(.ondk) .vlet:hover,body.svc-on .hd.solid:not(.ondk) .vlet:active{background:#3a2c14}
+
+/* ===== v65: 휴대폰 상단 — 왼쪽 VL 로고(누르면 MENU), 그 옆 메뉴 버튼, 오른쪽 점 옆에 1666-9389 / 전화번호 테두리 모션 ===== */
+.hd-logo{display:none}
+.hd-tel{position:relative;isolation:isolate;padding:7px 16px 7px 13px;border-radius:40px;border:1px solid rgba(176,141,87,.45)}
+.hd-tel::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--ang),transparent 0 62%,rgba(226,191,120,.95) 76%,#fff3d6 82%,rgba(226,191,120,.95) 88%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 3.2s linear infinite}
+body.svc-on .hd.solid:not(.ondk) .hd-tel{border-color:#7a5a22}
+body.svc-on .hd.solid:not(.ondk) .hd-tel::after{background:conic-gradient(from var(--ang),transparent 0 62%,#7a5a22 76%,#c9a04e 82%,#7a5a22 88%,transparent 100%)}
+@media (prefers-reduced-motion:reduce){.hd-tel::after{animation:none;background:rgba(226,191,120,.6)}}
+@media (max-width:900px){
+  .hd .wrap{grid-template-columns:auto auto 1fr auto;column-gap:6px;padding:0 10px}
+  .hd-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;border:0;padding:4px 2px;margin:0;min-height:48px;color:#fff;cursor:pointer;line-height:1;-webkit-tap-highlight-color:transparent}
+  .hd-logo .hl-m{font-family:var(--lat);font-weight:600;font-size:27px;letter-spacing:-.02em;animation:vlc 6s ease-in-out infinite;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.45)}
+  .hd-logo .hl-w{font-family:var(--lat);font-weight:600;font-size:7.5px;letter-spacing:.2em;padding-left:.2em;margin-top:2px;text-shadow:0 1px 2px rgba(0,0,0,.85)}
+  body.svc-on .hd.solid:not(.ondk) .hd-logo{color:#5e4418}
+  body.svc-on .hd.solid:not(.ondk) .hd-logo .hl-m,body.svc-on .hd.solid:not(.ondk) .hd-logo .hl-w{animation:none;text-shadow:none;color:#5e4418}
+  .menu-btn{gap:0;padding:10px 4px}
+  .menu-btn i{width:24px;gap:6px}.menu-btn i::after{width:15px}
+  .vlet{gap:6px;padding:8px 11px 8px 9px}
+  .vlet-t{font-size:14.5px;letter-spacing:.04em;margin-right:0}
+  .vlet-fly{width:24px;height:16px}.vlet-fly svg{left:-8px;width:33px;height:16px}
+  .hd-tel{font-size:14px;letter-spacing:.02em;gap:6px;width:auto;height:auto;min-height:36px;padding:6px 10px 6px 9px;border:1px solid rgba(226,191,120,.4);border-radius:40px;white-space:nowrap;font-weight:600;background:rgba(20,17,14,.32)}
+  .hd-tel::before{width:7px;height:7px;flex:none}
+  body.svc-on .hd.solid:not(.ondk) .hd-tel{background:#fff}
+  .nwp{padding-top:72px}
+}
+@media (max-width:374px){.hd .wrap{column-gap:4px;padding:0 8px}.vlet-fly{display:none}.vlet{padding:8px 10px}.vlet-t{font-size:14px}.hd-tel{font-size:13px;padding:6px 8px 6px 7px;gap:5px}.hd-logo .hl-m{font-size:24px}.hd-logo .hl-w{font-size:7px}}
+@media (max-width:335px){.vlet-t{font-size:12.5px}.hd-tel{font-size:12px}.menu-btn i{width:20px}}
