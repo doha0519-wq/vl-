@@ -33,7 +33,10 @@ window.VLG=(function(){
   // 헤더: 스크롤하면 아이보리로
   var hd=$('.hd'),hero=$('.hero');
   var HH=hero.offsetHeight,tick=false,touchDev=window.matchMedia('(hover: none)').matches,hv=document.getElementById('heroVid');
-  function onScroll(){tick=false;var y=window.scrollY,h=HH;hd.classList.toggle('solid',y>h-120);hdDark();body.classList.toggle('past',y>h*.6);
+  function onScroll(){tick=false;var y=window.scrollY,h=HH,lim=h-120;
+    // 세부 페이지(단독 화면)에서는 그 페이지의 큰 사진을 지나면 바로 밝은 띠로
+    if(body.classList.contains('sec-on')){var sh=document.querySelector('main>section.show'),hi=sh&&sh.querySelector('.sv-hero,.vr-full');lim=hi?hi.offsetHeight-80:-1}
+    hd.classList.toggle('solid',y>lim);hdDark();body.classList.toggle('past',y>h*.6);
     if(!touchDev)par()}
   // 휴대폰: 메뉴 바 배경이 투명하므로 아래 화면이 어두우면 글씨를 밝게
   var dkSecs=$$('.hero,.sec.dark,.band,.cta,.ft,.sv-hero,.vr-full'),mqM=window.matchMedia('(max-width:900px)');
@@ -458,10 +461,10 @@ window.VLG=(function(){
   function secs(){return Array.prototype.slice.call(document.querySelectorAll('main>section.show:not(.hero)'))}
   var bk=document.createElement('button');bk.type='button';bk.className='sec-back';bk.innerHTML='<span aria-hidden="true">←</span> 뒤로가기';document.body.appendChild(bk);
   bk.addEventListener('click',function(){if(!on)return;if(window.__cvBack&&window.__cvBack()){VLG.release();return}shut();VLG.release()});
-  function enter(){if(on)return;on=true;ret=window.scrollY;document.body.classList.add('sec-on');VLG.open('sec')}
+  function enter(){if(on)return;on=true;ret=window.scrollY;document.body.classList.add('sec-on');VLG.open('sec');setTimeout(function(){try{window.dispatchEvent(new Event('scroll'))}catch(e){}},120);setTimeout(function(){try{window.dispatchEvent(new Event('scroll'))}catch(e){}},600)}
   window.__secOpen=enter;window.__secIs=function(){return on};
   VLG.reg('sec',function(){return on},shut);
-  function shut(){on=false;document.body.classList.remove('sec-on');if(window.__cvReset)window.__cvReset();
+  function shut(){on=false;document.body.classList.remove('sec-on');setTimeout(function(){try{window.dispatchEvent(new Event('scroll'))}catch(e){}},120);if(window.__cvReset)window.__cvReset();
     var x=document.getElementById('onlyX'),c=document.getElementById('calc');if(x&&c&&c.classList.contains('only'))x.click();
     secs().forEach(function(s){s.classList.remove('show')});
     var v=document.querySelector('.veil');if(v)v.classList.remove('on');
