@@ -1516,3 +1516,6 @@ body.hm-open .hero2.hm-on .figbar{position:absolute}
 @media (max-width:900px){.ucover{aspect-ratio:4/3}.ucover-l{padding:18px 16px}.ucover-l b{font-size:22px}.ucover-l i{width:48px;height:48px}.umore.open>div{padding-top:8px}}
 /* 1~3페이지 아래 구역 숨김 (메뉴로 찾아갈 때만 표시) */
 main>section:not(.hero):not(.show){display:none}
+/* 오시는 길: 지하철·차량 안내 */
+.hm-way li b{display:block;color:#ecd9ad;font-weight:700;letter-spacing:.04em}.hm-way li.sub::before{display:none}.hm-way li.sub{color:#e9dfcd}.hm-way li:nth-child(3){margin-top:8px}.open>.hm-d .hm-way li:nth-child(4){transition-delay:.24s}#hm12 .hm-go+.hm-go{margin-left:8px}
+.hm-d .hm-way li{margin:0!important;padding-top:0;padding-bottom:0;line-height:1.5}.hm-d .hm-way li.sub{font-size:.93em;margin-top:2px!important}.hm-d .hm-way li:nth-child(3){margin-top:10px!important}
