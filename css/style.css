@@ -1889,3 +1889,102 @@ body.nw-on:not(.sec-on) .sec-back.nw-back{display:inline-flex}
 .pvd-b dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:15.5px;line-height:1.6;background:none;border:0;padding:0}
 .pvd-b dt{font-weight:700;color:#7a5a22;white-space:nowrap}
 .pvd-b dd{margin:0;color:#1c1a17}
+
+/* ===== v61: 방문 예약 폼 — 밝은 바탕(서비스 페이지와 같은 톤), 맨 위 사진은 화면 가로 전체 ===== */
+.sec.vr.vrl{padding:0 0 130px;background:#fbf9f4;color:#1c1a17;--gd:#7a5a22}
+.vr-hero.vr-full{aspect-ratio:auto;height:64vh;min-height:400px;max-height:680px;border:0;display:block;padding:0;background:#14110e;text-align:left}
+.vr-hero.vr-full::before{inset:0 0 auto;height:150px;background:linear-gradient(180deg,rgba(12,10,8,.62),rgba(12,10,8,0));z-index:1}
+.vr-hero.vr-full::after{inset:auto 0 0;height:58%;border:0;background:linear-gradient(0deg,rgba(12,10,8,.84),rgba(12,10,8,.4) 52%,rgba(12,10,8,0));z-index:1}
+.vr-full .vr-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%;display:block}
+.vr-full .vr-ov{position:absolute;left:0;right:0;bottom:0;z-index:2;max-width:820px;margin:0 auto;padding:0 20px 40px}
+.vr-full .vr-k{margin:0 0 6px;color:#f0d9a4;font-size:clamp(15px,1.9vw,22px);letter-spacing:.38em;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.vr-full .vr-kt{margin:0;font-family:var(--ser);font-weight:300;font-size:clamp(34px,5.6vw,62px);line-height:1.2;letter-spacing:.06em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.vrl .vr-intro{border-bottom:1px solid #d8cdb8;color:#1c1a17;padding-top:40px}
+.vrl .vr-intro h2{color:#1c1a17}
+.vrl .vr-intro h2 em{color:#7a5a22}
+.vrl .vr-intro p{color:#3a342c}
+.vrl .vr-tel b{color:#1c1a17}
+.vrl .vr-tel a,.vrl .vr-fail a{color:#7a5a22}
+.vrl .vr-req{color:#5a5247!important}
+.vrl .vr-s{color:#c0392b}
+.vrl .vr-form{color:#1c1a17}
+.vrl .vr-q{border-bottom:1px solid #e4dccb}
+.vrl .vr-q>label:not(.vr-o),.vrl .vr-q>legend{color:#1c1a17}
+.vrl .vr-q>label:not(.vr-o) b,.vrl .vr-q>legend b{border-color:#7a5a22;color:#7a5a22}
+.vrl .vr-q small{color:#6a6258}
+.vrl .vr-form input[type=text],.vrl .vr-form input[type=tel],.vrl .vr-form input[type=date],.vrl .vr-form select,.vrl .vr-form textarea{color:#1c1a17;background-color:#fff;border-color:#cfc4ae;color-scheme:light}
+.vrl .vr-form select{background-image:linear-gradient(45deg,transparent 50%,#7a5a22 50%),linear-gradient(135deg,#7a5a22 50%,transparent 50%)}
+.vrl .vr-form ::placeholder{color:#9a9186}
+.vrl .vr-form input:focus,.vrl .vr-form select:focus,.vrl .vr-form textarea:focus{outline:2px solid #7a5a22;border-color:#7a5a22}
+.vrl .vr-o{background:#fff;border-color:#cfc4ae;color:#1c1a17}
+.vrl .vr-o input{accent-color:#7a5a22}
+.vrl .vr-o strong{color:#1c1a17}
+.vrl .vr-o em{color:#7a5a22}
+.vrl .vr-o:has(input:checked){background:#f6ecd6;border-color:#7a5a22;box-shadow:inset 0 0 0 1px #7a5a22}
+.vrl .vr-o:has(input:focus-visible){outline:2px solid #7a5a22}
+.vrl .vr-n{color:#7a5a22}
+.vrl .vr-f span{color:#5a5247}
+.vrl .vr-pv{background:#f3ede0;border-left-color:#7a5a22}
+.vrl .vr-pv dt{color:#7a5a22;font-weight:700}.vrl .vr-pv dd{color:#1c1a17}
+.vrl .vr-e{color:#b3261e}
+.vrl .vr-q.bad input[type=text],.vrl .vr-q.bad input[type=tel],.vrl .vr-q.bad input[type=date],.vrl .vr-q.bad .vr-o{border-color:#b3261e;box-shadow:inset 0 0 0 1px #b3261e}
+.vrl .vr-go{background:#1c1a17;color:#fff;box-shadow:0 10px 26px rgba(28,26,23,.25)}
+.vrl .vr-go:hover{filter:none;background:#3a2c14}
+.vrl .vr-fail{border-color:#b3261e;background:#fdf1ee;color:#5c1a14;border-radius:4px}
+.vrl .vr-done{background:#fff;border-color:#d8cdb8;color:#1c1a17;border-radius:6px}
+.vrl .vr-done i{border-color:#7a5a22;color:#7a5a22}
+.vrl .vr-done h3{color:#1c1a17}
+@media(max-width:900px){.sec.vr.vrl{padding:0 0 150px}
+  .vr-hero.vr-full{height:clamp(280px,78vw,52vh);min-height:0}
+  .vr-full .vr-img{object-position:66% 30%}
+  .vr-full .vr-ov{padding:0 16px 26px}
+  .vr-full .vr-k{font-size:12px;letter-spacing:.3em}.vr-full .vr-kt{font-size:32px;letter-spacing:.04em}
+  .vrl .vr-intro{padding-top:30px}}
+
+/* ===== v62: 생활비 계산기 — 밝은 바탕(서비스 페이지·방문 예약 폼과 같은 톤) ===== */
+#calc.cl{background:#fbf9f4;color:#1c1a17;--gd:#7a5a22}
+#calc.cl .kick{color:#7a5a22}
+#calc.cl .ttl{color:#1c1a17}
+#calc.cl .ttl em{color:#7a5a22}
+#calc.cl .cframe::before{border-color:rgba(122,90,34,.35)}
+#calc.cl .calc{border:1px solid #d8cdb8;background:#fff;box-shadow:0 22px 60px rgba(60,45,20,.12)}
+#calc.cl .calc .form{border-right-color:#e4dccb;border-bottom-color:#e4dccb}
+#calc.cl .qn{color:#1c1a17}
+#calc.cl .qn i{border-color:#7a5a22;color:#7a5a22}
+#calc.cl .seg button{background:#fff;border:1px solid #cfc4ae;color:#1c1a17}
+#calc.cl .seg button:hover{border-color:#7a5a22}
+#calc.cl .seg button[aria-pressed=true]{background:#f6ecd6;border-color:#7a5a22;color:#1c1a17;box-shadow:inset 0 0 0 1px #7a5a22}
+#calc.cl .seg button[aria-pressed=true] b{color:#5e4418}
+#calc.cl .seg button:focus-visible,#calc.cl .adds button:focus-visible{outline:3px solid #7a5a22;outline-offset:3px}
+#calc.cl .adds button{background:#fff;border-color:#cfc4ae;color:#1c1a17;border-radius:6px}
+#calc.cl .adds button:hover{border-color:#7a5a22}
+#calc.cl .adds .ck{border-color:#7a5a22;background:#fff}
+#calc.cl .adds .nm small{color:#6a6258}
+#calc.cl .adds b{color:#7a5a22}
+#calc.cl .adds button[aria-pressed=true]{background:#f6ecd6;border-color:#7a5a22;box-shadow:inset 0 0 0 1px #7a5a22}
+#calc.cl .adds button[aria-pressed=true] .ck{background:#7a5a22;border-color:#7a5a22}
+#calc.cl .adds button[aria-pressed=true] .ck::after{border-color:#fff}
+#calc.cl .only-h{border-color:#7a5a22;background:#f6ecd6}
+#calc.cl .only-h b{color:#1c1a17}#calc.cl .only-h span{color:#5a5247}
+#calc.cl .only-h button{background:#fff;border-color:#cfc4ae;color:#1c1a17}
+#calc.cl .calc .folio{background:#f3ede0}
+#calc.cl .folio .fh{border-bottom-color:#d8cdb8}
+#calc.cl .folio .fh b{color:#7a5a22}
+#calc.cl .folio .fh span{color:#3a342c}
+#calc.cl .folio .total{border-bottom-color:#d8cdb8}
+#calc.cl .folio .total small{color:#3a342c}
+#calc.cl .folio .total strong{color:#1c1a17;font-weight:500}
+#calc.cl .folio .total strong u{color:#7a5a22}
+#calc.cl .rows li{color:#1c1a17;border-color:#e0d6c2}
+#calc.cl .rows li b{color:#1c1a17}
+#calc.cl .rows li em{color:#6a6258}
+#calc.cl .rows li.extra b{color:#7a5a22}
+#calc.cl .dep small{color:#3a342c}
+#calc.cl .dep b{color:#1c1a17}
+#calc.cl .dep span{color:#6a6258}
+#calc.cl .folio .acts .b-ch{background:#1c1a17;color:#fff;box-shadow:0 10px 26px rgba(28,26,23,.22)}
+#calc.cl .folio .acts .b-ch:hover{background:#3a2c14}
+#calc.cl .folio .acts .b-ln{background:#fff;border:1.5px solid #7a5a22;color:#5e4418}
+#calc.cl .folio .acts .b-ln:hover{background:#f6ecd6;color:#1c1a17;border-color:#7a5a22}
+#calc.cl .calc-note{color:#6a6258}
+@media (min-width:1001px){#calc.cl .calc .form{border-bottom-color:#e4dccb}}
