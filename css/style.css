@@ -2106,3 +2106,16 @@ img,video,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 }
 @media (max-width:374px){.vlet-fly{display:block;width:26px;height:17px}.vlet-fly svg{left:-9px;width:36px;height:17px}.vlet{gap:6px;padding:9px 12px 9px 10px}.vlet-t{font-size:16px;letter-spacing:.04em}.hd-tel{font-size:15px;padding:7px 10px 7px 9px;gap:6px}.hd-logo .hl-m{font-size:27px}.hd-logo .hl-w{font-size:7.5px}}
 @media (max-width:340px){.vlet-fly{display:none}.vlet{padding:9px 12px}.vlet-t{font-size:15.5px}.hd-tel{font-size:14px;padding:7px 9px 7px 8px}}
+
+/* ===== v68: 상단 전화번호 — 테두리 없이 번호만, 또렷한 글꼴 ===== */
+.hd-tel{padding:0;border:0!important;border-radius:0;background:none!important}
+.hd-tel::after{display:none!important}
+.cs .cs-hi{margin-top:34px}
+@media (max-width:900px){
+  .hd-tel{font-family:inherit;font-size:19px;font-weight:800;letter-spacing:0;min-height:44px;padding:0 2px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.55);font-variant-numeric:lining-nums tabular-nums}
+  .hd-tel::before{display:none}
+  body.svc-on .hd.solid:not(.ondk) .hd-tel{color:#1c1a17;text-shadow:none;background:none!important}
+  .cs .cs-hi{margin-top:24px}
+}
+@media (max-width:374px){.hd-tel{font-size:17.5px;padding:0}}
+@media (max-width:340px){.hd-tel{font-size:16px;padding:0}}
