@@ -1558,3 +1558,56 @@ body.sec-on .sec-back{display:inline-flex}
 .nav li.g{padding:12px 0 5px;margin-bottom:4px;flex:none}
 .nav li{flex:none}
 @media(max-width:900px){.nav ol{padding-top:78px;padding-bottom:104px}.nav ol a{font-size:20px;padding:2px 0}.nav li.g{font-size:12px;padding:9px 0 4px}}
+
+/* ===== 방문 예약 폼 ===== */
+.sec.vr{padding:110px 0 120px}
+.vr-wrap{max-width:820px;margin:0 auto;padding:0 20px}
+.vr-hero{position:relative;aspect-ratio:16/6.2;min-height:190px;background-size:cover;background-position:center 55%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;border:1px solid rgba(176,141,87,.55);overflow:hidden}
+.vr-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,11,.5),rgba(15,13,11,.72))}
+.vr-hero::after{content:"";position:absolute;inset:10px;border:1px solid rgba(214,178,120,.45);pointer-events:none}
+.vr-hero>*{position:relative;margin:0}
+.vr-k{font-family:var(--lat);letter-spacing:.42em;font-size:clamp(13px,1.6vw,17px);color:var(--ch2)}
+.vr-kt{font-family:var(--ser);font-weight:300;font-size:clamp(32px,5.4vw,54px);letter-spacing:.12em;line-height:1.25;margin-top:6px}
+.vr-hero i{width:54px;height:1px;background:var(--ch);margin:12px 0 10px}
+.vr-ks{font-family:var(--lat);letter-spacing:.36em;font-size:12px;color:rgba(255,255,255,.75)}
+.vr-intro{padding:34px 4px 26px;border-bottom:1px solid rgba(176,141,87,.4);color:var(--ivory)}
+.vr-intro h2{font-family:var(--ser);font-weight:400;font-size:clamp(24px,3.4vw,34px);line-height:1.4;margin:0 0 18px}
+.vr-intro h2 em{font-style:normal;color:var(--ch2)}
+.vr-intro p{font-size:18px;line-height:1.75;margin:0 0 8px;color:rgba(251,248,242,.9)}
+.vr-tel{font-size:19px!important}.vr-tel b{color:#fff}
+.vr-tel a,.vr-fail a{color:var(--ch2);font-weight:700;font-size:1.15em;text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap}
+.vr-req{font-size:16px!important;color:rgba(251,248,242,.65)!important;margin-top:14px!important}
+.vr-s{color:#ff8a65;font-weight:700}
+.vr-form{color:var(--ivory)}
+.vr-q{border:0;border-bottom:1px solid rgba(251,248,242,.14);margin:0;padding:28px 4px;min-width:0}
+.vr-q>label:not(.vr-o),.vr-q>legend{display:block;font-size:21px;font-weight:700;line-height:1.5;padding:0;margin-bottom:14px;color:#fff}
+.vr-q>label:not(.vr-o) b,.vr-q>legend b{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:12px;border:1px solid var(--ch);border-radius:50%;font-family:var(--lat);font-weight:400;font-size:18px;color:var(--ch2);vertical-align:2px}
+.vr-q small{font-size:15px;font-weight:400;color:rgba(251,248,242,.6);margin-left:6px}
+.vr-form input[type=text],.vr-form input[type=tel],.vr-form input[type=date],.vr-form select,.vr-form textarea{width:100%;box-sizing:border-box;min-height:60px;padding:14px 16px;font:inherit;font-size:20px;color:#fff;background:rgba(251,248,242,.06);border:1px solid rgba(251,248,242,.38);border-radius:4px;color-scheme:dark;-webkit-appearance:none;appearance:none}
+.vr-form select{background-image:linear-gradient(45deg,transparent 50%,var(--ch2) 50%),linear-gradient(135deg,var(--ch2) 50%,transparent 50%);background-position:calc(100% - 22px) 26px,calc(100% - 15px) 26px;background-size:7px 7px;background-repeat:no-repeat;padding-right:44px}
+.vr-form select option{color:#111;background:#fff}
+.vr-form textarea{min-height:130px;line-height:1.6;resize:vertical}
+.vr-form ::placeholder{color:rgba(251,248,242,.42)}
+.vr-form input:focus,.vr-form select:focus,.vr-form textarea:focus{outline:2px solid var(--ch2);outline-offset:1px;border-color:var(--ch2)}
+.vr-o{display:flex;align-items:center;gap:14px;min-height:62px;padding:12px 16px;margin-top:10px;border:1px solid rgba(251,248,242,.38);border-radius:4px;cursor:pointer;font-size:19px;line-height:1.45;transition:background .25s,border-color .25s}
+.vr-o input{flex:none;width:26px;height:26px;margin:0;accent-color:#c9a35f}
+.vr-o strong{color:#fff;font-weight:700}
+.vr-o em{display:block;font-style:normal;font-size:17px;color:var(--ch2)}
+.vr-o:has(input:checked){background:rgba(201,163,95,.18);border-color:var(--ch2)}
+.vr-o:has(input:focus-visible){outline:2px solid var(--ch2);outline-offset:1px}
+.vr-n{font-size:17px;line-height:1.6;color:var(--ch2);margin:0 0 14px}
+.vr-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vr-f span{display:block;font-size:16px;color:rgba(251,248,242,.7);margin-bottom:6px}
+.vr-pv{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 6px;padding:16px 18px;background:rgba(251,248,242,.05);border-left:2px solid var(--ch);font-size:17px;line-height:1.6}
+.vr-pv dt{color:var(--ch2);white-space:nowrap}.vr-pv dd{margin:0;color:rgba(251,248,242,.9)}
+.vr-e{margin:10px 0 0;font-size:17px;font-weight:700;color:#ff9d7a}
+.vr-q.bad input[type=text],.vr-q.bad input[type=tel],.vr-q.bad input[type=date],.vr-q.bad .vr-o{border-color:#ff9d7a}
+.vr-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.vr-go{display:block;width:100%;min-height:68px;margin-top:34px;border:0;border-radius:4px;background:linear-gradient(135deg,#d9b574,#b08d57);color:#1c1a17;font:inherit;font-size:22px;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:filter .25s}
+.vr-go:hover{filter:brightness(1.08)}.vr-go:disabled{opacity:.6;cursor:wait}
+.vr-fail{margin:18px 0 0;padding:18px;border:1px solid #ff9d7a;font-size:19px;line-height:1.7;color:#ffd9cc}
+.vr-done{margin-top:40px;padding:54px 22px;text-align:center;border:1px solid rgba(176,141,87,.55);color:var(--ivory)}
+.vr-done i{display:inline-grid;place-items:center;width:64px;height:64px;border:1px solid var(--ch2);border-radius:50%;font-style:normal;font-size:30px;color:var(--ch2);margin-bottom:18px}
+.vr-done h3{font-family:var(--ser);font-weight:400;font-size:clamp(24px,3.4vw,32px);margin:0 0 10px;color:#fff}
+.vr-done p{font-size:20px;margin:0 0 8px}
+@media(max-width:900px){.sec.vr{padding:86px 0 150px}.vr-wrap{padding:0 16px}.vr-hero{aspect-ratio:16/8.5}.vr-q{padding:24px 0}.vr-q>label:not(.vr-o),.vr-q>legend{font-size:20px}.vr-2{grid-template-columns:1fr}.vr-intro p{font-size:17px}}

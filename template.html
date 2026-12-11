@@ -117,7 +117,7 @@
       <circle class="arc" cx="100" cy="100" r="64"/></svg>
     <span class="c"><b>전화</b><b>상담</b></span>
   </a>
-  <a class="orbit" href="https://form.naver.com/response/Mu7q3f8h9QnTaGZqNqSh2A" target="_blank" rel="noopener" aria-label="방문 예약 (네이버 폼 새 창)">
+  <a class="orbit" href="#visit" aria-label="방문 예약 신청서 열기">
     <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="orbP" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
       <g class="ring"><text><textPath href="#orbP" textLength="506" lengthAdjust="spacing">VISIT RESERVATION · VL LE WEST · MAGOK · </textPath></text></g>
       <circle class="arc" cx="100" cy="100" r="64"/></svg>
@@ -309,6 +309,57 @@
     <a class="tel rv d2" href="tel:%%PHONE%%">%%PHONE%%</a>
     <p class="rv d2">잔여 세대·층·향별 보증금, 체험숙박 일정, 다른 실버타운과의 비교까지 실버타운연구소가 무료로 상담해 드립니다.</p>
     <div class="acts rv d3"><a class="btn b-ch" href="%%APPLY%%" target="_blank" rel="noopener">상담 신청서 남기기 <span class="ar"></span></a><a class="btn b-ln" href="https://xn--2e0b69zpxdiqbq7gu7an84b.com/area-seoul.html" target="_blank" rel="noopener">서울 실버타운 비교하기</a></div>
+  </div>
+</section>
+<section class="sec dark vr" id="visit" aria-labelledby="visit-t">
+  <div class="vr-wrap">
+    <div class="vr-hero" style="background-image:url('img/full/vl-lewest-02.jpg')" role="img" aria-label="VL르웨스트 라운지">
+      <p class="vr-k">VL LE WEST</p><p class="vr-kt">방문 예약</p><i></i><p class="vr-ks">MAGOK · SEOUL</p>
+    </div>
+    <div class="vr-intro">
+      <h2 id="visit-t">마곡 롯데 VL르웨스트 실버타운<br><em>방문 예약 · 입주 문의</em></h2>
+      <p>상담 문의 시 성함과 연락처를 남겨주시면 확인 후 빠르게 상담 도와드리겠습니다.</p>
+      <p class="vr-tel">평일 · 주말 전화상담 <b>오전 7시 ~ 오후 8시</b> <a href="tel:%%PHONE%%">%%PHONE%%</a></p>
+      <p>더 자세한 상담을 위해 간단한 설문을 부탁드립니다.</p>
+      <p class="vr-req"><span class="vr-s">*</span> 표시는 꼭 적어 주세요</p>
+    </div>
+    <form class="vr-form" id="vrForm" novalidate>
+      <div class="vr-q"><label for="vrName"><b>1</b>상담자 성함 <span class="vr-s">*</span></label>
+        <input id="vrName" name="name" type="text" autocomplete="name" maxlength="30" required placeholder="예) 홍길동"><p class="vr-e" hidden>성함을 적어 주세요</p></div>
+      <div class="vr-q"><label for="vrPhone"><b>2</b>상담자 연락처 <span class="vr-s">*</span></label>
+        <input id="vrPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" required placeholder="010-0000-0000"><p class="vr-e" hidden>휴대폰 번호를 정확히 적어 주세요 (예: 010-1234-5678)</p></div>
+      <div class="vr-q"><label for="vrPeople"><b>3</b>입주 인원 <span class="vr-s">*</span></label>
+        <input id="vrPeople" name="people" type="text" maxlength="30" required placeholder="예) 1인, 2인"><p class="vr-e" hidden>입주 인원을 적어 주세요</p></div>
+      <div class="vr-q"><label for="vrRes"><b>4</b>부모님 현재 거주지 <span class="vr-s">*</span></label>
+        <input id="vrRes" name="residence" type="text" maxlength="60" required placeholder="예) 서울 강서구"><p class="vr-e" hidden>현재 거주지를 적어 주세요</p></div>
+      <fieldset class="vr-q" id="vrPlan"><legend><b>5</b>입주 계획 <span class="vr-s">*</span> <small>한 가지 선택</small></legend>
+        <label class="vr-o"><input type="radio" name="plan" value="입주 의사만 있다면 계약 후 6개월 이내 가능"><span>입주 의사만 있다면 계약 후 <strong>6개월 이내</strong> 가능</span></label>
+        <label class="vr-o"><input type="radio" name="plan" value="입주 의사는 있지만 집 정리로 1년 후 가능"><span>입주 의사는 있지만 집 정리로 <strong>1년 후</strong> 가능</span></label>
+        <p class="vr-e" hidden>입주 계획을 골라 주세요</p></fieldset>
+      <fieldset class="vr-q" id="vrTypes"><legend><b>6</b>입주 원하시는 타입 <span class="vr-s">*</span> <small>여러 개 선택 가능</small></legend>
+        <label class="vr-o"><input type="checkbox" name="types" value="51타입(1.5룸 1욕실 20평대) 보증금 7억5천~"><span><strong>51타입</strong> 1.5룸 1욕실 · 20평대<em>보증금 7억5천~</em></span></label>
+        <label class="vr-o"><input type="checkbox" name="types" value="79타입(2룸 2욕실 30평대) 보증금 11억6천~"><span><strong>79타입</strong> 2룸 2욕실 · 30평대<em>보증금 11억6천~</em></span></label>
+        <label class="vr-o"><input type="checkbox" name="types" value="97타입(2룸+알파룸 2욕실 40평대) 보증금 14억4천~"><span><strong>97타입</strong> 2룸+알파룸 2욕실 · 40평대<em>보증금 14억4천~</em></span></label>
+        <p class="vr-e" hidden>원하시는 타입을 한 가지 이상 골라 주세요</p></fieldset>
+      <fieldset class="vr-q"><legend><b>7</b>방문 예약</legend>
+        <p class="vr-n">투어 상담 및 식사 체험 예약은 최소 1일 전에 부탁드립니다.</p>
+        <div class="vr-2"><label class="vr-f"><span>날짜</span><input id="vrDate" name="visitDate" type="date"></label>
+          <label class="vr-f"><span>시간</span><select id="vrTime" name="visitTime"><option value="">시간 선택</option></select></label></div>
+        <p class="vr-e" hidden>방문 날짜는 내일부터 고를 수 있어요</p></fieldset>
+      <div class="vr-q"><label for="vrMsg"><b>8</b>문의 내용</label>
+        <textarea id="vrMsg" name="message" rows="4" maxlength="1000" placeholder="궁금하신 점을 편하게 적어 주세요"></textarea></div>
+      <fieldset class="vr-q" id="vrAgree"><legend><b>9</b>개인정보 수집 및 이용 동의 <span class="vr-s">*</span></legend>
+        <dl class="vr-pv"><dt>수집 항목</dt><dd>이름, 연락처</dd><dt>목적</dt><dd>상담을 위한 전화 안내 및 방문 예약 확인, 개인 메신저로 자료 전달</dd><dt>보유기간</dt><dd>상담 신청 후 1년 이내</dd></dl>
+        <label class="vr-o"><input type="checkbox" name="agree" value="동의합니다"><span><strong>동의합니다</strong></span></label>
+        <p class="vr-e" hidden>동의해 주셔야 접수할 수 있어요</p></fieldset>
+      <div class="vr-hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="vr-go" id="vrGo">방문 예약 접수하기</button>
+      <p class="vr-fail" id="vrFail" role="alert" hidden>접수가 되지 않았습니다. 번거로우시겠지만 <a href="tel:%%PHONE%%">%%PHONE%%</a> 으로 전화 주시면 바로 도와드리겠습니다.</p>
+    </form>
+    <div class="vr-done" id="vrDone" role="status" tabindex="-1" hidden>
+      <i aria-hidden="true">✓</i><h3>방문 예약이 접수되었습니다.</h3><p>확인 후 연락드리겠습니다.</p>
+      <p class="vr-tel">급하신 문의는 <a href="tel:%%PHONE%%">%%PHONE%%</a></p>
+    </div>
   </div>
 </section>
 </main>

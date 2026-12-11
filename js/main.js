@@ -471,3 +471,39 @@ window.VLG=(function(){
   var r=document.querySelector('.hm-row[aria-controls="'+a.getAttribute('data-hm')+'"]');
   if(r&&r.getAttribute('aria-expanded')!=='true')r.click();
   var h=r&&r.closest('.hero');if(h)[700,1100].forEach(function(ms){setTimeout(function(){var y=h.id==='top'?0:h.offsetTop;if(Math.abs(window.scrollY-y)<60&&window.scrollY!==y)window.scrollTo(0,y)},ms)})},true)})();
+
+/* 방문 예약 폼: 확인 → 구글 앱스 스크립트 웹앱으로 전송 (주소·메일은 웹앱 쪽에만 있음) */
+(function(){var f=document.getElementById('vrForm');if(!f)return;
+  var URL_='https://script.google.com/macros/s/AKfycbxMDlRB4PNLtyFxepKD2jPlbIzJ8m4BGzJbm7BemIs6In_9erInn_JxeQkNzqC5BoBAGg/exec';
+  var $=function(i){return document.getElementById(i)},ph=$('vrPhone'),dt=$('vrDate'),tm=$('vrTime'),go=$('vrGo'),fail=$('vrFail'),done=$('vrDone'),busy=false;
+  function p2(n){return (n<10?'0':'')+n}
+  function tomorrow(){var d=new Date();d.setDate(d.getDate()+1);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+  dt.min=tomorrow();
+  for(var m=600;m<=1080;m+=30){var o=document.createElement('option');o.value=o.textContent=p2(Math.floor(m/60))+':'+p2(m%60);tm.appendChild(o)}
+  ph.addEventListener('input',function(){var d=ph.value.replace(/\D/g,'').slice(0,11);
+    ph.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.length<11?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7)});
+  function mark(box,bad){var e=box.querySelector('.vr-e');box.classList.toggle('bad',bad);if(e)e.hidden=!bad;return bad}
+  function vals(n){return Array.prototype.slice.call(f.querySelectorAll('[name="'+n+'"]:checked')).map(function(x){return x.value})}
+  function check(){var first=null;
+    function t(box,bad){if(mark(box,bad)&&!first)first=box}
+    ['vrName','vrPeople','vrRes'].forEach(function(i){var el=$(i);t(el.closest('.vr-q'),!el.value.trim())});
+    t(ph.closest('.vr-q'),!/^01[016789]-\d{3,4}-\d{4}$/.test(ph.value));
+    t($('vrPlan'),!vals('plan').length);t($('vrTypes'),!vals('types').length);
+    t(dt.closest('.vr-q'),!!dt.value&&dt.value<tomorrow());
+    t($('vrAgree'),!vals('agree').length);
+    return first}
+  f.addEventListener('input',function(e){var b=e.target.closest('.vr-q');if(b&&b.classList.contains('bad'))mark(b,false)});
+  f.addEventListener('change',function(e){var b=e.target.closest('.vr-q');if(b&&b.classList.contains('bad'))mark(b,false)});
+  f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;fail.hidden=true;
+    var bad=check();if(bad){try{bad.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){bad.scrollIntoView()}var x=bad.querySelector('input,select,textarea');if(x)try{x.focus({preventScroll:true})}catch(_){}return}
+    var b=new URLSearchParams();
+    b.append('name',$('vrName').value.trim());b.append('phone',ph.value);b.append('people',$('vrPeople').value.trim());b.append('residence',$('vrRes').value.trim());
+    b.append('plan',vals('plan')[0]);b.append('types',vals('types').join(', '));b.append('visitDate',dt.value);b.append('visitTime',tm.value);
+    b.append('message',$('vrMsg').value.trim());b.append('agree','동의합니다');b.append('page',location.href);b.append('website',f.elements.website.value);
+    busy=true;go.disabled=true;go.textContent='접수하는 중입니다…';
+    fetch(URL_,{method:'POST',body:b}).then(function(r){return r.json()}).then(function(j){if(!j||j.result!=='ok')throw 0;
+      f.hidden=true;done.hidden=false;try{done.scrollIntoView({block:'center'});done.focus({preventScroll:true})}catch(_){}
+    }).catch(function(){fail.hidden=false;try{fail.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){}
+    }).then(function(){busy=false;go.disabled=false;go.textContent='방문 예약 접수하기'});
+  });
+})();
