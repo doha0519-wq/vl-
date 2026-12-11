@@ -2042,3 +2042,17 @@ a.hm-lk{text-decoration:none;box-sizing:border-box}
   .cs-pr strong{font-size:20px;flex:1}
   .cs-pr span{flex-basis:100%;padding-left:54px}
 }
+
+/* ===== v64: 밝은 화면 — 우측 원형 버튼은 진한 원 + 흰/골드 글씨(눌러도 그대로), 상단 "르웨스트 소식"도 진한 바탕으로 ===== */
+body.on-light .orbit::before{inset:5%;background:#1c1a17!important;opacity:1!important;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+body.on-light .orbit .c b,body.on-light .orbit:hover .c b,body.on-light .orbit:focus-visible .c b,body.on-light .orbit:active .c b{color:#fff;text-shadow:none}
+body.on-light .orbit.o2 .c b{color:#f3dfae}
+body.on-light .orbit text,body.on-light .orbit:hover text,body.on-light .orbit:focus-visible text,body.on-light .orbit:active text{fill:#f0d9a4}
+body.on-light .orbit .arc,body.on-light .orbit:hover .arc,body.on-light .orbit:focus-visible .arc{stroke:#f0d9a4;stroke-opacity:.45}
+body.on-light .orbit .c .ph,body.on-light .orbit:hover .c .ph,body.on-light .orbit:focus-visible .c .ph,body.on-light .orbit:active .c .ph{color:#f3dfae;filter:none}
+body.on-light .orbit:hover::before,body.on-light .orbit:active::before{background:#3a2c14!important}
+body.svc-on .hd.solid:not(.ondk) .vlet{background:#1c1a17;box-shadow:0 4px 14px rgba(28,26,23,.22)}
+body.svc-on .hd.solid:not(.ondk) .vlet::before{display:none}
+body.svc-on .hd.solid:not(.ondk) .vlet .vlet-t{color:#fff!important;-webkit-text-fill-color:#fff;background:none;text-shadow:none;animation:none;opacity:1}
+body.svc-on .hd.solid:not(.ondk) .vlet svg{stroke:#f0d9a4!important}
+body.svc-on .hd.solid:not(.ondk) .vlet:hover,body.svc-on .hd.solid:not(.ondk) .vlet:active{background:#3a2c14}
