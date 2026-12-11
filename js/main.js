@@ -19,7 +19,7 @@ window.VLG=(function(){
   });
   // 뒤로·앞으로 가기로 페이지가 되살아날 때 화면이 잠겨 멈춘 것처럼 보이지 않게 정리
   window.addEventListener('pageshow',function(e){if(e.persisted){document.body.style.overflow='';var v=document.querySelector('.veil');if(v)v.classList.remove('on');S=[];ign=0}});
-  return {open:open,release:release,reg:function(id,is,close){L[id]={is:is,close:close}}};
+  return {open:open,release:release,depth:function(){return S.length},reg:function(id,is,close){L[id]={is:is,close:close}}};
 })();
 (function(){
   var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
@@ -654,10 +654,36 @@ window.VLG=(function(){
   function mode(){document.body.classList.toggle('nw-on',!!row())}
   if(window.MutationObserver){var mo=new MutationObserver(mode);NW.forEach(function(k){var r=document.querySelector('.hm-row[aria-controls="'+k+'"]');if(r)mo.observe(r,{attributes:true,attributeFilter:['aria-expanded']})});
     // 영상 창이 닫혔는데(× 또는 뒤로 가기) 소식 항목이 그대로면 함께 닫음. 다른 소식 항목으로 넘어가는 중이면 영상이 곧 다시 열리므로 그대로 둠
-    if(bn){var was=bn.classList.contains('on');new MutationObserver(function(){var now=bn.classList.contains('on');
-      if(was&&!now)setTimeout(function(){var lb=document.querySelector('.lb');if(!bn.classList.contains('on')&&row()&&!(lb&&lb.classList.contains('on')))home()},120);
+    if(bn){var was=bn.classList.contains('on'),xAt=0,vx=bn.querySelector('.vb-x');
+      if(vx)vx.addEventListener('click',function(){xAt=Date.now()},true);
+      new MutationObserver(function(){var now=bn.classList.contains('on');
+      if(was&&!now){var keep=Date.now()-xAt<700&&window.matchMedia('(max-width:900px)').matches; // 휴대폰에서 ×를 눌렀으면 영상만 닫고 소식 내용은 남김
+        if(!keep)setTimeout(function(){var lb=document.querySelector('.lb');if(!bn.classList.contains('on')&&row()&&!(lb&&lb.classList.contains('on')))home()},120)}
       was=now}).observe(bn,{attributes:true,attributeFilter:['class']})}}
   document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var lb=document.querySelector('.lb'),np=document.getElementById('nwp'),nv=document.getElementById('nav');
     if((lb&&lb.classList.contains('on'))||(np&&np.classList.contains('on'))||(nv&&nv.classList.contains('on')))return;home()});
   mode();
+})();
+
+/* ESC = 뒤로 가기 한 단계 (메인 화면에서는 아무 일도 없음). 입력 중이어도 동작하고 입력 내용은 그대로 둠 */
+(function(){var last=0;
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape'&&e.key!=='Esc')return;
+    if(e.repeat){e.preventDefault();e.stopImmediatePropagation();return}
+    if(window.VLG&&VLG.depth&&VLG.depth()>0){e.preventDefault();e.stopImmediatePropagation();
+      var n=Date.now();if(n-last<250)return;last=n;history.back();return}
+    var r=document.querySelector('.hm-row[aria-expanded="true"]');
+    if(r){e.preventDefault();e.stopImmediatePropagation();r.click()}
+  },true);
+})();
+
+/* 하단 "개인정보 처리방침" 작은 창 */
+(function(){var d=document.getElementById('pvd'),b=document.querySelector('.ft-pvb');if(!d||!b)return;
+  var box=d.querySelector('.pvd-b'),src=document.querySelector('.vr-pv'),x=d.querySelector('.pvd-x');
+  if(src&&box)box.appendChild(src.cloneNode(true));
+  function isOn(){return d.classList.contains('on')}
+  function show(){d.hidden=false;d.offsetWidth;d.classList.add('on');if(window.VLG)VLG.open('pv');if(x)x.focus()}
+  function hide(){if(!isOn())return;d.classList.remove('on');setTimeout(function(){if(!isOn())d.hidden=true},260);if(window.VLG)VLG.release();try{b.focus({preventScroll:true})}catch(e){}}
+  if(window.VLG)VLG.reg('pv',isOn,hide);
+  b.addEventListener('click',show);
+  d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.pvd-x'))hide()});
 })();
