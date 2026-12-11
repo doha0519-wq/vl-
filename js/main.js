@@ -422,9 +422,9 @@ window.VLG=(function(){
   }else{on=true;load()}
 })();
 
-/* 세대 내부: 대표 사진을 누르면 펼쳐보기 */
-(function(){var c=document.getElementById('uCover'),m=document.getElementById('uMore');if(!c||!m)return;
+/* 대표 사진을 누르면 아래 사진 펼쳐보기 (세대 내부·커뮤니티 시설) */
+(function(){[].forEach.call(document.querySelectorAll('.ucover'),function(c){var m=document.getElementById(c.getAttribute('aria-controls')),t=c.querySelector('.ucover-t');if(!m)return;
   c.addEventListener('click',function(){var o=!m.classList.contains('open');m.classList.toggle('open',o);c.setAttribute('aria-expanded',o);
-    document.getElementById('uCoverT').textContent=o?'접기':'펼쳐보기';
-    if(o)setTimeout(function(){try{m.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},350)});
+    if(t)t.textContent=o?'접기':'펼쳐보기';
+    if(o)setTimeout(function(){try{m.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},350)})});
 })();

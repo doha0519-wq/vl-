@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="vl-build" content="7ab34c0bc6">
+<meta name="vl-build" content="72bd504b26">
 <script>
 /* 카카오톡 안에서 열면 크롬(안드로이드) / 기본 브라우저(아이폰)로 바로 넘김 — 하단 새로고침 바·주소창 흔들림 없이 보기 위함 */
 (function(){try{
@@ -202,9 +202,9 @@
       <div><span class="kick rv">IN THE RESIDENCE</span><h2 class="ttl rv d1" id="unit-t">문을 열면,<br><em>온전한 나의 집</em></h2></div>
       <p class="lede rv d2">전 세대 주방과 빌트인 냉장고·인덕션·드럼세탁기·전기오븐이 기본입니다.</p>
     </div>
-    <button type="button" class="ucover rv" id="uCover" aria-expanded="false" aria-controls="uMore">
+    <button type="button" class="ucover rv" aria-expanded="false" aria-controls="uMore">
       <img src="img/full/vl-lewest-22.jpg" alt="VL르웨스트 세대 내부 거실" loading="lazy">
-      <span class="ucover-l"><b>세대 내부 <span id="uCoverT">펼쳐보기</span></b><i aria-hidden="true"></i></span>
+      <span class="ucover-l"><b>세대 내부 <span class="ucover-t">펼쳐보기</span></b><i aria-hidden="true"></i></span>
     </button>
     <div class="umore" id="uMore"><div>
     <div class="strip">
@@ -232,10 +232,15 @@
 <section class="sec dark" id="facility" aria-labelledby="fac-t">
   <div class="wrap">
     <div class="head">
-      <div><span class="kick rv">AMENITIES</span><h2 class="ttl rv d1" id="fac-t">집 밖으로 나가지 않아도<br><em>채워지는</em> 하루</h2></div>
-      <p class="lede rv d2">레스토랑, 스파 대욕장, 피트니스·골프, 영화관, 라이브러리까지 모두 건물 안에 있습니다.</p>
+      <div><span class="kick rv">AMENITIES</span><h2 class="ttl rv d1" id="fac-t">한 지붕 아래,<br><em>풍요로운 하루</em></h2></div>
+      <p class="lede rv d2">레스토랑·스파·피트니스·골프·영화관·라이브러리가 모두 건물 안에 있습니다.</p>
     </div>
-    <div class="mosaic rv" id="galfac">
+    <button type="button" class="ucover rv" aria-expanded="false" aria-controls="fMore">
+      <img src="img/full/vl-lewest-02.jpg" alt="VL르웨스트 로비 커뮤니티 라운지" loading="lazy">
+      <span class="ucover-l"><b>커뮤니티 시설 <span class="ucover-t">펼쳐보기</span></b><i aria-hidden="true"></i></span>
+    </button>
+    <div class="umore" id="fMore"><div>
+    <div class="mosaic" id="galfac">
 <button type="button" class="gl m1" data-g="fac" data-full="img/full/vl-lewest-01.jpg" data-cap="VL르웨스트 중정 정원 (야경)" aria-label="중정 정원 (야경) 사진 크게 보기"><img src="img/thumb/vl-lewest-01.jpg" srcset="img/thumb/vl-lewest-01.jpg 720w, img/full/vl-lewest-01.jpg 1600w" sizes="(max-width:900px) 100vw, 60vw" alt="VL르웨스트 중정 정원 (야경)" loading="lazy" width="720" height="480"><i></i><span>중정 정원 (야경)</span></button>
 <button type="button" class="gl m2" data-g="fac" data-full="img/full/vl-lewest-02.jpg" data-cap="VL르웨스트 로비 커뮤니티 라운지 &#x27;살롱 드 VL&#x27;" aria-label="로비 커뮤니티 라운지 &#x27;살롱 드 VL&#x27; 사진 크게 보기"><img src="img/thumb/vl-lewest-02.jpg" srcset="img/thumb/vl-lewest-02.jpg 720w, img/full/vl-lewest-02.jpg 1600w" sizes="(max-width:900px) 50vw, 42vw" alt="VL르웨스트 로비 커뮤니티 라운지 &#x27;살롱 드 VL&#x27;" loading="lazy" width="720" height="480"><i></i><span>로비 커뮤니티 라운지 &#x27;살롱 드 VL&#x27;</span></button>
 <button type="button" class="gl m3" data-g="fac" data-full="img/full/vl-lewest-03.jpg" data-cap="VL르웨스트 지하 1층 VL 레스토랑" aria-label="지하 1층 VL 레스토랑 사진 크게 보기"><img src="img/thumb/vl-lewest-03.jpg" srcset="img/thumb/vl-lewest-03.jpg 720w, img/full/vl-lewest-03.jpg 1600w" sizes="(max-width:900px) 50vw, 42vw" alt="VL르웨스트 지하 1층 VL 레스토랑" loading="lazy" width="720" height="480"><i></i><span>지하 1층 VL 레스토랑</span></button>
@@ -258,6 +263,7 @@
 <button type="button" class="gl mx" hidden data-g="fac" data-full="img/full/vl-lewest-20.jpg" data-cap="VL르웨스트 지하 연결 통로 (투시도)" aria-label="지하 연결 통로 (투시도) 사진 크게 보기"><img src="img/thumb/vl-lewest-20.jpg" srcset="img/thumb/vl-lewest-20.jpg 720w, img/full/vl-lewest-20.jpg 1600w" sizes="(max-width:900px) 50vw, 25vw" alt="VL르웨스트 지하 연결 통로 (투시도)" loading="lazy" width="720" height="480"><i></i><span>지하 연결 통로 (투시도)</span></button>
     </div>
     <div class="more"><button type="button" class="btn b-ln" data-more="#galfac">사진 12장 더 보기</button></div>
+    </div></div>
   </div>
   <div class="marq" aria-hidden="true"><div>
     <span>VL 레스토랑</span><span>VL 웰니스클럽</span><span>스파 대욕장</span><span>살롱 드 VL</span><span>취향서원 · 북라운지</span><span>시네마</span><span>그린하우스 · 오픈가든</span><span>아뜰리에 · IT스튜디오</span><span>피톤치드룸</span><span>멀티테라피케어</span><span>게스트룸</span>
@@ -409,6 +415,6 @@
 <div class="vbanner" role="region" aria-label="VL르웨스트 식사 쇼츠 영상"><div class="vb-v"></div><button type="button" class="vb-snd" aria-pressed="true">소리 끄기</button><button type="button" class="vb-x" aria-label="영상 닫기">×</button></div>
 <div class="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><span class="cnt"></span><span class="bar"><i></i></span><button type="button" class="x" aria-label="닫기">×</button><button type="button" class="pv" aria-label="이전 사진">‹</button><img alt=""><p></p><span class="zhint" aria-hidden="true">마우스 휠 · 두 손가락으로 확대 · 두 번 누르면 확대/축소</span><button type="button" class="nx" aria-label="다음 사진">›</button></div>
 <script>window.VL_TYPES=[{"t": "51", "sz": "18.77평", "lo": 75800, "hi": 78300, "p1": 215, "p2": 290}, {"t": "79", "sz": "28.61평", "lo": 117200, "hi": 119900, "p1": 315, "p2": 390}, {"t": "97", "sz": "33.38~35.26평", "lo": 145100, "hi": 149500, "p1": 350, "p2": 425}, {"t": "103", "sz": "36.70평", "lo": 155500, "hi": 157200, "p1": 360, "p2": 435}, {"t": "149", "sz": "56.25평", "lo": 225300, "hi": 228700, "p1": 425, "p2": 500}];</script>
-<script src="js/main.js?v=5ed7debe" defer></script>
+<script src="js/main.js?v=03ea0faf" defer></script>
 </body>
 </html>
