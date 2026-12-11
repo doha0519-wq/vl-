@@ -465,3 +465,9 @@ window.VLG=(function(){
     var sec=s.closest('main>section');if(sec&&!sec.classList.contains('hero')){enter();sec.classList.add('show')}},true);
   var h=location.hash.slice(1),s=h&&document.getElementById(h);if(s){var sec=s.closest('main>section');if(sec)sec.classList.add('show')}
 })();
+
+/* 상단 메뉴표: 누르면 해당 페이지로 가면서 그 메뉴 줄을 펼침 */
+(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-hm]');if(!a)return;
+  var r=document.querySelector('.hm-row[aria-controls="'+a.getAttribute('data-hm')+'"]');
+  if(r&&r.getAttribute('aria-expanded')!=='true')r.click();
+  var h=r&&r.closest('.hero');if(h)[700,1100].forEach(function(ms){setTimeout(function(){var y=h.id==='top'?0:h.offsetTop;if(Math.abs(window.scrollY-y)<60&&window.scrollY!==y)window.scrollTo(0,y)},ms)})},true)})();

@@ -1546,3 +1546,15 @@ main>section:not(.hero):not(.show){display:none}
 .sec-back span{font-size:22px;line-height:1}
 body.sec-on .sec-back{display:inline-flex}
 @media(max-width:900px){.sec-back{left:14px;bottom:calc(84px + env(safe-area-inset-bottom));padding:12px 20px;font-size:17px}}
+
+/* 상단 메뉴표: 1·2·3페이지 묶음 이름표 */
+.nav li.g{counter-increment:none;font-family:var(--lat);font-size:13px;letter-spacing:.28em;color:var(--ch);padding:18px 0 6px;border-bottom:1px solid rgba(176,141,87,.35);margin-bottom:6px}
+.nav li.g:first-child{padding-top:0}
+.nav ol a{font-size:clamp(21px,2.1vw,27px);padding:5px 0}
+.nav ol li a::before{content:counter(n,decimal-leading-zero)!important}
+.nav .foot a::before{content:none!important}
+.nav ol{max-height:100vh;max-height:100dvh;overflow-y:auto;box-sizing:border-box;align-self:stretch;display:flex;flex-direction:column;justify-content:safe center;padding-top:70px;padding-bottom:70px}
+.nav ol a{font-size:clamp(19px,1.9vw,25px);padding:3px 0}
+.nav li.g{padding:12px 0 5px;margin-bottom:4px;flex:none}
+.nav li{flex:none}
+@media(max-width:900px){.nav ol{padding-top:78px;padding-bottom:104px}.nav ol a{font-size:20px;padding:2px 0}.nav li.g{font-size:12px;padding:9px 0 4px}}
