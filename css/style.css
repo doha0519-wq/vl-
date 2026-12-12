@@ -2424,14 +2424,21 @@ html.snap .ft{scroll-snap-align:end}
 #calc .rows li .mp{font-style:normal;font-size:.8em;color:#7a5a22;white-space:nowrap}
 @media (max-width:900px){#calc .rows li.inc b{font-size:17px}}
 
-/* ===== v41: 평면도 → VR 둘러보기 ===== */
-.lb .lb-vr{position:absolute;left:28px;bottom:28px;top:auto;right:auto;width:auto;height:auto;min-height:54px;padding:12px 24px;border-radius:999px;border:2px solid #ecd9ad;background:rgba(20,18,15,.85);color:#f3dfae;font:700 18px/1.2 inherit;font-family:inherit;white-space:nowrap;box-shadow:0 8px 26px rgba(0,0,0,.45);display:inline-flex;align-items:center;gap:10px;z-index:3}
+/* ===== v42: 평면도 이미지 안 작은 버튼 (VR보기 · 생활비 계산하기) + VR 창 ===== */
+.lb .lb-tg{position:absolute;z-index:3;display:flex;align-items:center;justify-content:flex-end;gap:8px;transform:translateY(-50%);pointer-events:auto}
+.lb .lb-tg[hidden]{display:none}
+.lb.zoomed .lb-tg{opacity:0;pointer-events:none}
+.lb .lb-tg button{position:static;transform:none;width:auto;height:auto;min-height:0;margin:0;white-space:nowrap;cursor:pointer;font-family:inherit;line-height:1}
+.lb .lb-vr{padding:8px 14px;border-radius:999px;font-size:14.5px;font-weight:800;letter-spacing:.02em;color:#1a1714;border:2.5px solid transparent;
+  background:linear-gradient(135deg,#f6e3b4,#d9b46a) padding-box,conic-gradient(from var(--ca),#fff 0deg,#c8952e 70deg,#1a1714 150deg,#c8952e 230deg,#fff 300deg,#fff 360deg) border-box;
+  animation:caSpin 2.4s linear infinite,vrPulse 1.8s ease-in-out infinite}
 .lb .lb-vr[hidden]{display:none}
-.lb .lb-vr i{font-style:normal;font-size:13px;letter-spacing:.04em;background:#ecd9ad;color:#1a1714;border-radius:999px;padding:4px 8px}
-.lb .lb-vr:hover{background:#ecd9ad;color:#1a1714}.lb .lb-vr:hover i{background:#1a1714;color:#ecd9ad}
-.lb.zoomed .lb-vr{opacity:0;pointer-events:none}
-.lb .lb-vr:not([hidden])~.zhint{display:none}
-@media (max-width:700px){.lb .lb-vr{left:50%;transform:translateX(-50%);bottom:100px;font-size:16.5px;padding:10px 20px;min-height:48px}}
+.lb .lb-vr:hover{color:#1a1714;background:linear-gradient(135deg,#fff1cc,#e6c27a) padding-box,conic-gradient(from var(--ca),#fff,#c8952e,#1a1714,#c8952e,#fff) border-box}
+@keyframes vrPulse{0%,100%{box-shadow:0 0 0 0 rgba(217,180,106,.6),0 4px 12px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 7px rgba(217,180,106,0),0 4px 12px rgba(0,0,0,.25)}}
+.lb .lb-tg .lb-calc{padding:8px 14px;font-size:14.5px;border-width:2.5px;bottom:auto;left:auto;right:auto}
+.lb.has-tg .zhint{display:none}
+@media (max-width:700px){.lb .lb-tg{gap:5px}.lb .lb-vr{padding:6px 10px;font-size:12.5px;border-width:2px}}
+@media (prefers-reduced-motion:reduce){.lb .lb-vr{animation:none}}
 .vrv{position:fixed;inset:0;z-index:600;background:#0d0c0b;display:none;flex-direction:column}
 .vrv.on{display:flex}
 .vrv-h{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 20px;color:#f3dfae;background:#16130f;border-bottom:1px solid rgba(236,217,173,.3)}
