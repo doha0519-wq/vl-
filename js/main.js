@@ -72,7 +72,9 @@ window.VLG=(function(){
   if(v){
     // 시설 제공 영상을 자르지 않고 그대로 사용. 큰 화면은 4K, 그 외는 1080p
     var big=Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)>=2560&&window.innerWidth>=1100;
-    if(!reduce){v.src=big?'media/hero-4k.mp4':'media/hero-d.mp4';v.addEventListener('canplay',function(){v.play().catch(function(){})},{once:true});v.load()}
+    // 첫 화면 사진(포스터)이 먼저 뜨도록, 영상은 페이지가 다 열린 뒤에 불러옴 (느린 휴대폰망에서 사진이 늦게 뜨던 문제)
+    var vStart=function(){if(vStart.done)return;vStart.done=1;v.preload='auto';v.src=big?'media/hero-4k.mp4':'media/hero-d.mp4';v.addEventListener('canplay',function(){v.play().catch(function(){})},{once:true});v.load()};
+    if(!reduce){if(document.readyState==='complete')setTimeout(vStart,200);else window.addEventListener('load',function(){setTimeout(vStart,200)});setTimeout(vStart,4000)}
     // 화면 밖이면 멈춰서 배터리 절약
     if('IntersectionObserver' in window&&!reduce){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)v.play().catch(function(){});else v.pause()})}).observe(hero)}
   }
@@ -261,6 +263,7 @@ window.VLG=(function(){
   window.addEventListener('touchcancel',function(){touching=false},{passive:true});
   function queueSnap(ms){clearTimeout(snapT);snapT=setTimeout(snap,ms||220)}
   function snap(){
+    if(document.documentElement.classList.contains('snap'))return; // 메인 화면은 아래 v40 스냅이 담당
     if(reduce||moving||touching||nav.classList.contains('on')||lb.classList.contains('on')||document.body.classList.contains('hm-open'))return;
     var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
     // 위쪽 고정 머리글 아래에 섹션 첫 줄이 딱 맞게
@@ -296,7 +299,7 @@ window.VLG=(function(){
   var X0=.012,X1=.086,Y0=.018,Y1=.125;
   function place(){
     var W=hero.clientWidth,H=hero.clientHeight,vw=(v&&v.videoWidth)||1920,vh=(v&&v.videoHeight)||1080;
-    var k=Math.max(W/vw,H/vh),dw=vw*k,dh=vh*k,ox=(W-dw)/2,oy=(H-dh)/2;
+    var k=Math.max(W/vw,H/vh),dw=vw*k,dh=vh*k,ox=window.innerWidth>900?0:(W-dw)/2,oy=(H-dh)/2; // PC는 영상을 왼쪽 기준으로 맞춰 로고가 잘리지 않게
     lg.style.left=(ox+X0*dw)+'px';lg.style.top=(oy+Y0*dh)+'px';
     lg.style.width=((X1-X0)*dw)+'px';lg.style.height=((Y1-Y0)*dh)+'px';lg.style.setProperty('--h',((Y1-Y0)*dh)+'px');
   }
@@ -339,8 +342,8 @@ window.VLG=(function(){
         try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'vb'}),'*')}catch(e){}
         cmd('playVideo');tm.push(setTimeout(function(){cmd('playVideo')},500));
         // 휴대폰에서는 소리를 자동으로 켜려다 영상이 멈추는 일이 있어, 소리 없이 바로 재생하고 '소리 켜기'는 버튼으로
-        if(touchDev){loud=false;label();tm.push(setTimeout(function(){if(st!==1){cmd('mute');cmd('playVideo')}},1500))}
-        else tm.push(setTimeout(function(){tries=1;wantSound()},900));
+        // 처음부터 소리 켜기 (휴대폰 포함). 브라우저가 막아 영상이 멈추면 자동으로 무음 재생 + '소리 켜기' 버튼 강조
+        tm.push(setTimeout(function(){tries=1;wantSound()},touchDev?600:900));
         tm.push(setTimeout(function(){if(loud&&st!==1)silent()},3200));
         tm.push(setTimeout(function(){if(st!==1)cmd('playVideo')},4500));
       })}
@@ -853,4 +856,18 @@ window.VLG=(function(){
 (function(){var t=0,last=window.scrollY||0;
   window.addEventListener('scroll',function(){var y=window.scrollY||0;if(Math.abs(y-last)<2)return;last=y;
     try{document.body.classList.add('scrl');clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('scrl')},2200)}catch(e){}},{passive:true});
+})();
+
+/* v40: 메인 화면 — 첫 화면 · 2페이지 · 3페이지(앨범 줄)마다 부드럽게 고정. 브라우저 기본 스냅이라 휴대폰에서도 흔들림 없음 */
+(function(){
+  var de=document.documentElement,b=document.body,hd=document.querySelector('header.hd'),als=[].slice.call(document.querySelectorAll('.lf-al'));
+  function mark(){var last=-99;als.forEach(function(li){var t=li.offsetTop;li.classList.toggle('snap-pt',Math.abs(t-last)>4);last=t});
+    de.style.setProperty('--snap-top',((hd?hd.offsetHeight:70)+12)+'px')}
+  function ok(){var c=b.classList;return !(c.contains('sec-on')||c.contains('hm-open'))&&!document.querySelector('#nav.on,.lb.on,.lfv.on')}
+  function sync(){var on=ok();if(on!==de.classList.contains('snap'))de.classList.toggle('snap',on)}
+  mark();sync();
+  if('MutationObserver' in window){var mo=new MutationObserver(sync);[b,document.getElementById('nav'),document.querySelector('.lb'),document.querySelector('.lfv')].forEach(function(el){if(el)mo.observe(el,{attributes:true,attributeFilter:['class']})})}
+  window.addEventListener('resize',mark);window.addEventListener('load',mark);
+  // 숨은 화면(상담소개·방문예약 등) 사진은 첫 화면이 다 뜬 뒤 미리 받아 둠
+  window.addEventListener('load',function(){setTimeout(function(){[].forEach.call(document.querySelectorAll('img[data-later]'),function(im){im.loading='eager'})},1500)});
 })();
