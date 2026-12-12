@@ -2418,3 +2418,8 @@ html.snap{scroll-snap-type:y mandatory;scroll-padding-top:0}
 html.snap .hero,html.snap .lf-al.snap-pt{scroll-snap-align:start}
 html.snap .lf-al.snap-pt{scroll-margin-top:var(--snap-top,100px)}
 html.snap .ft{scroll-snap-align:end}
+
+/* v91 — 계산기: 월 이용료에 포함된 식사 수(1인당) 표시 */
+#calc .rows li.inc b{font-size:19px;font-weight:600;color:#7a5a22;white-space:nowrap}
+#calc .rows li .mp{font-style:normal;font-size:.8em;color:#7a5a22;white-space:nowrap}
+@media (max-width:900px){#calc .rows li.inc b{font-size:17px}}

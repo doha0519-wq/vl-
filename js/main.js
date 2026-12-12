@@ -138,6 +138,7 @@ window.VLG=(function(){
       put('fType',t.t+'타입 · '+(p===1?'1인':'2인'));
       put('tMonth',(Math.round(sum*10)/10).toLocaleString('ko-KR'));
       put('rBaseN','식사 '+MAND*p+'식 포함');put('rBase',man(base));
+      put('rInc','1인당 월 '+MAND+'식'+(p===2?' · 2인 '+MAND*2+'식':''));put('rMealP','(1인당 +'+MAND+'식)');
       $('#liMeal').hidden=!add.meal;put('rMealN','월 '+MAND*p+'식');put('rMeal',man(meal));
       $('#liWell').hidden=!w;put('rWellT',add.golf?'골프 + 헬스 + 사우나':'헬스 + 사우나');put('rWell',man(w));
       put('oDep',won(t.lo)+' ~ '+won(t.hi));
