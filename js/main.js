@@ -872,3 +872,31 @@ window.VLG=(function(){
   // 숨은 화면(상담소개·방문예약 등) 사진은 첫 화면이 다 뜬 뒤 미리 받아 둠
   window.addEventListener('load',function(){setTimeout(function(){[].forEach.call(document.querySelectorAll('img[data-later]'),function(im){im.loading='eager'})},1500)});
 })();
+
+/* v41: 평면도 크게 보기에서 'VR로 집 안 둘러보기' (롯데캐슬 사이버모델하우스 51·79·97타입) */
+(function(){
+  var lb=document.querySelector('.lb'),im=lb&&lb.querySelector('img');if(!lb||!im)return;
+  var BASE='https://vr.lottecastle.co.kr/2023/230302_magok/',MAP={'51':'type1','79':'type2','97':'type3'};
+  var bt=document.createElement('button');bt.type='button';bt.className='lb-vr';bt.hidden=true;lb.appendChild(bt);
+  var ov=document.createElement('div');ov.className='vrv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','VR 사이버모델하우스');
+  ov.innerHTML='<div class="vrv-h"><b></b><span>화면을 끌어서 둘러보세요 · 화살표나 평면도를 누르면 방 이동</span><button type="button" class="vrv-x" aria-label="VR 닫기">닫기 ×</button></div><div class="vrv-b"></div><p class="vrv-s">자료: VL르웨스트 공식 사이버모델하우스(롯데건설) · CG가 포함되어 실제와 다를 수 있습니다</p>';
+  document.body.appendChild(ov);
+  var box=ov.querySelector('.vrv-b'),ttl=ov.querySelector('.vrv-h b'),cur=null;
+  function typeOf(){var m=/plan-(\d+)/.exec(im.getAttribute('src')||'');return m&&MAP[m[1]]?m[1]:null}
+  function sync(){var t=lb.classList.contains('on')?typeOf():null;cur=t;bt.hidden=!t;if(t)bt.innerHTML='<i aria-hidden="true">360°</i> '+t+'타입 VR 둘러보기'}
+  function isOn(){return ov.classList.contains('on')}
+  var small=function(){try{return window.innerWidth<=900||window.matchMedia('(hover:none),(pointer:coarse)').matches}catch(e){return window.innerWidth<=900}};
+  function open(){if(!cur)return;
+    // 휴대폰은 VR 전용 모바일 화면이 창 안에서 깨져서 새 창으로 엶
+    if(small()){window.open(BASE+'?direct='+MAP[cur]+'-entrance','_blank','noopener');return}
+    ttl.textContent=cur+'타입 VR 모델하우스';
+    box.innerHTML='<iframe src="'+BASE+'?direct='+MAP[cur]+'-entrance" title="VL르웨스트 '+cur+'타입 VR 모델하우스" allow="fullscreen; gyroscope; accelerometer; xr-spatial-tracking" allowfullscreen loading="eager"></iframe>';
+    ov.classList.add('on');if(window.VLG)VLG.open('vr');try{ov.querySelector('.vrv-x').focus({preventScroll:true})}catch(e){}}
+  function close(){if(!isOn())return;ov.classList.remove('on');box.innerHTML='';if(window.VLG)VLG.release();try{bt.focus({preventScroll:true})}catch(e){}}
+  if(window.VLG)VLG.reg('vr',isOn,close);
+  bt.addEventListener('click',function(e){e.stopPropagation();open()});
+  ov.querySelector('.vrv-x').addEventListener('click',function(){if(window.VLG&&VLG.depth&&VLG.depth()>0)history.back();else close()});
+  ov.addEventListener('keydown',function(e){e.stopPropagation()});
+  if('MutationObserver' in window){new MutationObserver(sync).observe(im,{attributes:true,attributeFilter:['src']});new MutationObserver(sync).observe(lb,{attributes:true,attributeFilter:['class']})}
+  sync();
+})();
