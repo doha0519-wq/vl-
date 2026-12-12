@@ -2409,3 +2409,12 @@ body.scrl:not(.hm-open) .orbit,body.scrl:not(.hm-open) .kko{opacity:.13!importan
 /* v90 — 메인에서 뒤로가기 한 번 눌렀을 때 안내 */
 .bk-tip{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:200;padding:13px 22px;border-radius:999px;background:rgba(20,18,15,.92);color:#fff;font-size:16.5px;font-weight:600;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .bk-tip.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== v40: 첫 화면 사진 빠르게 · PC 로고 잘림 방지 · 1~3페이지 고정 ===== */
+.hero .poster{background-image:url(../media/hero-poster.jpg)}
+@media (max-width:900px) and (orientation:portrait){.hero .poster{background-image:url(../media/hero-poster-m.jpg)}}
+@media (min-width:901px){.hero #heroVid,.hero .poster{object-position:0 50%;background-position:0 50%}}
+html.snap{scroll-snap-type:y mandatory;scroll-padding-top:0}
+html.snap .hero,html.snap .lf-al.snap-pt{scroll-snap-align:start}
+html.snap .lf-al.snap-pt{scroll-margin-top:var(--snap-top,100px)}
+html.snap .ft{scroll-snap-align:end}
