@@ -184,7 +184,7 @@ window.VLG=(function(){
   function items(g){return $$('[data-full][data-g="'+g+'"]').filter(function(e){return !e.hidden})}
   var lbCb=$('.lb-calc');
   function lbCalc(cap){if(!lbCb)return;var m=/^(\d+)[A-Z]?타입 평면도/.exec(cap||''),ok=m&&(window.VL_TYPES||[]).some(function(x){return x.t===m[1]});
-    lbCb.hidden=!ok;if(ok){lbCb.dataset.t=m[1];lbCb.textContent=m[1]+'타입 생활비 계산하기'}}
+    lbCb.hidden=!ok;if(ok){lbCb.dataset.t=m[1];lbCb.textContent='생활비 계산하기'}}
   if(lbCb)lbCb.addEventListener('click',function(e){e.stopPropagation();var tt=lbCb.dataset.t;if(window.__secOpen)window.__secOpen();shutLb();
     setTimeout(function(){var s=$('#calc');if(!s)return;if(window.__secIs&&!window.__secIs())return;s.classList.add('show');if(window.__calcOnly)window.__calcOnly(tt);
       window.scrollTo(0,s.getBoundingClientRect().top+window.scrollY)},450)});
@@ -873,30 +873,44 @@ window.VLG=(function(){
   window.addEventListener('load',function(){setTimeout(function(){[].forEach.call(document.querySelectorAll('img[data-later]'),function(im){im.loading='eager'})},1500)});
 })();
 
-/* v41: 평면도 크게 보기에서 'VR로 집 안 둘러보기' (롯데캐슬 사이버모델하우스 51·79·97타입) */
+/* v42: 평면도 크게 보기 — 이미지 안 타입 이름 옆에 'VR보기'·'생활비 계산하기'(PC) 작은 버튼. VR은 롯데캐슬 사이버모델하우스 51·79·97타입 */
 (function(){
   var lb=document.querySelector('.lb'),im=lb&&lb.querySelector('img');if(!lb||!im)return;
   var BASE='https://vr.lottecastle.co.kr/2023/230302_magok/',MAP={'51':'type1','79':'type2','97':'type3'};
-  var bt=document.createElement('button');bt.type='button';bt.className='lb-vr';bt.hidden=true;lb.appendChild(bt);
+  var cb=lb.querySelector('.lb-calc'),home=cb?cb.nextSibling:null,pc=window.matchMedia('(min-width:701px)');
+  var tg=document.createElement('div');tg.className='lb-tg';tg.hidden=true;
+  var bt=document.createElement('button');bt.type='button';bt.className='lb-vr';bt.innerHTML='<span>VR보기</span>';bt.setAttribute('aria-label','360도 VR로 집 안 둘러보기');
+  tg.appendChild(bt);lb.appendChild(tg);
   var ov=document.createElement('div');ov.className='vrv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','VR 사이버모델하우스');
   ov.innerHTML='<div class="vrv-h"><b></b><span>화면을 끌어서 둘러보세요 · 화살표나 평면도를 누르면 방 이동</span><button type="button" class="vrv-x" aria-label="VR 닫기">닫기 ×</button></div><div class="vrv-b"></div><p class="vrv-s">자료: VL르웨스트 공식 사이버모델하우스(롯데건설) · CG가 포함되어 실제와 다를 수 있습니다</p>';
   document.body.appendChild(ov);
   var box=ov.querySelector('.vrv-b'),ttl=ov.querySelector('.vrv-h b'),cur=null;
+  function plan(){return /plan-\d+/.test(im.getAttribute('src')||'')}
   function typeOf(){var m=/plan-(\d+)/.exec(im.getAttribute('src')||'');return m&&MAP[m[1]]?m[1]:null}
-  function sync(){var t=lb.classList.contains('on')?typeOf():null;cur=t;bt.hidden=!t;if(t)bt.innerHTML='<i aria-hidden="true">360°</i> '+t+'타입 VR 둘러보기'}
+  function place(){if(tg.hidden)return;var b=im.getBoundingClientRect(),l=lb.getBoundingClientRect();if(!b.width)return;
+    // object-fit:contain 이라 실제 그림 영역을 계산
+    var nw=im.naturalWidth||b.width,nh=im.naturalHeight||b.height,k=Math.min(b.width/nw,b.height/nh),r={width:nw*k,height:nh*k};r.left=b.left+(b.width-r.width)/2;r.top=b.top+(b.height-r.height)/2;
+    // 평면도 이미지 머리말(타입 이름과 '실사용 평수' 사이) 빈칸에 맞춤
+    var e=/plan-(103|149)/.test(im.getAttribute('src')||'')?.6:.655; // 103·149는 '실사용' 글자가 더 왼쪽에서 시작
+    tg.style.right=Math.round(l.right-(r.left+r.width*e))+'px';tg.style.top=Math.round(r.top-l.top+r.height*.142)+'px';tg.style.maxWidth=Math.round(r.width*.36)+'px'}
+  function sync(){var on=lb.classList.contains('on'),t=on?typeOf():null;cur=t;bt.hidden=!t;
+    if(cb){var inTg=pc.matches&&on&&plan()&&!cb.hidden;if(inTg&&cb.parentNode!==tg)tg.appendChild(cb);else if(!inTg&&cb.parentNode===tg)lb.insertBefore(cb,home)}
+    tg.hidden=!(on&&plan()&&(t||(cb&&cb.parentNode===tg)));lb.classList.toggle('has-tg',!tg.hidden);place()}
   function isOn(){return ov.classList.contains('on')}
   var small=function(){try{return window.innerWidth<=900||window.matchMedia('(hover:none),(pointer:coarse)').matches}catch(e){return window.innerWidth<=900}};
   function open(){if(!cur)return;
     // 휴대폰은 VR 전용 모바일 화면이 창 안에서 깨져서 새 창으로 엶
     if(small()){window.open(BASE+'?direct='+MAP[cur]+'-entrance','_blank','noopener');return}
     ttl.textContent=cur+'타입 VR 모델하우스';
-    box.innerHTML='<iframe src="'+BASE+'?direct='+MAP[cur]+'-entrance" title="VL르웨스트 '+cur+'타입 VR 모델하우스" allow="fullscreen; gyroscope; accelerometer; xr-spatial-tracking" allowfullscreen loading="eager"></iframe>';
+    box.innerHTML='<iframe src="'+BASE+'?direct='+MAP[cur]+'-entrance" title="VL르웨스트 '+cur+'타입 VR 모델하우스" allow="fullscreen; gyroscope; accelerometer; xr-spatial-tracking" allowfullscreen></iframe>';
     ov.classList.add('on');if(window.VLG)VLG.open('vr');try{ov.querySelector('.vrv-x').focus({preventScroll:true})}catch(e){}}
   function close(){if(!isOn())return;ov.classList.remove('on');box.innerHTML='';if(window.VLG)VLG.release();try{bt.focus({preventScroll:true})}catch(e){}}
   if(window.VLG)VLG.reg('vr',isOn,close);
   bt.addEventListener('click',function(e){e.stopPropagation();open()});
+  tg.addEventListener('click',function(e){e.stopPropagation()});
   ov.querySelector('.vrv-x').addEventListener('click',function(){if(window.VLG&&VLG.depth&&VLG.depth()>0)history.back();else close()});
   ov.addEventListener('keydown',function(e){e.stopPropagation()});
-  if('MutationObserver' in window){new MutationObserver(sync).observe(im,{attributes:true,attributeFilter:['src']});new MutationObserver(sync).observe(lb,{attributes:true,attributeFilter:['class']})}
+  if('MutationObserver' in window){var mo=new MutationObserver(function(){setTimeout(sync,0)});mo.observe(im,{attributes:true,attributeFilter:['src']});mo.observe(lb,{attributes:true,attributeFilter:['class']});if(cb)mo.observe(cb,{attributes:true,attributeFilter:['hidden']})}
+  im.addEventListener('load',place);im.addEventListener('transitionend',place);window.addEventListener('resize',sync);if(pc.addEventListener)pc.addEventListener('change',sync);
   sync();
 })();
