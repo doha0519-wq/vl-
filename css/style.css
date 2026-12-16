@@ -2590,3 +2590,17 @@ a.ty-card{text-decoration:none}
 @media (max-width:900px){.sec.svc.tyd .sv-wrap.tyd-w{padding-top:104px}.tyd-t{font-size:38px}.tyd-t small{font-size:18px}.tyd-j{gap:6px}.tyd-j button{flex-direction:column;gap:4px;min-height:84px;font-size:18px;border-radius:20px}
   .tyd-c{grid-template-columns:1fr}.tyd-c div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;text-align:left}.tyd-c dd{margin:0;font-size:23px}
   .tyd-sw{grid-template-columns:repeat(3,1fr)}}
+
+/* v95 첫 화면: 글자 카드 없이 '메뉴 보기' 단추만 (흰 바탕·검은 글자·도는 테두리) */
+@property --hcA{syntax:"<angle>";inherits:false;initial-value:0deg}
+.hcard{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;padding:0!important;width:min(360px,calc(100vw - 32px))}
+.hcard h1{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+.hc-b{min-height:80px;border:5px solid transparent;color:#1a1714;font-size:30px;
+  background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--hcA),#1a1714 0deg,#1a1714 200deg,#e6d5b3 265deg,#b08d57 300deg,#1a1714 360deg) border-box;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);animation:hcSpin 3.2s linear infinite,hcGlow 3.2s ease-in-out infinite}
+.hc-b:hover{background:linear-gradient(#f6efe0,#f6efe0) padding-box,conic-gradient(from var(--hcA),#1a1714 0deg,#1a1714 200deg,#e6d5b3 265deg,#b08d57 300deg,#1a1714 360deg) border-box}
+@keyframes hcSpin{to{--hcA:360deg}}
+@keyframes hcGlow{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 0 10px rgba(255,255,255,0)}}
+@media (max-width:900px){.hcard{left:50%;right:auto;transform:translate(-50%,14px);width:min(320px,calc(100vw - 48px))}body.ready .hcard{transform:translateX(-50%)}.hc-b{min-height:74px;font-size:28px}}
+@media (prefers-reduced-motion:reduce){.hc-b{animation:none}.hcard{transform:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:900px){.hcard{transform:translateX(-50%)}}
