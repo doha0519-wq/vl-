@@ -2684,3 +2684,9 @@ body.svc-on .hd.solid:not(.ondk) .hd-logo .hl-b,.hd.solid:not(.ondk) .hd-logo .h
 
 /* v104 생활서비스 세부 목록: 접지 않고 모두 펼쳐 한 장으로 */
 .sv-acc .sv-ih{margin:0;cursor:default;font-family:inherit;line-height:1.35}
+
+/* v105 로고 브랜드 표기: 첫 화면에서는 숨기고, 2쪽부터 로고 오른쪽에 */
+.hd-logo{position:relative}
+.hd-logo .hl-b{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin:0 0 0 12px;padding:0 0 0 12px;border-left:1px solid currentColor;font-size:10.5px;letter-spacing:.16em;line-height:1.5;text-align:left;opacity:0;visibility:hidden;transition:opacity .3s}
+body.scr .hd-logo .hl-b,body.sec-on .hd-logo .hl-b{opacity:1;visibility:visible}
+@media(max-width:900px){.hd-logo .hl-b{font-size:9px;letter-spacing:.12em;margin-left:8px;padding-left:8px}}
