@@ -179,7 +179,7 @@ window.VLG=(function(){
   lb.addEventListener('touchend',function(e){if(e.touches.length<2)setTimeout(function(){pin=null},0);if(!e.touches.length)pan=null});
   function show(i,first){zr();idx=(i+list.length)%list.length;var it=list[idx];
     $('.lb .cnt').textContent=String(idx+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');$('.lb .bar i').style.width=((idx+1)/list.length*100)+'%';
-    function swap(){lbImg.onload=function(){lbImg.classList.remove('sw')};var src=(it.wide&&mqPC.matches)?it.wide:it.full;lb.classList.toggle('wide',src!==it.full);lbImg.src=src;lbImg.alt=it.cap;lbCap.textContent=it.cap;lbCalc(it.cap);if(lbImg.complete)lbImg.classList.remove('sw')}
+    function swap(){lbImg.onload=function(){lbImg.classList.remove('sw')};var tl=it.tall&&!mqPC.matches&&window.innerHeight>window.innerWidth*1.3,src=(it.wide&&mqPC.matches)?it.wide:(tl?it.tall:it.full);lb.classList.toggle('wide',src===it.wide);lb.classList.toggle('tall',!!tl);lbImg.src=src;lbImg.alt=it.cap;lbCap.textContent=it.cap;lbCalc(it.cap);if(lbImg.complete)lbImg.classList.remove('sw')}
     clearTimeout(lbT);if(first||reduce){swap();return}lbImg.classList.add('sw');lbT=setTimeout(swap,260)}
   function items(g){return $$('[data-full][data-g="'+g+'"]').filter(function(e){return !e.hidden})}
   var lbCb=$('.lb-calc');
@@ -188,7 +188,7 @@ window.VLG=(function(){
   if(lbCb)lbCb.addEventListener('click',function(e){e.stopPropagation();var tt=lbCb.dataset.t;if(window.__secOpen)window.__secOpen();shutLb();
     setTimeout(function(){var s=$('#calc');if(!s)return;if(window.__secIs&&!window.__secIs())return;s.classList.add('show');if(window.__calcOnly)window.__calcOnly(tt);
       window.scrollTo(0,s.getBoundingClientRect().top+window.scrollY)},450)});
-  function open(g,el){lb.classList.toggle('big',!!(el&&el.closest('.hero')));var a=items(g);list=a.map(function(e){return{full:e.dataset.full,wide:e.dataset.wide,cap:e.dataset.cap}});show(a.indexOf(el),true);lb.classList.add('on');body.style.overflow='hidden';$('.lb .x').focus();
+  function open(g,el){lb.classList.toggle('big',!!(el&&el.closest('.hero')));var a=items(g);list=a.map(function(e){return{full:e.dataset.full,wide:e.dataset.wide,tall:e.dataset.tall,cap:e.dataset.cap}});show(a.indexOf(el),true);lb.classList.add('on');body.style.overflow='hidden';$('.lb .x').focus();
     // 휴대폰 뒤로가기를 누르면 사이트를 나가지 않고 크게 보기만 닫히도록 기록을 하나 남김
     VLG.open('lb')}
   function shutLb(){zr();lb.classList.remove('on');body.style.overflow=nav.classList.contains('on')?'hidden':''}

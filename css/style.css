@@ -2645,3 +2645,12 @@ a.nw-c{text-decoration:none}
 .nwd-sw{grid-template-columns:repeat(4,1fr)}
 .nwd-sw a{font-size:19px;padding:6px 8px;text-align:center;word-break:keep-all;line-height:1.2}
 @media (max-width:900px){.nwd-sw{grid-template-columns:repeat(2,1fr)}}
+
+/* v98 체험 숙박표: 휴대폰에서는 세로로 긴 9:16 판을 화면 가득 */
+.lb.tall{padding:0;justify-content:flex-start}
+.lb.tall img{width:100vw;max-width:none;height:auto;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);object-fit:contain}
+.lb.tall p,.lb.tall .zhint,.lb.tall .lb-calc{display:none}
+.lb.tall button{background:rgba(12,11,10,.62);border-color:rgba(244,238,227,.55);z-index:2}
+.lb.tall .cnt{top:14px;background:rgba(12,11,10,.62);padding:5px 12px 5px 15px;border-radius:99px;z-index:2}
+.lb.tall .x{top:12px;right:12px;width:52px;height:52px}
+.lb.tall .pv,.lb.tall .nx{bottom:12px;width:56px;height:56px}
