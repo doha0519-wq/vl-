@@ -2604,3 +2604,27 @@ a.ty-card{text-decoration:none}
 @media (max-width:900px){.hcard{left:50%;right:auto;transform:translate(-50%,14px);width:min(320px,calc(100vw - 48px))}body.ready .hcard{transform:translateX(-50%)}.hc-b{min-height:74px;font-size:28px}}
 @media (prefers-reduced-motion:reduce){.hc-b{animation:none}.hcard{transform:none}}
 @media (prefers-reduced-motion:reduce) and (max-width:900px){.hcard{transform:translateX(-50%)}}
+
+/* v96 첫 화면 단추 없음 → 2쪽 메뉴판, 3쪽 르웨스트 소식 (첫 화면 아래로 이어짐) */
+main>section.mn.mn{display:block!important}
+body.sec-on main>section.mn.mn{display:none!important}
+#top .scroll-cue{display:block!important}
+.sec.mn{padding:0;background:#fbf8f2;scroll-margin-top:0}
+.sec.mn .mn-w{padding:92px 24px 56px}
+#menu{min-height:calc(100vh - var(--bb));min-height:calc(100svh - var(--bb));display:flex!important;align-items:center}
+#menu .mn-w{width:100%}
+.sec.nwx{background:#f3ead8;border-top:1px solid #d9ccb6}
+.sec.nwx .mn-w{padding:64px 24px 64px}
+.nw-g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.nw-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:200px;padding:22px 12px;border:2px solid #d9ccb6;border-radius:24px;background:#fff;color:#1a1714;font-family:inherit;text-align:center;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.nw-c:hover{border-color:#1a1714;box-shadow:0 10px 28px rgba(26,23,20,.14);transform:translateY(-2px)}
+.nw-c:focus-visible{outline:4px solid #7a5a2a;outline-offset:3px}
+.nw-c .mn-ic{width:72px;height:72px}.nw-c .mn-ic svg{width:40px;height:40px}
+.nw-c strong{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.25;word-break:keep-all}
+.nw-c em{font-style:normal;font-size:18px;line-height:1.45;color:#4a433b;word-break:keep-all}
+@media (max-width:900px){.sec.mn .mn-w{padding:84px 14px 28px}.sec.nwx .mn-w{padding:40px 14px 44px}
+  .nw-g{grid-template-columns:repeat(2,1fr);gap:10px}.nw-c{min-height:150px;padding:16px 6px;gap:6px;border-radius:20px}.nw-c .mn-ic{width:58px;height:58px}.nw-c .mn-ic svg{width:32px;height:32px}
+  .nw-c strong{font-size:23px;letter-spacing:-.045em}.nw-c em{display:none}}
+html.snap #menu,html.snap #news{scroll-snap-align:start}
+@media (max-width:900px){.sec.mn .mn-w{padding-top:76px}#menu .mn-c{min-height:148px;padding:14px 8px 12px;gap:6px}#menu .mn-ic{width:56px;height:56px}#menu .mn-ic svg{width:32px;height:32px}#menu .mn-s{margin-bottom:14px}}
+@media (min-width:901px){.sec.nwx .mn-w{padding-top:112px}}

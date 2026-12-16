@@ -939,7 +939,11 @@ window.VLG=(function(){
   // 계산기가 없는 타입은 계산 단추를 전화 안내로 바꿈
   Array.prototype.forEach.call(document.querySelectorAll('[data-calc]'),function(b){var ok=(window.VL_TYPES||[]).some(function(x){return x.t===b.getAttribute('data-calc')});
     if(!ok){var a=document.createElement('a');a.className='pg-big';a.href=(document.querySelector('.bb a[data-bb="tel"]')||{}).href||'#visit';a.textContent='이 타입 생활비는 전화로 안내해 드립니다 ›';b.parentNode.replaceChild(a,b)}});
-  window.addEventListener('click',function(){before=cur()},true);
+  function toMenuPos(){var m=document.getElementById('menu');if(!m)return;var y=m.getBoundingClientRect().top+window.scrollY;window.scrollTo(0,y);setTimeout(function(){window.scrollTo(0,m.getBoundingClientRect().top+window.scrollY)},160)}
+  window.addEventListener('click',function(e){before=cur();var a=e.target&&e.target.closest&&e.target.closest('a[href="#menu"]');if(!a)return;
+    e.preventDefault();e.stopPropagation();
+    if(document.body.classList.contains('sec-on')||(window.VLG&&VLG.depth()>0))goHome(function(){setTimeout(toMenuPos,260)});
+    else{var m=document.getElementById('menu');try{m.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){toMenuPos()}}},true);
   document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
     var r=t.closest('.hm-row[aria-controls]');
     if(r){var id=MAP[r.getAttribute('aria-controls')];if(id&&document.getElementById(id)){e.preventDefault();e.stopImmediatePropagation();go(id)}return}
@@ -956,15 +960,14 @@ window.VLG=(function(){
     // 새로 만든 단추는 주소 기록을 남기지 않고 화면만 바꿈 (뒤로 가기 순서가 꼬이지 않게)
     if(a.closest('.mn-c,.bb,.ty-card,.pg-next,.tyd-bk,.tyd-sw,.hc-b')){e.preventDefault();top0()}
     if(a.closest('.bb'))Array.prototype.forEach.call(document.querySelectorAll('main>section.show:not(.hero)'),function(x){if(x!==sec)x.classList.remove('show')});
-    if(sec.id==='menu'){clear();return}
-    if(before==='menu')push('pgsub','menu');
     var isT=/^t-/.test(sec.id);
     if(isT&&before==='p-res')push('pgtype','p-res');
     else if(!isT&&sec.id==='p-res'&&LY.pgtype.on&&/^t-/.test(before)){LY.pgtype.on=false;if(LY.pgcalc.on)LY.pgcalc.on=false;if(window.VLG)VLG.release()}},true);
   var bb=document.getElementById('bb');
-  function sync(){var on=document.body.classList.contains('sec-on'),m=on&&shown('menu');document.body.classList.toggle('pg-menu',m);
+  function sync(){var on=document.body.classList.contains('sec-on'),mn=document.getElementById('menu'),r=!on&&mn?mn.getBoundingClientRect():null,m=!!r&&r.top<window.innerHeight*.5&&r.bottom>window.innerHeight*.3;
     if(!on)Object.keys(LY).forEach(function(k){LY[k].on=false});if(!bb)return;
     var c=m?'menu':(!on?'home':(shown('visit')&&document.querySelectorAll('main>section.show:not(.hero)').length===1?'visit':''));
     Array.prototype.forEach.call(bb.querySelectorAll('a'),function(x){var v=x.getAttribute('data-bb')===c;x.classList.toggle('on',v);if(v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
   try{var mo=new MutationObserver(sync);mo.observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['class']});mo.observe(document.body,{attributes:true,attributeFilter:['class']})}catch(_){}
+  var tk=0;window.addEventListener('scroll',function(){if(tk)return;tk=setTimeout(function(){tk=0;sync()},120)},{passive:true});
   sync()})();
