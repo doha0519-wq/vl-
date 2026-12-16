@@ -2832,3 +2832,14 @@ body.sec-on #tour{display:none!important}
 .tv-s{margin-top:14px;min-height:52px;padding:0 24px;font:inherit;font-size:18px;font-weight:800;color:#1a1714;background:#f1e2c0;border:0;border-radius:999px;cursor:pointer}
 @media(min-width:901px){.tv-w{padding:96px 24px 40px}.tv-t{font-size:34px;margin-bottom:20px}.tv-b{max-width:min(980px,calc((100vh - var(--bb) - 260px)*16/9));margin:0 auto}}
 .pr-nx{margin-top:20px;margin-bottom:0;border-radius:14px}.pr-nx+.pr-a{margin-top:12px}
+
+/* v124 둘러보기 영상: 조정 단추는 영상을 누를 때만 잠깐 보임 */
+.tv-tap{position:absolute;inset:0;z-index:2;margin:0;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tv-tap:focus-visible{outline:4px solid #e2bf78;outline-offset:-4px}
+.tv-c{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;gap:8px;justify-content:center;padding:26px 10px 12px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78));opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s}
+.tv-b.ctl .tv-c{opacity:1;visibility:visible;transform:none}
+.tv-c button{min-height:46px;padding:0 14px;font:inherit;font-size:16px;font-weight:800;color:#1a1714;background:#f1e2c0;border:0;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tv-b:fullscreen{border:0;border-radius:0;width:100vw;height:100vh;aspect-ratio:auto;max-width:none}
+.tv-b:-webkit-full-screen{border:0;border-radius:0;width:100vw;height:100vh;max-width:none}
+@media(max-width:380px){.tv-c{gap:5px}.tv-c button{padding:0 10px;font-size:14.5px}}
+@media(min-width:901px){.tv-c button{min-height:52px;padding:0 22px;font-size:18px}}

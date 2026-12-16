@@ -1026,13 +1026,27 @@ window.VLG=(function(){
   var tm;q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(find,180)});
   document.addEventListener('keydown',function(e){if(on&&e.key==='Escape')close()});
 })();
-/* v116 둘러보기 영상: 화면에 들어오면 소리 없이 자동 재생, 벗어나면 멈춤 */
-(function(){var box=document.querySelector('#tour .tv-b');if(!box)return;var id=box.getAttribute('data-yt'),fr=null;
+/* v124 둘러보기 영상: 화면에 들어오면 소리 없이 자동 재생, 벗어나면 멈춤.
+   재생 중에는 조정 단추를 숨겨 두고, 영상을 누를 때만 잠깐(4초) 보여 줌 */
+(function(){var box=document.querySelector('#tour .tv-b');if(!box)return;var id=box.getAttribute('data-yt'),fr=null,playing=false,muted=true,bar=null,tm=0;
   function cmd(f,a){if(fr&&fr.contentWindow)try{fr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*')}catch(_){}}
-  function load(){if(fr)return;fr=document.createElement('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&enablejsapi=1';
-    fr.title='VL르웨스트 둘러보기 영상';fr.allow='autoplay; encrypted-media; picture-in-picture';fr.setAttribute('allowfullscreen','');box.appendChild(fr);box.classList.add('on')}
+  function paint(){if(!bar)return;bar.querySelector('[data-a=play]').textContent=playing?'⏸ 멈춤':'▶ 재생';bar.querySelector('[data-a=snd]').textContent=muted?'🔊 소리 켜기':'🔇 소리 끄기'}
+  function hide(){clearTimeout(tm);box.classList.remove('ctl')}
+  function show(){box.classList.add('ctl');clearTimeout(tm);tm=setTimeout(function(){if(playing)hide()},4000)}
+  function play(on){playing=on;cmd(on?'playVideo':'pauseVideo');paint()}
+  function load(){if(fr)return;fr=document.createElement('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&controls=0&disablekb=1&iv_load_policy=3&modestbranding=1&enablejsapi=1';
+    fr.title='VL르웨스트 둘러보기 영상';fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.setAttribute('allowfullscreen','');fr.setAttribute('tabindex','-1');box.appendChild(fr);
+    var tap=document.createElement('button');tap.type='button';tap.className='tv-tap';tap.setAttribute('aria-label','영상 조정 단추 보기');box.appendChild(tap);
+    bar=document.createElement('div');bar.className='tv-c';var fs=box.requestFullscreen||box.webkitRequestFullscreen;
+    bar.innerHTML='<button type="button" data-a="play"></button><button type="button" data-a="snd"></button>'+(fs?'<button type="button" data-a="full">⛶ 크게 보기</button>':'');box.appendChild(bar);
+    tap.addEventListener('click',function(){box.classList.contains('ctl')?hide():show()});
+    bar.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var k=t.getAttribute('data-a');
+      if(k==='play')play(!playing);else if(k==='snd'){muted=!muted;cmd(muted?'mute':'unMute');if(!muted){cmd('setVolume',[100]);if(!playing)play(true)}paint()}
+      else if(k==='full'){var d=document;if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else try{fs.call(box)}catch(_){}}
+      show()});
+    playing=true;paint();box.classList.add('on')}
   box.querySelector('.tv-p').addEventListener('click',load);
   if(!('IntersectionObserver' in window))return;
   new IntersectionObserver(function(es){es.forEach(function(e){if(document.body.classList.contains('sec-on'))return;
-    if(e.isIntersecting&&e.intersectionRatio>=.6){if(!fr)load();else cmd('playVideo')}else if(fr)cmd('pauseVideo')})},{threshold:[0,.6]}).observe(box);
+    if(e.isIntersecting&&e.intersectionRatio>=.6){if(!fr)load();else play(true)}else if(fr){play(false);hide()}})},{threshold:[0,.6]}).observe(box);
 })();
