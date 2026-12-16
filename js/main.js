@@ -914,3 +914,17 @@ window.VLG=(function(){
   im.addEventListener('load',place);im.addEventListener('transitionend',place);window.addEventListener('resize',sync);if(pc.addEventListener)pc.addEventListener('change',sync);
   sync();
 })();
+
+/* v92 어르신용 쪽 화면: 첫 화면 메뉴 Ⅱ~Ⅴ를 누르면 접히는 칸 대신 한 쪽짜리 화면(2~5쪽)을 연다. 아래 바로가기 4칸에 지금 쪽 표시 */
+(function(){var MAP={hm5:'p-res',hm6:'p-com',hm13:'service',hm14:'p-loc'};
+  function go(id){var a=document.createElement('a');a.href='#'+id;a.style.display='none';a.addEventListener('click',function(e){e.preventDefault()});document.body.appendChild(a);a.click();document.body.removeChild(a);
+    window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},80)}
+  document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+    var r=t.closest('.hm-row[aria-controls]');
+    if(r){var id=MAP[r.getAttribute('aria-controls')];if(id&&document.getElementById(id)){e.preventDefault();e.stopImmediatePropagation();go(id)}return}
+    if(t.closest('[data-pg-home]')){e.preventDefault();var l=document.querySelector('.hd-logo');if(l)l.click()}},true);
+  var qb=document.getElementById('qb');if(!qb)return;
+  function sync(){var s=document.querySelector('main>section.svc.show'),id=s?s.id:'';if(/^svc-/.test(id))id='service';
+    Array.prototype.forEach.call(qb.querySelectorAll('a'),function(a){var on=a.getAttribute('data-qb')===id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+  try{new MutationObserver(sync).observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['class']})}catch(_){}
+  sync()})();
