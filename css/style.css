@@ -2843,3 +2843,11 @@ body.sec-on #tour{display:none!important}
 .tv-b:-webkit-full-screen{border:0;border-radius:0;width:100vw;height:100vh;max-width:none}
 @media(max-width:380px){.tv-c{gap:5px}.tv-c button{padding:0 10px;font-size:14.5px}}
 @media(min-width:901px){.tv-c button{min-height:52px;padding:0 22px;font-size:18px}}
+
+/* v125 둘러보기 영상: 유튜브가 띄우는 흰 글씨·아이콘(제목, 소리, 설정, 로고)이 보이지 않게 위아래를 잘라 내고, 멈춘 동안은 대표 사진으로 덮음 */
+#tour{overflow:hidden}
+.tv-w{box-sizing:border-box;width:100%}
+.tv-b iframe{top:-90px;height:calc(100% + 180px);pointer-events:none}
+.tv-b.on.pz img{display:block;z-index:1}
+.tv-b.on.pz::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.35)}
+.tv-b{overflow:hidden;overflow:clip}

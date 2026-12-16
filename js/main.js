@@ -1033,7 +1033,7 @@ window.VLG=(function(){
   function paint(){if(!bar)return;bar.querySelector('[data-a=play]').textContent=playing?'⏸ 멈춤':'▶ 재생';bar.querySelector('[data-a=snd]').textContent=muted?'🔊 소리 켜기':'🔇 소리 끄기'}
   function hide(){clearTimeout(tm);box.classList.remove('ctl')}
   function show(){box.classList.add('ctl');clearTimeout(tm);tm=setTimeout(function(){if(playing)hide()},4000)}
-  function play(on){playing=on;cmd(on?'playVideo':'pauseVideo');paint()}
+  function play(on){playing=on;cmd(on?'playVideo':'pauseVideo');box.classList.toggle('pz',!on);paint()}
   function load(){if(fr)return;fr=document.createElement('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&controls=0&disablekb=1&iv_load_policy=3&modestbranding=1&enablejsapi=1';
     fr.title='VL르웨스트 둘러보기 영상';fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.setAttribute('allowfullscreen','');fr.setAttribute('tabindex','-1');box.appendChild(fr);
     var tap=document.createElement('button');tap.type='button';tap.className='tv-tap';tap.setAttribute('aria-label','영상 조정 단추 보기');box.appendChild(tap);
