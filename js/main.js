@@ -265,6 +265,7 @@ window.VLG=(function(){
   function queueSnap(ms){clearTimeout(snapT);snapT=setTimeout(snap,ms||220)}
   function snap(){
     if(document.documentElement.classList.contains('snap'))return; // 메인 화면은 아래 v40 스냅이 담당
+    if(window.matchMedia&&window.matchMedia('(min-width:901px)').matches)return; // v127: PC에서는 자동 고정 없음
     if(reduce||moving||touching||nav.classList.contains('on')||lb.classList.contains('on')||document.body.classList.contains('hm-open'))return;
     var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
     // 위쪽 고정 머리글 아래에 섹션 첫 줄이 딱 맞게
@@ -864,11 +865,11 @@ window.VLG=(function(){
   var de=document.documentElement,b=document.body,hd=document.querySelector('header.hd'),als=[].slice.call(document.querySelectorAll('.lf-al'));
   function mark(){var last=-99;als.forEach(function(li){var t=li.offsetTop;li.classList.toggle('snap-pt',Math.abs(t-last)>4);last=t});
     de.style.setProperty('--snap-top',((hd?hd.offsetHeight:70)+12)+'px')}
-  function ok(){var c=b.classList;return !(c.contains('sec-on')||c.contains('hm-open'))&&!document.querySelector('#nav.on,.lb.on,.lfv.on')}
+  function ok(){var c=b.classList;if(window.matchMedia&&window.matchMedia('(min-width:901px)').matches)return false;return !(c.contains('sec-on')||c.contains('hm-open'))&&!document.querySelector('#nav.on,.lb.on,.lfv.on')}
   function sync(){var on=ok();if(on!==de.classList.contains('snap'))de.classList.toggle('snap',on)}
   mark();sync();
   if('MutationObserver' in window){var mo=new MutationObserver(sync);[b,document.getElementById('nav'),document.querySelector('.lb'),document.querySelector('.lfv')].forEach(function(el){if(el)mo.observe(el,{attributes:true,attributeFilter:['class']})})}
-  window.addEventListener('resize',mark);window.addEventListener('load',mark);
+  window.addEventListener('resize',function(){mark();sync()});window.addEventListener('load',mark);
   // 숨은 화면(상담소개·방문예약 등) 사진은 첫 화면이 다 뜬 뒤 미리 받아 둠
   window.addEventListener('load',function(){setTimeout(function(){[].forEach.call(document.querySelectorAll('img[data-later]'),function(im){im.loading='eager'})},1500)});
 })();
