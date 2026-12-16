@@ -915,16 +915,33 @@ window.VLG=(function(){
   sync();
 })();
 
-/* v92 어르신용 쪽 화면: 첫 화면 메뉴 Ⅱ~Ⅴ를 누르면 접히는 칸 대신 한 쪽짜리 화면(2~5쪽)을 연다. 아래 바로가기 4칸에 지금 쪽 표시 */
-(function(){var MAP={hm5:'p-res',hm6:'p-com',hm13:'service',hm14:'p-loc'};
+/* v93 메뉴판·아래 고정 바: 첫 화면 → 메뉴판(#menu) → 하위 화면. 뒤로 가기는 하위 화면 → 메뉴판 → 첫 화면 순서 */
+(function(){var MAP={hm5:'p-res',hm6:'p-com',hm13:'service',hm14:'p-loc'},sub=false,wasMenu=false;
+  function shown(id){var s=document.getElementById(id);return !!(s&&s.classList.contains('show'))}
   function go(id){var a=document.createElement('a');a.href='#'+id;a.style.display='none';a.addEventListener('click',function(e){e.preventDefault()});document.body.appendChild(a);a.click();document.body.removeChild(a);
     window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},80)}
+  // 하위 화면에서 뒤로 가면 메뉴판을 다시 보여 줌
+  function toMenu(){var m=document.getElementById('menu');if(!m)return;if(window.__cvReset)try{window.__cvReset()}catch(_){}
+    Array.prototype.forEach.call(document.querySelectorAll('main>section.show:not(.hero)'),function(x){if(x!==m)x.classList.remove('show')});
+    m.classList.add('show');window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},60)}
+  if(window.VLG)VLG.reg('pgsub',function(){return sub},function(){sub=false;toMenu()});
+  function goHome(cb,n){n=n||0;if(window.VLG&&VLG.depth()>0&&n<10){history.back();setTimeout(function(){goHome(cb,n+1)},220);return}
+    window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},120);if(cb)cb()}
+  window.addEventListener('click',function(){wasMenu=shown('menu')},true);
   document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
     var r=t.closest('.hm-row[aria-controls]');
     if(r){var id=MAP[r.getAttribute('aria-controls')];if(id&&document.getElementById(id)){e.preventDefault();e.stopImmediatePropagation();go(id)}return}
-    if(t.closest('[data-pg-home]')){e.preventDefault();var l=document.querySelector('.hd-logo');if(l)l.click()}},true);
-  var qb=document.getElementById('qb');if(!qb)return;
-  function sync(){var s=document.querySelector('main>section.svc.show'),id=s?s.id:'';if(/^svc-/.test(id))id='service';
-    Array.prototype.forEach.call(qb.querySelectorAll('a'),function(a){var on=a.getAttribute('data-qb')===id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
-  try{new MutationObserver(sync).observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['class']})}catch(_){}
+    if(t.closest('[data-bb="home"]')){e.preventDefault();goHome();return}
+    var nb=t.closest('[data-mnw]');
+    if(nb){var k=nb.getAttribute('data-mnw');goHome(function(){setTimeout(function(){var rw=document.querySelector('.hm-row[aria-controls="'+k+'"]');if(rw&&rw.getAttribute('aria-expanded')!=='true')rw.click()},380)});return}
+    var a=t.closest('a[href^="#"]');if(!a)return;var s=document.getElementById(a.getAttribute('href').slice(1));if(!s)return;
+    var sec=s.closest('main>section');if(!sec||sec.classList.contains('hero'))return;
+    if(sec.id==='menu'){window.scrollTo(0,0);if(sub){sub=false;if(window.VLG)VLG.release()}}
+    else if(wasMenu&&!sub&&window.VLG){sub=true;VLG.open('pgsub')}},true);
+  var bb=document.getElementById('bb');
+  function sync(){var on=document.body.classList.contains('sec-on'),m=on&&shown('menu');document.body.classList.toggle('pg-menu',m);
+    if(!on&&sub)sub=false;if(!bb)return;
+    var cur=m?'menu':(!on?'home':(shown('visit')&&document.querySelectorAll('main>section.show:not(.hero)').length===1?'visit':''));
+    Array.prototype.forEach.call(bb.querySelectorAll('a'),function(x){var v=x.getAttribute('data-bb')===cur;x.classList.toggle('on',v);if(v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
+  try{var mo=new MutationObserver(sync);mo.observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['class']});mo.observe(document.body,{attributes:true,attributeFilter:['class']})}catch(_){}
   sync()})();
