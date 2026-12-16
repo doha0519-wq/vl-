@@ -2929,3 +2929,7 @@ div.pg-map{display:block;width:100%}
   .hd.solid .wrap{height:88px}
   .hd-logo{padding:10px 12px}
 }
+
+/* v144 — 방문 예약 상단 사진을 상담절차 사진으로 */
+.vr-full .vr-img{object-position:50% 35%}
+@media(max-width:900px){.vr-full .vr-img{object-position:50% 35%}}
