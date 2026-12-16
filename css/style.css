@@ -2897,3 +2897,18 @@ body.sec-on #tour{display:none!important}
 .sv-imn{margin:14px 4px 0;font-size:15px;line-height:1.6;color:#6b6257}
 .sv-mn{margin:16px 0 22px}
 .sv-acc .sv-ii img{height:auto}
+
+/* v139 — PC 상단 로고가 사진에 묻혀 잘려 보이던 것 · 르웨스트 소식 버튼은 첫 화면에서만 · PC에서는 대표번호 누름 끔 */
+@media(min-width:901px){
+  body.scr .hd.solid:not(.ondk),body.sec-on .hd.solid:not(.ondk){background:rgba(251,249,244,.97)!important;box-shadow:0 1px 0 #d8cdb8!important}
+  body.scr .hd.solid.ondk{background:rgba(20,17,14,.86)!important}
+  .hd.solid:not(.ondk) .hd-logo,.hd.solid:not(.ondk) .hd-logo .hl-m,.hd.solid:not(.ondk) .hd-logo .hl-w,.hd.solid:not(.ondk) .hd-tel{text-shadow:none!important}
+}
+.vlet{transition:opacity .25s,visibility .25s}
+body.past .vlet,body.sec-on .vlet{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@media(min-width:901px) and (hover:hover) and (pointer:fine){
+  .hd-tel,.nav .foot a[href^="tel:"]{pointer-events:none!important;cursor:default!important}
+}
+
+.pg-plain,.pg-plain img{cursor:default!important}
+div.pg-map{display:block;width:100%}
