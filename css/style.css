@@ -2832,12 +2832,3 @@ body.sec-on #tour{display:none!important}
 .tv-s{margin-top:14px;min-height:52px;padding:0 24px;font:inherit;font-size:18px;font-weight:800;color:#1a1714;background:#f1e2c0;border:0;border-radius:999px;cursor:pointer}
 @media(min-width:901px){.tv-w{padding:96px 24px 40px}.tv-t{font-size:34px;margin-bottom:20px}.tv-b{max-width:min(980px,calc((100vh - var(--bb) - 260px)*16/9));margin:0 auto}}
 .pr-nx{margin-top:20px;margin-bottom:0;border-radius:14px}.pr-nx+.pr-a{margin-top:12px}
-
-/* v117 2번째 쪽 1번 칸: 누른 모양(검은 바탕·금색 테두리)으로 먼저 보여 줘서 칸을 누를 수 있다는 것을 알림 */
-#menu .mn-g .mn-c:first-child{background:#1a1714;border-color:#e2bf78;color:#fff;box-shadow:0 0 0 4px rgba(226,191,120,.45);animation:mnHint 1.8s ease-in-out infinite}
-#menu .mn-g .mn-c:first-child *{color:#fff!important}
-#menu .mn-g .mn-c:first-child .mn-ic{background:#e2bf78}
-#menu .mn-g .mn-c:first-child .mn-ic svg{color:#1a1714!important;stroke:#1a1714}
-#menu .mn-g .mn-c:first-child .mn-n{background:#e2bf78;color:#1a1714!important}
-@keyframes mnHint{0%,100%{box-shadow:0 0 0 3px rgba(226,191,120,.35)}50%{box-shadow:0 0 0 9px rgba(226,191,120,.6)}}
-@media(prefers-reduced-motion:reduce){#menu .mn-g .mn-c:first-child{animation:none}}
