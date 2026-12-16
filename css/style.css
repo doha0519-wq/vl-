@@ -2865,3 +2865,13 @@ body.sec-on #tour{display:none!important}
 
 /* v133 휴대폰: 세부 페이지 위쪽 사진 위를 내려 볼 때 로고가 제목 글씨와 겹치지 않게 어두운 띠 */
 @media(max-width:900px){body.sec-on.scr .hd.ondk{background:rgba(20,17,14,.86)!important}}
+
+/* v134 VL 로고: 글자 대신 윤곽선 로고 그림 (머리글 · 첫 화면 · 인트로) */
+.vlm{display:block;height:.78em;width:auto;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:miter;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+.vlm path{vector-effect:non-scaling-stroke}
+.hd-logo .hl-m,.vl-m{letter-spacing:0!important;line-height:1}
+.hd-logo .hl-m .vlm{margin:0 auto 3px}
+.hd.solid:not(.ondk) .hd-logo .vlm{filter:none;stroke-width:1.6}
+.vl-m .vlm{stroke-width:2;margin:0 auto}
+.curtain b{letter-spacing:0;padding-left:0}
+.curtain b .vlm{height:1.7em;stroke-width:1.8;filter:none}
