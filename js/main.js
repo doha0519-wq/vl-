@@ -916,7 +916,7 @@ window.VLG=(function(){
 })();
 
 /* v94 메뉴판·아래 고정 바·타입별 한 장 화면. 뒤로 가기: 계산기 → 타입 화면 → 세대 목록 → 메뉴판 → 첫 화면 */
-(function(){var MAP={hm5:'p-res',hm6:'p-com',hm13:'service',hm14:'p-loc'},LY={pgsub:{on:false,ret:'menu'},pgtype:{on:false,ret:'p-res'},pgcalc:{on:false,ret:''}},before='';
+(function(){var MAP={hm5:'p-res',hm6:'p-com',hm13:'service',hm14:'p-loc',hm1:'n-menu',hm2:'n-prog',hm3:'n-stay',hm4:'n-meal'},LY={pgsub:{on:false,ret:'menu'},pgtype:{on:false,ret:'p-res'},pgcalc:{on:false,ret:''}},before='';
   var VR='https://vr.lottecastle.co.kr/2023/230302_magok/',VM={'51':'type1','79':'type2','97':'type3'};
   function shown(id){var s=document.getElementById(id);return !!(s&&s.classList.contains('show'))}
   function cur(){var s=document.querySelector('main>section.svc.show');return s?s.id:''}
@@ -952,13 +952,14 @@ window.VLG=(function(){
     if(nb){var k=nb.getAttribute('data-mnw');goHome(function(){setTimeout(function(){var rw=document.querySelector('.hm-row[aria-controls="'+k+'"]');if(rw&&rw.getAttribute('aria-expanded')!=='true')rw.click()},380)});return}
     var j=t.closest('[data-jump]');if(j){var el=document.getElementById(j.getAttribute('data-jump'));if(el)try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){el.scrollIntoView()}return}
     var v=t.closest('[data-vr]');if(v){vr(v.getAttribute('data-vr'));return}
+    var vm=t.closest('[data-vm]');if(vm){var bx=document.createElement('div');bx.className='nwd-vmb';bx.innerHTML='<iframe src="https://player.vimeo.com/video/'+vm.getAttribute('data-vm')+'?autoplay=1&playsinline=1" title="VL르웨스트 체험 숙박 영상" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';vm.parentNode.replaceChild(bx,vm);return}
     var cb=t.closest('[data-calc]');
     if(cb){var c=document.getElementById('calc');if(!c||!window.__calcOnly)return;var ret=cb.getAttribute('data-ret');
       Array.prototype.forEach.call(document.querySelectorAll('main>section.show:not(.hero)'),function(s){s.classList.remove('show')});c.classList.add('show');window.__calcOnly(cb.getAttribute('data-calc'));push('pgcalc',ret);top0();return}
     var a=t.closest('a[href^="#"]');if(!a)return;var s=document.getElementById(a.getAttribute('href').slice(1));if(!s)return;
     var sec=s.closest('main>section');if(!sec||sec.classList.contains('hero'))return;
     // 새로 만든 단추는 주소 기록을 남기지 않고 화면만 바꿈 (뒤로 가기 순서가 꼬이지 않게)
-    if(a.closest('.mn-c,.bb,.ty-card,.pg-next,.tyd-bk,.tyd-sw,.hc-b')){e.preventDefault();top0()}
+    if(a.closest('.mn-c,.nw-c,.bb,.ty-card,.pg-next,.tyd-bk,.tyd-sw,.hc-b')){e.preventDefault();top0()}
     if(a.closest('.bb'))Array.prototype.forEach.call(document.querySelectorAll('main>section.show:not(.hero)'),function(x){if(x!==sec)x.classList.remove('show')});
     var isT=/^t-/.test(sec.id);
     if(isT&&before==='p-res')push('pgtype','p-res');
