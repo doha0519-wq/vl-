@@ -2933,3 +2933,28 @@ div.pg-map{display:block;width:100%}
 /* v144 — 방문 예약 상단 사진을 상담절차 사진으로 */
 .vr-full .vr-img{object-position:50% 35%}
 @media(max-width:900px){.vr-full .vr-img{object-position:50% 35%}}
+
+/* v145 — 계약 안내(감춘 페이지 · 하단 바 "계약"으로만 들어감) */
+.ctp .sv-s img{object-position:50% 32%}
+.ct-lead{font-size:19px;line-height:1.6;font-weight:500;color:#3b362f;margin:0 0 6px}
+.ct-h{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:800;margin:34px 0 12px;color:#1c1a17;line-height:1.3}
+.ct-h span{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #b08a4a;display:flex;align-items:center;justify-content:center}
+.ct-h svg{width:24px;height:24px;stroke:#7a5a22;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ct-card{background:#fff;border:1.5px solid rgba(176,138,74,.5);border-radius:18px;padding:18px;box-shadow:0 8px 22px rgba(60,44,20,.12);margin:0}
+.ct-tl{list-style:none;padding:20px 18px 18px}
+.ct-tl li{position:relative;padding:0 0 16px 30px}
+.ct-tl li:last-child{padding-bottom:0}
+.ct-tl li::before{content:'';position:absolute;left:0;top:9px;width:16px;height:16px;border-radius:50%;border:3px solid #b08a4a;background:#fff;box-sizing:border-box;z-index:1}
+.ct-tl li:not(:last-child)::after{content:'';position:absolute;left:7px;top:25px;bottom:-9px;width:2px;background:#d9cfbe}
+.ct-tl b{display:block;font-size:21px;font-weight:800;line-height:1.4;color:#1c1a17}
+.ct-tl span{font-size:17px;color:#5d564c;font-weight:500}
+.ct-big{margin:0;font-size:40px;font-weight:800;color:#7a5a22;line-height:1.15}
+.ct-big small{font-size:19px;color:#1c1a17;font-weight:700;margin-left:6px}
+.ct-li{list-style:none;margin:10px 0 0;padding:0}
+.ct-card>.ct-li:first-child{margin-top:0}
+.ct-li li{position:relative;font-size:19px;line-height:1.55;padding:9px 0 9px 20px;border-top:1px solid #e6ddcd;font-weight:500;color:#1c1a17}
+.ct-li li:first-child{border-top:0}
+.ct-li li::before{content:'';position:absolute;left:2px;top:21px;width:8px;height:8px;border-radius:50%;background:#b08a4a}
+.ct-li b{font-weight:800}
+.ct-note{font-size:16px;color:#5d564c;line-height:1.6;margin:22px 0 0;padding:14px 16px;background:#f3eee4;border-radius:14px}
+@media(min-width:901px){.ct-h{font-size:28px}.ct-tl b{font-size:23px}.ct-tl span,.ct-li li{font-size:20px}.ct-card{padding:24px 28px}}

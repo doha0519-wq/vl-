@@ -968,7 +968,7 @@ window.VLG=(function(){
   var bb=document.getElementById('bb');
   function sync(){var on=document.body.classList.contains('sec-on'),mn=document.getElementById('menu'),r=!on&&mn?mn.getBoundingClientRect():null,m=!!r&&r.top<window.innerHeight*.5&&r.bottom>window.innerHeight*.3;
     if(!on)Object.keys(LY).forEach(function(k){LY[k].on=false});if(!bb)return;
-    var c=m?'menu':(!on?'home':(shown('visit')&&document.querySelectorAll('main>section.show:not(.hero)').length===1?'visit':''));
+    var c=m?'menu':(!on?'home':(shown('visit')&&document.querySelectorAll('main>section.show:not(.hero)').length===1?'visit':(shown('contract')?'contract':'')));
     Array.prototype.forEach.call(bb.querySelectorAll('a'),function(x){var v=x.getAttribute('data-bb')===c;x.classList.toggle('on',v);if(v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
   try{var mo=new MutationObserver(sync);mo.observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['class']});mo.observe(document.body,{attributes:true,attributeFilter:['class']})}catch(_){}
   var tk=0;window.addEventListener('scroll',function(){if(tk)return;tk=setTimeout(function(){tk=0;sync()},120)},{passive:true});
