@@ -2890,3 +2890,10 @@ body.sec-on #tour{display:none!important}
 .sv-acc .sv-ii img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 @media(min-width:901px){.sv-acc .sv-ii{width:min(720px,calc(100% - 82px));margin-left:64px}}
 @media(max-width:900px){.sv-acc .sv-ii{width:calc(100% - 20px);margin:0 10px 20px}}
+
+/* v138 F&B: 식사 비용·메뉴 구성·서비스 설명과 사진 */
+.sv-acc ul.sv-1c{grid-template-columns:1fr}
+.sv-acc li b{font-weight:800}
+.sv-imn{margin:14px 4px 0;font-size:15px;line-height:1.6;color:#6b6257}
+.sv-mn{margin:16px 0 22px}
+.sv-acc .sv-ii img{height:auto}
