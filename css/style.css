@@ -2669,3 +2669,15 @@ a.nw-c{text-decoration:none}
 .nwd-im.nwd-wd{--w:min(96vw,1720px);width:var(--w);max-width:none;margin-left:calc(50% - var(--w) / 2);margin-right:0;pointer-events:none;cursor:default;border-width:1px;border-radius:14px}
 .nwd-im.nwd-wd span{display:none}
 }
+
+/* v102 메뉴 화면 제목 위 브랜드 표기 */
+.mn-br{margin:0 0 12px;text-align:center;font-family:var(--lat),inherit;font-size:19px;font-weight:700;letter-spacing:.26em;color:#7a5a22;white-space:nowrap}
+.mn-br::after{content:"";display:block;width:44px;height:2px;background:#b89a5e;margin:12px auto 0}
+@media(max-width:600px){.mn-br{font-size:15px;letter-spacing:.2em;margin-bottom:10px}.mn-br::after{margin-top:9px}}
+@media(max-width:600px){.mn-br{margin-bottom:6px}.mn-br::after{margin-top:6px}.mn-br~.mn-s{margin:4px 0 12px}#menu .mn-br~.mn-g .mn-c{min-height:128px;padding:8px 8px 6px;gap:4px}.mn-br~.mn-g{gap:8px}}
+
+/* v102 VL 로고 아래 브랜드 표기 */
+.hd-logo .hl-b{display:block;font-family:var(--lat);font-weight:700;font-size:7.5px;letter-spacing:.14em;padding-left:.14em;margin-top:5px;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.85);text-align:center;line-height:1.35}
+.hd-logo .hl-b i{font-style:normal}
+body.svc-on .hd.solid:not(.ondk) .hd-logo .hl-b,.hd.solid:not(.ondk) .hd-logo .hl-b{text-shadow:none}
+@media(max-width:900px){.hd-logo .hl-b{font-size:6.5px;letter-spacing:.1em;margin-top:4px}.hd-logo .hl-b i{display:block}}
