@@ -2831,3 +2831,4 @@ body.sec-on #tour{display:none!important}
 .tv-b.on .tv-p,.tv-b.on img{display:none}
 .tv-s{margin-top:14px;min-height:52px;padding:0 24px;font:inherit;font-size:18px;font-weight:800;color:#1a1714;background:#f1e2c0;border:0;border-radius:999px;cursor:pointer}
 @media(min-width:901px){.tv-w{padding:96px 24px 40px}.tv-t{font-size:34px;margin-bottom:20px}.tv-b{max-width:min(980px,calc((100vh - var(--bb) - 260px)*16/9));margin:0 auto}}
+.pr-nx{margin-top:20px;margin-bottom:0;border-radius:14px}.pr-nx+.pr-a{margin-top:12px}
