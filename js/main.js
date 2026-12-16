@@ -52,7 +52,7 @@ window.VLG=(function(){
     hd.classList.toggle('solid',y>lim);hdDark();body.classList.toggle('past',y>h*.6);
     if(!touchDev)par()}
   // 휴대폰: 메뉴 바 배경이 투명하므로 아래 화면이 어두우면 글씨를 밝게
-  var dkSecs=$$('.hero,.sec.dark,.band,.cta,.ft,.sv-hero,.vr-full,.lf-fr,.lf-mi'),mqM=window.matchMedia('(max-width:900px)');
+  var dkSecs=$$('.hero,.sec.dark,.band,.cta,.ft,.sv-hero,.vr-full,.lf-fr,.lf-mi,#tour'),mqM=window.matchMedia('(max-width:900px)');
   function hdDark(){var p=hd.offsetHeight/2,dk=false;
     for(var i=0;i<dkSecs.length;i++){var r=dkSecs[i].getBoundingClientRect();if(r.top<=p&&r.bottom>p){dk=true;break}}hd.classList.toggle('ondk',dk)}
   // 스크롤 이벤트마다 계산하지 않고 화면 1프레임에 한 번만 → 끊김 방지
@@ -1025,4 +1025,15 @@ window.VLG=(function(){
   ov.querySelector('.sx-f').addEventListener('submit',function(e){e.preventDefault();find();try{q.blur()}catch(_){}});
   var tm;q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(find,180)});
   document.addEventListener('keydown',function(e){if(on&&e.key==='Escape')close()});
+})();
+/* v111 둘러보기 영상: 화면에 들어오면 소리 없이 자동 재생, 벗어나면 멈춤 */
+(function(){var box=document.querySelector('#tour .tv-b'),snd=document.querySelector('#tour .tv-s');if(!box)return;var id=box.getAttribute('data-yt'),fr=null,muted=true;
+  function cmd(f,a){if(fr&&fr.contentWindow)try{fr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*')}catch(_){}}
+  function load(){if(fr)return;fr=document.createElement('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&enablejsapi=1';
+    fr.title='VL르웨스트 둘러보기 영상';fr.allow='autoplay; encrypted-media; picture-in-picture';fr.setAttribute('allowfullscreen','');box.appendChild(fr);box.classList.add('on');if(snd)snd.hidden=false}
+  box.querySelector('.tv-p').addEventListener('click',load);
+  if(snd)snd.addEventListener('click',function(){muted=!muted;cmd(muted?'mute':'unMute');if(!muted)cmd('playVideo');snd.textContent=muted?'🔊 소리 켜기':'🔇 소리 끄기'});
+  if(!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(es){es.forEach(function(e){if(document.body.classList.contains('sec-on'))return;
+    if(e.isIntersecting&&e.intersectionRatio>=.6){if(!fr)load();else cmd('playVideo')}else if(fr)cmd('pauseVideo')})},{threshold:[0,.6]}).observe(box);
 })();

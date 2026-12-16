@@ -2817,3 +2817,17 @@ body:not(.sec-on) #menu{flex-direction:column;align-items:stretch}
   #menu .mn-s{margin-bottom:16px}#menu .mn-g{gap:14px}#menu .mn-g .mn-c{min-height:0;padding-top:14px;padding-bottom:12px}}
 @media(max-width:900px) and (max-height:760px){#menu .nw-ph{flex-basis:84px;min-height:84px}#menu .nw-ph::before{height:70px}#menu .mn-w{padding-bottom:8px!important}}
 @media(min-width:901px) and (max-height:940px){#menu .nw-ph{flex-basis:150px;min-height:150px}#menu .mn-w{padding-bottom:14px!important}}
+
+/* v111 둘러보기 영상: 소식과 사진첩 사이의 작은 쪽 */
+#tour{background:#1a1714;color:#fff;padding:0!important;scroll-margin-top:0}
+html.snap #tour{scroll-snap-align:start}
+body.sec-on #tour{display:none!important}
+.tv-w{max-width:980px;margin:0 auto;padding:78px 14px 26px;text-align:center}
+.tv-t{margin:0 0 14px;font-family:var(--sans);font-size:26px;font-weight:800;letter-spacing:-.02em;color:#f1e2c0}
+.tv-b{position:relative;aspect-ratio:16/9;border:3px solid #b08a4a;border-radius:18px;overflow:hidden;background:#000}
+.tv-b img,.tv-b iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.tv-p{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;border-radius:50%;background:rgba(26,23,20,.78);color:#f1e2c0;cursor:pointer;box-shadow:0 0 0 3px #e2bf78}
+.tv-p svg{width:40px;height:40px;margin-left:4px}
+.tv-b.on .tv-p,.tv-b.on img{display:none}
+.tv-s{margin-top:14px;min-height:52px;padding:0 24px;font:inherit;font-size:18px;font-weight:800;color:#1a1714;background:#f1e2c0;border:0;border-radius:999px;cursor:pointer}
+@media(min-width:901px){.tv-w{padding:96px 24px 40px}.tv-t{font-size:34px;margin-bottom:20px}.tv-b{max-width:min(980px,calc((100vh - var(--bb) - 260px)*16/9));margin:0 auto}}
