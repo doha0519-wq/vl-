@@ -2851,3 +2851,8 @@ body.sec-on #tour{display:none!important}
 .tv-b.on.pz img{display:block;z-index:1}
 .tv-b.on.pz::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.35)}
 .tv-b{overflow:hidden;overflow:clip}
+
+/* v126 누르는 칸: 테두리 선은 약하게, 대신 그림자로 떠 보이게 */
+.mn-c,#menu .mn-c,.nw-c,.ty-card{border:1.5px solid rgba(176,138,74,.5);box-shadow:0 10px 26px rgba(60,44,20,.16),0 2px 6px rgba(60,44,20,.10)}
+.mn-c:hover,.nw-c:hover,.ty-card:hover{border-color:#b08a4a;box-shadow:0 14px 32px rgba(60,44,20,.22),0 2px 6px rgba(60,44,20,.12)}
+.mn-c:active,.nw-c:active,.ty-card:active,.mn-c.is-tap,.nw-c.is-tap,.ty-card.is-tap{border-color:#e2bf78;box-shadow:0 0 0 4px rgba(226,191,120,.45)}
