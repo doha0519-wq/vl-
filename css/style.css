@@ -2655,3 +2655,17 @@ a.nw-c{text-decoration:none}
 .lb.tall .x{top:12px;right:12px;width:52px;height:52px}
 .lb.tall .pv,.lb.tall .nx{bottom:12px;width:56px;height:56px}
 .lb img[src*="-tall"]{filter:none}
+
+/* v101 식단표·프로그램표: 휴대폰에서는 넘기는 화면 대신 한 장으로 길게 */
+.nwd-long{display:none}
+@media(max-width:900px){
+.nwd-long{display:block;width:100vw;margin:0 0 22px calc(50% - 50vw)}
+.nwd-long img{display:block;width:100%;height:auto}
+.nwd-long+.nwd-im{display:none}
+}
+@media(min-width:901px){.nwd-im.nwd-wd{max-width:1280px}.nwd-im.nwd-wd+.nwd-im.nwd-wd,.nwd-im.nwd-wd{margin-bottom:22px}}
+/* v101 PC: 식단표·프로그램표는 누르지 않아도 가로표가 화면 폭에 맞춰 크게 */
+@media(min-width:901px){
+.nwd-im.nwd-wd{--w:min(96vw,1720px);width:var(--w);max-width:none;margin-left:calc(50% - var(--w) / 2);margin-right:0;pointer-events:none;cursor:default;border-width:1px;border-radius:14px}
+.nwd-im.nwd-wd span{display:none}
+}
