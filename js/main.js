@@ -882,7 +882,7 @@ window.VLG=(function(){
   var bt=document.createElement('button');bt.type='button';bt.className='lb-vr';bt.innerHTML='<span>VR보기</span>';bt.setAttribute('aria-label','360도 VR로 집 안 둘러보기');
   tg.appendChild(bt);lb.appendChild(tg);
   var ov=document.createElement('div');ov.className='vrv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','VR 사이버모델하우스');
-  ov.innerHTML='<div class="vrv-h"><b></b><span>화면을 끌어서 둘러보세요 · 화살표나 평면도를 누르면 방 이동</span><button type="button" class="vrv-x" aria-label="VR 닫기">닫기 ×</button></div><div class="vrv-b"></div><p class="vrv-s">자료: VL르웨스트 공식 사이버모델하우스(롯데건설) · CG가 포함되어 실제와 다를 수 있습니다</p>';
+  ov.innerHTML='<div class="vrv-h"><b></b><span>화면을 끌어서 둘러보세요 · 화살표나 평면도를 누르면 방 이동</span><button type="button" class="vrv-x" aria-label="VR 닫기">닫기 ×</button></div><div class="vrv-b"></div><p class="vrv-s">CG가 포함되어 실제와 다를 수 있습니다</p>';
   document.body.appendChild(ov);
   var box=ov.querySelector('.vrv-b'),ttl=ov.querySelector('.vrv-h b'),cur=null;
   function plan(){return /plan-\d+/.test(im.getAttribute('src')||'')}
