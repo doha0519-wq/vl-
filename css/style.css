@@ -2921,3 +2921,6 @@ div.pg-map{display:block;width:100%}
 .sb-im img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .sb-n{margin:10px 0 0}
 @media(min-width:901px){.sb-g{grid-template-columns:repeat(5,1fr)}}
+
+/* v142 — 휴대폰은 세로 식단표 그림 안에 샐러드바가 들어 있어 아래 칸은 PC에서만 */
+@media(max-width:900px){#n-menu .sb-pc{display:none}}
