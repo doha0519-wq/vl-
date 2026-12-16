@@ -2859,3 +2859,6 @@ body.sec-on #tour{display:none!important}
 
 /* v128 체험 숙박: 동반인 표를 첫 표 바로 아래에 이어 붙임 */
 .nwd-cont{margin-top:10px}
+
+/* v130 메뉴 번호 삭제: 위쪽 MENU 목록의 01~11 번호도 숨김 */
+.nav ol li a::before{content:none!important;display:none!important}
