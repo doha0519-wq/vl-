@@ -917,7 +917,7 @@ window.VLG=(function(){
 })();
 
 /* v94 메뉴판·아래 고정 바·타입별 한 장 화면. 뒤로 가기: 계산기 → 타입 화면 → 세대 목록 → 메뉴판 → 첫 화면 */
-(function(){var MAP={hm5:'p-res',hm6:'p-com',hm13:'service',hm14:'p-loc',hm1:'n-menu',hm2:'n-prog',hm3:'n-stay',hm4:'n-meal'},LY={pgsub:{on:false,ret:'menu'},pgtype:{on:false,ret:'p-res'},pgcalc:{on:false,ret:''}},before='';
+(function(){var MAP={hm5:'p-res',hm6:'p-com',hm13:'service',hm14:'p-loc',hm1:'n-menu',hm2:'n-prog',hm3:'n-stay',hm4:'n-meal'},LY={pgsub:{on:false,ret:'menu'},pgtype:{on:false,ret:'p-res'},pgsvc:{on:false,ret:'service'},pgcalc:{on:false,ret:''}},before='';
   var VR='https://vr.lottecastle.co.kr/2023/230302_magok/',VM={'51':'type1','79':'type2','97':'type3'};
   function shown(id){var s=document.getElementById(id);return !!(s&&s.classList.contains('show'))}
   function cur(){var s=document.querySelector('main>section.svc.show');return s?s.id:''}
@@ -961,6 +961,9 @@ window.VLG=(function(){
     var sec=s.closest('main>section');if(!sec||sec.classList.contains('hero'))return;
     // 새로 만든 단추는 주소 기록을 남기지 않고 화면만 바꿈 (뒤로 가기 순서가 꼬이지 않게)
     if(a.closest('.mn-c,.nw-c,.bb,.ty-card,.pg-next,.tyd-bk,.tyd-sw,.hc-b')){e.preventDefault();top0()}
+    var isS=/^svc-/.test(sec.id);
+    if(isS&&before==='service')push('pgsvc','service');
+    else if(!isS&&sec.id==='service'&&LY.pgsvc.on&&/^svc-/.test(before)){LY.pgsvc.on=false;if(window.VLG)VLG.release()}
     if(a.closest('.bb'))Array.prototype.forEach.call(document.querySelectorAll('main>section.show:not(.hero)'),function(x){if(x!==sec)x.classList.remove('show')});
     var isT=/^t-/.test(sec.id);
     if(isT&&before==='p-res')push('pgtype','p-res');
