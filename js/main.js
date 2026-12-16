@@ -915,33 +915,56 @@ window.VLG=(function(){
   sync();
 })();
 
-/* v93 메뉴판·아래 고정 바: 첫 화면 → 메뉴판(#menu) → 하위 화면. 뒤로 가기는 하위 화면 → 메뉴판 → 첫 화면 순서 */
-(function(){var MAP={hm5:'p-res',hm6:'p-com',hm13:'service',hm14:'p-loc'},sub=false,wasMenu=false;
+/* v94 메뉴판·아래 고정 바·타입별 한 장 화면. 뒤로 가기: 계산기 → 타입 화면 → 세대 목록 → 메뉴판 → 첫 화면 */
+(function(){var MAP={hm5:'p-res',hm6:'p-com',hm13:'service',hm14:'p-loc'},LY={pgsub:{on:false,ret:'menu'},pgtype:{on:false,ret:'p-res'},pgcalc:{on:false,ret:''}},before='';
+  var VR='https://vr.lottecastle.co.kr/2023/230302_magok/',VM={'51':'type1','79':'type2','97':'type3'};
   function shown(id){var s=document.getElementById(id);return !!(s&&s.classList.contains('show'))}
-  function go(id){var a=document.createElement('a');a.href='#'+id;a.style.display='none';a.addEventListener('click',function(e){e.preventDefault()});document.body.appendChild(a);a.click();document.body.removeChild(a);
-    window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},80)}
-  // 하위 화면에서 뒤로 가면 메뉴판을 다시 보여 줌
-  function toMenu(){var m=document.getElementById('menu');if(!m)return;if(window.__cvReset)try{window.__cvReset()}catch(_){}
-    Array.prototype.forEach.call(document.querySelectorAll('main>section.show:not(.hero)'),function(x){if(x!==m)x.classList.remove('show')});
-    m.classList.add('show');window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},60)}
-  if(window.VLG)VLG.reg('pgsub',function(){return sub},function(){sub=false;toMenu()});
-  function goHome(cb,n){n=n||0;if(window.VLG&&VLG.depth()>0&&n<10){history.back();setTimeout(function(){goHome(cb,n+1)},220);return}
-    window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},120);if(cb)cb()}
-  window.addEventListener('click',function(){wasMenu=shown('menu')},true);
+  function cur(){var s=document.querySelector('main>section.svc.show');return s?s.id:''}
+  function top0(){window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},80)}
+  function go(id){var a=document.createElement('a');a.href='#'+id;a.style.display='none';a.addEventListener('click',function(e){e.preventDefault()});document.body.appendChild(a);a.click();document.body.removeChild(a);top0()}
+  // 한 단계 뒤로: 돌아갈 화면만 다시 보여 줌
+  function back(id){var m=document.getElementById(id);if(!m)return;var c=document.getElementById('calc'),x=document.getElementById('onlyX');if(c&&c.classList.contains('only')&&x)x.click();
+    if(window.__cvReset)try{window.__cvReset()}catch(_){}
+    Array.prototype.forEach.call(document.querySelectorAll('main>section.show:not(.hero)'),function(s){if(s!==m)s.classList.remove('show')});m.classList.add('show');top0()}
+  Object.keys(LY).forEach(function(k){if(window.VLG)VLG.reg(k,function(){return LY[k].on},function(){LY[k].on=false;back(LY[k].ret)})});
+  function push(k,ret){if(!window.VLG||LY[k].on)return;if(ret)LY[k].ret=ret;LY[k].on=true;VLG.open(k)}
+  function clear(){var any=false;Object.keys(LY).forEach(function(k){if(LY[k].on){LY[k].on=false;any=true}});if(any&&window.VLG)VLG.release()}
+  function goHome(cb,n){n=n||0;if(window.VLG&&VLG.depth()>0&&n<12){history.back();setTimeout(function(){goHome(cb,n+1)},220);return}top0();if(cb)cb()}
+  function vr(k){if(!VM[k])return;var u=VR+'?direct='+VM[k]+'-entrance',ov=document.querySelector('.vrv'),small=false;
+    try{small=window.innerWidth<=900||window.matchMedia('(hover:none),(pointer:coarse)').matches}catch(_){small=window.innerWidth<=900}
+    if(small||!ov){window.open(u,'_blank','noopener');return}
+    ov.querySelector('.vrv-h b').textContent=k+'타입 VR 모델하우스';
+    ov.querySelector('.vrv-b').innerHTML='<iframe src="'+u+'" title="VL르웨스트 '+k+'타입 VR 모델하우스" allow="fullscreen; gyroscope; accelerometer; xr-spatial-tracking" allowfullscreen></iframe>';
+    ov.classList.add('on');if(window.VLG)VLG.open('vr')}
+  // 계산기가 없는 타입은 계산 단추를 전화 안내로 바꿈
+  Array.prototype.forEach.call(document.querySelectorAll('[data-calc]'),function(b){var ok=(window.VL_TYPES||[]).some(function(x){return x.t===b.getAttribute('data-calc')});
+    if(!ok){var a=document.createElement('a');a.className='pg-big';a.href=(document.querySelector('.bb a[data-bb="tel"]')||{}).href||'#visit';a.textContent='이 타입 생활비는 전화로 안내해 드립니다 ›';b.parentNode.replaceChild(a,b)}});
+  window.addEventListener('click',function(){before=cur()},true);
   document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
     var r=t.closest('.hm-row[aria-controls]');
     if(r){var id=MAP[r.getAttribute('aria-controls')];if(id&&document.getElementById(id)){e.preventDefault();e.stopImmediatePropagation();go(id)}return}
     if(t.closest('[data-bb="home"]')){e.preventDefault();goHome();return}
     var nb=t.closest('[data-mnw]');
     if(nb){var k=nb.getAttribute('data-mnw');goHome(function(){setTimeout(function(){var rw=document.querySelector('.hm-row[aria-controls="'+k+'"]');if(rw&&rw.getAttribute('aria-expanded')!=='true')rw.click()},380)});return}
+    var j=t.closest('[data-jump]');if(j){var el=document.getElementById(j.getAttribute('data-jump'));if(el)try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){el.scrollIntoView()}return}
+    var v=t.closest('[data-vr]');if(v){vr(v.getAttribute('data-vr'));return}
+    var cb=t.closest('[data-calc]');
+    if(cb){var c=document.getElementById('calc');if(!c||!window.__calcOnly)return;var ret=cb.getAttribute('data-ret');
+      Array.prototype.forEach.call(document.querySelectorAll('main>section.show:not(.hero)'),function(s){s.classList.remove('show')});c.classList.add('show');window.__calcOnly(cb.getAttribute('data-calc'));push('pgcalc',ret);top0();return}
     var a=t.closest('a[href^="#"]');if(!a)return;var s=document.getElementById(a.getAttribute('href').slice(1));if(!s)return;
     var sec=s.closest('main>section');if(!sec||sec.classList.contains('hero'))return;
-    if(sec.id==='menu'){window.scrollTo(0,0);if(sub){sub=false;if(window.VLG)VLG.release()}}
-    else if(wasMenu&&!sub&&window.VLG){sub=true;VLG.open('pgsub')}},true);
+    // 새로 만든 단추는 주소 기록을 남기지 않고 화면만 바꿈 (뒤로 가기 순서가 꼬이지 않게)
+    if(a.closest('.mn-c,.bb,.ty-card,.pg-next,.tyd-bk,.tyd-sw,.hc-b')){e.preventDefault();top0()}
+    if(a.closest('.bb'))Array.prototype.forEach.call(document.querySelectorAll('main>section.show:not(.hero)'),function(x){if(x!==sec)x.classList.remove('show')});
+    if(sec.id==='menu'){clear();return}
+    if(before==='menu')push('pgsub','menu');
+    var isT=/^t-/.test(sec.id);
+    if(isT&&before==='p-res')push('pgtype','p-res');
+    else if(!isT&&sec.id==='p-res'&&LY.pgtype.on&&/^t-/.test(before)){LY.pgtype.on=false;if(LY.pgcalc.on)LY.pgcalc.on=false;if(window.VLG)VLG.release()}},true);
   var bb=document.getElementById('bb');
   function sync(){var on=document.body.classList.contains('sec-on'),m=on&&shown('menu');document.body.classList.toggle('pg-menu',m);
-    if(!on&&sub)sub=false;if(!bb)return;
-    var cur=m?'menu':(!on?'home':(shown('visit')&&document.querySelectorAll('main>section.show:not(.hero)').length===1?'visit':''));
-    Array.prototype.forEach.call(bb.querySelectorAll('a'),function(x){var v=x.getAttribute('data-bb')===cur;x.classList.toggle('on',v);if(v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
+    if(!on)Object.keys(LY).forEach(function(k){LY[k].on=false});if(!bb)return;
+    var c=m?'menu':(!on?'home':(shown('visit')&&document.querySelectorAll('main>section.show:not(.hero)').length===1?'visit':''));
+    Array.prototype.forEach.call(bb.querySelectorAll('a'),function(x){var v=x.getAttribute('data-bb')===c;x.classList.toggle('on',v);if(v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})}
   try{var mo=new MutationObserver(sync);mo.observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['class']});mo.observe(document.body,{attributes:true,attributeFilter:['class']})}catch(_){}
   sync()})();

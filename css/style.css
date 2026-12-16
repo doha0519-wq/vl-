@@ -2506,7 +2506,7 @@ body:not(.sec-on) #top{height:calc(100vh - var(--bb) - env(safe-area-inset-botto
 .figbar.fb-tk span::before{font-size:12px;vertical-align:5px;margin-right:20px}
 @media (max-width:900px){#top .figbar{height:52px}.figbar.fb-tk .fb-in{font-size:20px;gap:48px;padding-left:48px}.figbar.fb-tk span::before{font-size:10px;vertical-align:4px;margin-right:14px}}
 @media (prefers-reduced-motion:reduce){.figbar.fb-tk .fb-in{animation:none!important}}
-.hcard{position:absolute;z-index:5;left:max(40px,calc((100vw - 1440px)/2 + 40px));bottom:104px;width:min(460px,calc(100vw - 32px));padding:34px 34px 32px;border-radius:24px;background:#fbf8f2;color:#1a1714;box-shadow:0 18px 50px rgba(0,0,0,.4);opacity:0;transform:translateY(14px);transition:opacity .7s .5s,transform .7s .5s}
+.hcard{position:absolute;z-index:5;left:max(40px,calc((100vw - 1440px)/2 + 40px));bottom:104px;width:min(460px,calc(100vw - 32px));padding:34px 34px 32px;border-radius:24px;background:rgba(251,248,242,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#1a1714;box-shadow:0 18px 50px rgba(0,0,0,.28);opacity:0;transform:translateY(14px);transition:opacity .7s .5s,transform .7s .5s}
 body.ready .hcard{opacity:1;transform:none}
 body.nw-on .hcard{display:none}
 .hcard h1{margin:0!important;font-family:inherit!important;font-size:44px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:-.02em!important;color:#1a1714!important;text-shadow:none!important}
@@ -2562,3 +2562,31 @@ body.nw-on .hcard{display:none}
 @media (max-width:380px){.ty-card{grid-template-columns:37% 1fr}.ty-i{padding:12px 10px}.ty-n{font-size:27px}}
 
 @media (max-width:900px){body.nw-on #top .figbar{display:none}}
+
+/* v94 타입별 한 장 화면(평면도 · 생활비 계산 · 실제 내부 보기) */
+a.ty-card{text-decoration:none}
+.sec.svc.tyd .sv-wrap.tyd-w{padding-top:128px}
+.tyd-bk{display:inline-flex;align-items:center;min-height:56px;padding:8px 22px;border:2px solid #1a1714;border-radius:999px;background:#fff;color:#1a1714;font-size:20px;font-weight:800;text-decoration:none}
+.tyd-t{margin:22px 0 18px;font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:#1a1714}
+.tyd-t small{display:block;margin-top:8px;font-size:20px;font-weight:600;letter-spacing:0;color:#4a433b;word-break:keep-all}
+.tyd-j{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tyd-j button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;padding:8px 6px;border:0;border-radius:999px;background:#eadbb9;color:#1a1714;font-family:inherit;font-size:20px;font-weight:800;line-height:1.2;cursor:pointer;word-break:keep-all}
+.tyd-j button b{flex:none;width:30px;height:30px;border-radius:50%;background:#7a5a2a;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center}
+.tyd-j button:hover{background:#dfcda3}
+.tyd .pg-h{scroll-margin-top:96px}
+.tyd-pl{display:block;width:100%;max-width:720px;margin:0 auto;padding:0;border:2px solid #d9ccb6;border-radius:20px;overflow:hidden;background:#fff;cursor:zoom-in}
+.tyd-pl img{display:block;width:100%;height:auto}
+.tyd-c{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 16px}
+.tyd-c div{padding:16px 14px;border:2px solid #d9ccb6;border-radius:20px;background:#fff;text-align:center}
+.tyd-c dt{font-size:17px;font-weight:600;color:#4a433b}
+.tyd-c dd{margin:6px 0 0;font-size:26px;font-weight:800;color:#1a1714;word-break:keep-all}
+.tyd-c dd.g{color:#7a5a2a}
+.tyd .pg-big{width:100%;border-radius:999px;font-family:inherit;cursor:pointer;color:#e6d5b3}
+.tyd-n{margin:14px 0 16px;font-size:17px;line-height:1.6;color:#4a433b;word-break:keep-all}
+.tyd-sw{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.tyd-sw a{display:flex;align-items:center;justify-content:center;min-height:60px;border:2px solid #d9ccb6;border-radius:999px;background:#fff;color:#1a1714;font-size:21px;font-weight:800;text-decoration:none}
+.tyd-sw a[aria-current]{background:#1a1714;border-color:#1a1714;color:#e6d5b3}
+.tyd :is(.tyd-bk,.tyd-j button,.tyd-pl,.tyd-sw a):focus-visible{outline:4px solid #7a5a2a;outline-offset:3px}
+@media (max-width:900px){.sec.svc.tyd .sv-wrap.tyd-w{padding-top:104px}.tyd-t{font-size:38px}.tyd-t small{font-size:18px}.tyd-j{gap:6px}.tyd-j button{flex-direction:column;gap:4px;min-height:84px;font-size:18px;border-radius:20px}
+  .tyd-c{grid-template-columns:1fr}.tyd-c div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;text-align:left}.tyd-c dd{margin:0;font-size:23px}
+  .tyd-sw{grid-template-columns:repeat(3,1fr)}}
