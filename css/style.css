@@ -2884,3 +2884,9 @@ body.sec-on #tour{display:none!important}
 .vli{display:inline-block;height:.74em;width:auto;vertical-align:baseline;fill:currentColor;stroke:currentColor;stroke-width:.5;overflow:visible;margin:0 .05em 0 .02em}
 .vli path{vector-effect:non-scaling-stroke}
 .vlt{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* v137 생활서비스 세부 목록 아래 해당 사진 */
+.sv-acc .sv-ii{display:block;width:calc(100% - 36px);margin:0 18px 22px;padding:0;border:0;border-radius:16px;overflow:hidden;background:#eee;cursor:zoom-in}
+.sv-acc .sv-ii img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(min-width:901px){.sv-acc .sv-ii{width:min(720px,calc(100% - 82px));margin-left:64px}}
+@media(max-width:900px){.sv-acc .sv-ii{width:calc(100% - 20px);margin:0 10px 20px}}
