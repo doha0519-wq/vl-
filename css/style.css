@@ -1652,13 +1652,13 @@ body.sec-on .sec-back{display:inline-flex}
 .sv-ttl em{font-style:normal;color:var(--ch2);font-size:.78em}
 .sv-d{margin:0 0 30px;font-size:19px;line-height:1.85;color:rgba(251,248,242,.92);word-break:keep-all}
 .sv-h3{margin:34px 0 14px;font-family:var(--ser);font-weight:400;font-size:25px;color:#fff;padding-left:14px;border-left:3px solid var(--ch)}
-.sv-acc details{border-top:1px solid rgba(214,178,120,.4)}
-.sv-acc details:last-child{border-bottom:1px solid rgba(214,178,120,.4)}
-.sv-acc summary{display:flex;align-items:center;gap:16px;padding:20px 6px;font-size:23px;font-weight:700;color:#fff;cursor:pointer;list-style:none}
-.sv-acc summary::-webkit-details-marker{display:none}
-.sv-acc summary b{font-family:var(--lat);font-weight:400;font-size:20px;color:var(--ch2);min-width:30px}
-.sv-acc summary i{margin-left:auto;width:12px;height:12px;border-right:2px solid var(--ch2);border-bottom:2px solid var(--ch2);transform:rotate(45deg);transition:transform .3s;flex:none;margin-right:8px}
-.sv-acc details[open] summary i{transform:rotate(-135deg)}
+.sv-acc .sv-it{border-top:1px solid rgba(214,178,120,.4)}
+.sv-acc .sv-it:last-child{border-bottom:1px solid rgba(214,178,120,.4)}
+.sv-acc .sv-ih{display:flex;align-items:center;gap:16px;padding:20px 6px;font-size:23px;font-weight:700;color:#fff;cursor:pointer;list-style:none}
+.sv-acc .sv-ih::-webkit-details-marker{display:none}
+.sv-acc .sv-ih b{font-family:var(--lat);font-weight:400;font-size:20px;color:var(--ch2);min-width:30px}
+.sv-acc .sv-ih i{margin-left:auto;width:12px;height:12px;border-right:2px solid var(--ch2);border-bottom:2px solid var(--ch2);transform:rotate(45deg);transition:transform .3s;flex:none;margin-right:8px}
+.sv-acc .sv-ih i.x{transform:rotate(-135deg)}
 .sv-acc ul{list-style:none;margin:0;padding:0 6px 22px 52px;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
 .sv-acc li{position:relative;padding-left:18px;font-size:19px;line-height:1.6;color:rgba(251,248,242,.92)}
 .sv-acc li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;background:var(--ch);transform:rotate(45deg)}
@@ -1699,7 +1699,7 @@ body.sec-on .sec-back{display:inline-flex}
 .sv-chips a:hover,.sv-chips a:focus-visible{background:rgba(255,255,255,.55);color:#1a1714;border-color:#fff}
 @media(max-width:900px){.sec.svc{padding:84px 0 150px}.sv-wrap{padding:0 16px}.sv-tabs a{padding:10px 16px;font-size:16px}
   .sv-ar{width:42px;height:42px;font-size:24px}.sv-ar.pv{left:6px}.sv-ar.nx{right:6px}.sv-ct{font-size:13px;right:8px;bottom:8px}
-  .sv-d{font-size:18px}.sv-acc summary{font-size:21px;padding:18px 2px}.sv-acc ul{grid-template-columns:1fr;padding:0 2px 20px 46px}
+  .sv-d{font-size:18px}.sv-acc .sv-ih{font-size:21px;padding:18px 2px}.sv-acc ul{grid-template-columns:1fr;padding:0 2px 20px 46px}
   .sv-th{grid-template-columns:1fr 1fr}.sv-cards{grid-template-columns:1fr}.sv-card img{aspect-ratio:16/8}
   .sv-btns{grid-template-columns:1fr}.sv-t{font-size:16px}.sv-t th,.sv-t td{padding:12px 6px}.sv-t tbody th{width:38%}.sv-t small{font-size:13px}.sv-t td em{font-size:14px}
   .sv-dl{grid-template-columns:1fr;gap:2px 0}.sv-dl dd{margin-bottom:10px}.sv-note{flex-direction:column;align-items:stretch}.sv-chips a{font-size:15px;min-height:42px}}
@@ -1730,10 +1730,10 @@ body.sec-on .sec-back{display:inline-flex}
 .svc .sv-d{color:#332e27}
 .svc .sv-h3{color:var(--tx);border-left-color:var(--gd)}
 .svc .sv-acc{border-left:1px solid var(--ln);border-right:1px solid var(--ln);background:#fff}
-.svc .sv-acc details,.svc .sv-acc details:last-child{border-color:var(--ln)}
-.svc .sv-acc summary{color:var(--tx);padding-left:18px;padding-right:14px}
-.svc .sv-acc summary b{color:var(--gd)}
-.svc .sv-acc summary i{border-color:var(--gd)}
+.svc .sv-acc .sv-it,.svc .sv-acc .sv-it:last-child{border-color:var(--ln)}
+.svc .sv-acc .sv-ih{color:var(--tx);padding-left:18px;padding-right:14px}
+.svc .sv-acc .sv-ih b{color:var(--gd)}
+.svc .sv-acc .sv-ih i{border-color:var(--gd)}
 .svc .sv-acc ul{padding-left:64px;padding-right:18px}
 .svc .sv-acc li{color:#332e27}
 .svc .sv-acc li::before{background:var(--gd)}
@@ -1769,7 +1769,7 @@ body.on-light .sec-back{background:#fff;color:#1c1a17;box-shadow:0 8px 22px rgba
 @media(max-width:900px){.sec.svc{padding:0 0 150px}.sv-hero{height:clamp(300px,84vw,58vh);min-height:0}
   .sv-ov{padding:0 16px 30px}.sv-hero .sv-ar{width:44px;height:44px}.sv-hero .sv-ar.pv{left:8px}.sv-hero .sv-ar.nx{right:8px}
   .sv-hero .sv-ct{bottom:6px;font-size:12px;padding:2px 10px}
-  .svc .sv-acc summary{padding-left:12px;padding-right:8px}.svc .sv-acc ul{padding-left:54px;padding-right:10px}}
+  .svc .sv-acc .sv-ih{padding-left:12px;padding-right:8px}.svc .sv-acc ul{padding-left:54px;padding-right:10px}}
 /* 서비스 세부 페이지가 열려 있는 동안: 밝은 본문 위 머리글은 밝은 띠, 휴대폰에서도 우측 버튼 표시 */
 body.svc-on .hd.solid:not(.ondk){background:rgba(251,249,244,.97)!important;box-shadow:0 1px 0 #d8cdb8!important}
 body.svc-on .hd.solid:not(.ondk) .menu-btn,body.svc-on .hd.solid:not(.ondk) .hd-tel{color:#1c1a17;text-shadow:none}
@@ -2681,3 +2681,6 @@ a.nw-c{text-decoration:none}
 .hd-logo .hl-b i{font-style:normal}
 body.svc-on .hd.solid:not(.ondk) .hd-logo .hl-b,.hd.solid:not(.ondk) .hd-logo .hl-b{text-shadow:none}
 @media(max-width:900px){.hd-logo .hl-b{font-size:6.5px;letter-spacing:.1em;margin-top:4px}.hd-logo .hl-b i{display:block}}
+
+/* v104 생활서비스 세부 목록: 접지 않고 모두 펼쳐 한 장으로 */
+.sv-acc .sv-ih{margin:0;cursor:default;font-family:inherit;line-height:1.35}
