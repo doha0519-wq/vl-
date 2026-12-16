@@ -2875,3 +2875,6 @@ body.sec-on #tour{display:none!important}
 .vl-m .vlm{stroke-width:2;margin:0 auto}
 .curtain b{letter-spacing:0;padding-left:0}
 .curtain b .vlm{height:1.7em;stroke-width:1.8;filter:none}
+
+/* v135 VL 로고: 윤곽선 안쪽도 같은 색으로 채움 */
+.vlm{fill:currentColor!important;stroke-width:.6!important}
