@@ -2962,3 +2962,7 @@ div.pg-map{display:block;width:100%}
 /* v147 — 방문 예약 질문 앞 번호 대신 기호 */
 .vr-q b.vr-ic{width:38px!important;height:38px!important;border-width:1.5px!important;vertical-align:middle!important;position:relative;top:-2px}
 .vr-q b.vr-ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+/* v148 — 오시는길 · 식단표 · 프로그램 · 식사 체험 소제목 번호 대신 기호 */
+.pg-h b.pg-ic{background:none;border:2px solid #b08a4a;color:#7a5a22;width:44px;height:44px}
+.pg-h b.pg-ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
