@@ -12,7 +12,7 @@ TYPES = [  # 타입, 실사용, 구조, 보증금(최저~최고), 1인, 2인, �
     ("51타입", "18.77평", "룸1 · 드레스룸1", "7억 5,800만", "7억 8,300만", "215만", "290만", "446실 · 가장 많은 타입", True),
     ("79타입", "28.61평", "룸2 · 욕실2", "11억 7,200만", "11억 9,900만", "315만", "390만", "", False),
     ("97타입", "33.38~35.26평", "룸2 · 알파룸1", "14억 5,100만", "14억 9,500만", "350만", "425만", "", False),
-    ("103타입", "36.70평", "룸2 · 알파룸1 · 드레스룸1", "15억 5,500만", "15억 7,200만", "360만", "435만", "", False),
+    ("103타입", "36.70평", "룸2 · 알파룸1 · 드레스룸1", "15억 5,000만", "15억 7,200만", "360만", "435만", "", False),
     ("149타입", "56.25평", "룸2 · 알파룸1 · 드레스룸1", "22억 5,300만", "22억 8,700만", "425만", "500만", "최대 평형", False),
 ]
 GALLERY = [  # 공용 시설 (파일, 설명)
@@ -113,6 +113,16 @@ def suite(i, row):
 
 
 suites = '\n'.join(suite(i, r) for i, r in enumerate(TYPES))
+def price_row(r):
+    t, sz, st, lo, hi, p1, p2 = r[:7]
+    n = t.replace('타입', '')
+    return (f'<tr data-pt="{n}"><th scope="row"><b>{n}<small>타입</small></b><span>실사용 {sz}</span></th>'
+            f'<td class="pr-c"><em>구성</em>{st}</td>'
+            f'<td class="pr-d"><em>보증금</em><span><i>최저</i>{lo}원</span><span class="hi"><i>최고</i>{hi}원</span></td>'
+            f'<td class="pr-m"><em>월 이용료</em><span><i>1인</i><b>{p1.replace("만", "")}</b>만원</span><span><i>2인</i><b>{p2.replace("만", "")}</b>만원</span></td></tr>')
+
+
+price_rows = '\n'.join(price_row(r) for r in TYPES)
 calc_data = [{"t": r[0].replace('타입', ''), "sz": r[1], "lo": man(r[3]), "hi": man(r[4]), "p1": man(r[5]), "p2": man(r[6])} for r in TYPES]
 tabs = ''.join(f'<button type="button" role="tab" id="tab{i}" aria-controls="pg{i}" aria-selected="{"true" if i == 0 else "false"}">{w}</button>' for i, (w, *_) in enumerate(PROGRAM))
 panels = ''.join(f'<div class="tabpanel" role="tabpanel" id="pg{i}" aria-labelledby="tab{i}"{"" if i == 0 else " hidden"}><p class="period">DECEMBER · {p}</p>'
@@ -130,7 +140,7 @@ org_ld = {"@context": "https://schema.org", "@type": "Organization", "name": "VL
 
 page = open('template.html', encoding='utf-8').read()
 for k, v in {'%%SUITES%%': suites, **{f'%%{k}%%': reel(*v) for k, v in SHORTS.items()}, '%%MOSAIC%%': mosaic, '%%STRIP%%': strip, '%%THUMBS%%': thumbs, '%%MORE%%': str(len(GALLERY) - 8),
-             '%%CALC%%': json.dumps(calc_data, ensure_ascii=False),
+             '%%CALC%%': json.dumps(calc_data, ensure_ascii=False), '%%PRICE%%': price_rows,
              '%%TABS%%': tabs, '%%PANELS%%': panels, '%%VIDS%%': vids, '%%MAINV%%': main_v[0], '%%MAINVT%%': E(main_v[1]), '%%NEAR%%': near, '%%FAQ%%': faq,
              '%%LD%%': '\n'.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (place_ld, org_ld, faq_ld)),
              '%%PHONE%%': PHONE, '%%APPLY%%': APPLY, '%%CHANNEL%%': CHANNEL, '%%URL%%': SITE_URL, '%%UPDATED%%': UPDATED}.items():

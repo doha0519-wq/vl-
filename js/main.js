@@ -184,7 +184,7 @@ window.VLG=(function(){
   function items(g){return $$('[data-full][data-g="'+g+'"]').filter(function(e){return !e.hidden})}
   var lbCb=$('.lb-calc');
   function lbCalc(cap){if(!lbCb)return;var m=/^(\d+)[A-Z]?타입 평면도/.exec(cap||''),ok=m&&(window.VL_TYPES||[]).some(function(x){return x.t===m[1]});
-    lbCb.hidden=!ok;if(ok){lbCb.dataset.t=m[1];lbCb.textContent='생활비 계산하기'}}
+    lbCb.hidden=!ok;if(ok){lbCb.dataset.t=m[1];lbCb.textContent='보증금 · 월 이용료 보기'}}
   if(lbCb)lbCb.addEventListener('click',function(e){e.stopPropagation();var tt=lbCb.dataset.t;if(window.__secOpen)window.__secOpen();shutLb();
     setTimeout(function(){var s=$('#calc');if(!s)return;if(window.__secIs&&!window.__secIs())return;s.classList.add('show');if(window.__calcOnly)window.__calcOnly(tt);
       window.scrollTo(0,s.getBoundingClientRect().top+window.scrollY)},450)});
@@ -977,4 +977,52 @@ window.VLG=(function(){
   document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest(S);if(!c)return;
     Array.prototype.forEach.call(document.querySelectorAll('.is-tap'),function(x){x.classList.remove('is-tap')});
     c.classList.add('is-tap');clearTimeout(t);t=setTimeout(function(){c.classList.remove('is-tap')},1500)},true);
+})();
+/* v108 가격표: 타입 쪽에서 넘어오면 그 타입 줄을 표시 */
+(function(){var sec=document.getElementById('calc');if(!sec||!sec.querySelector('.pr-t'))return;
+  window.__calcOnly=function(tt){var hit=null;Array.prototype.forEach.call(sec.querySelectorAll('tr[data-pt]'),function(r){var on=r.getAttribute('data-pt')===String(tt);r.classList.toggle('pick',on);if(on)hit=r});
+    if(hit)setTimeout(function(){if(!sec.classList.contains('show')||!hit.offsetParent)return;window.scrollTo(0,Math.max(0,hit.getBoundingClientRect().top+window.scrollY-Math.round(window.innerHeight*.3)))},400)};
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#calc"]');if(a)Array.prototype.forEach.call(sec.querySelectorAll('tr.pick'),function(r){r.classList.remove('pick')})},true);
+})();
+/* v108 검색: 아래 줄 돋보기 단추 → 검색창. 홈페이지 안의 글에서 찾아 해당 쪽으로 이동 */
+(function(){var ov=document.getElementById('sx'),btn=document.querySelector('.bb [data-bb="search"]');if(!ov||!btn)return;
+  var q=ov.querySelector('#sxq'),out=ov.querySelector('#sxr'),on=false,idx=null,last=null;
+  var P={calc:['보증금 · 월 이용료','가격 비용 금액 얼마 생활비 월세 관리비 이용료 의무식'],consult:['상담소개','상담 팀장 문의 연락'],'p-res':['세대구성','타입 평면도 평수 방 구조 세대'],
+    't-51':['51타입',''],'t-79a':['79A타입',''],'t-97a':['97A타입',''],'t-97b':['97B타입',''],'t-103':['103타입',''],'t-149':['149타입',''],
+    'p-com':['커뮤니티','시설 부대시설'],service:['생활서비스','서비스'],'svc-life':['생활 서비스','청소 하우스키핑 컨시어지 세탁'],'svc-health':['건강 관리','병원 간호 의료 건강 운동'],
+    'svc-culture':['문화 · 여가','취미 강좌 영화 프로그램'],'svc-fnb':['식사','식당 레스토랑 밥 식단 메뉴'],'svc-fit':['운동 · 사우나','헬스 수영 골프 사우나 피트니스'],
+    'p-loc':['오시는 길','위치 주소 지하철 버스 주차 길 지도 마곡'],'n-menu':['주간 식단표','식단 메뉴 차림표 밥 반찬 식사'],'n-prog':['12월 프로그램','프로그램 강좌 일정 수업 원데이'],
+    'n-stay':['체험 숙박','체험 숙박 하루 묵기'],'n-meal':['식사 체험','식사 체험 시식'],faq:['자주 묻는 질문','질문 궁금'],visit:['방문 예약','예약 방문 신청 상담 견학']};
+  function norm(t){return (t||'').replace(/\s+/g,' ').trim()}
+  function txt(el){var o=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null,false),n;while((n=w.nextNode())){var v=n.nodeValue.replace(/\s+/g,' ').trim();if(v)o.push(v)}return o.join(' ')}
+  function build(){idx=[];Object.keys(P).forEach(function(id){var s=document.getElementById(id);if(!s)return;var seen={};
+      idx.push({id:id,el:null,t:P[id][0],show:'',head:2});idx.push({id:id,el:null,t:P[id][1],show:'',head:1});
+      Array.prototype.forEach.call(s.querySelectorAll('h2,h3,h4,li,p,dt,dd,td,th,summary,figcaption,.ty-n,label'),function(el){
+        if(el.closest('.sx,script,style,[hidden],.pr-t'))return;if(el.querySelector('li,p,h3,h4,td,dd'))return;var t=txt(el);if(el.tagName==='H2'&&t.replace(/\s/g,'')===P[id][0].replace(/\s/g,''))return;if(t.length<2||t.length>160||seen[t])return;seen[t]=1;idx.push({id:id,el:el,t:t,show:t})})})}
+  function esc(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function mark(t,w){var lo=t.toLowerCase(),i=lo.indexOf(w);if(i<0)return esc(t);return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+w.length))+'</mark>'+esc(t.slice(i+w.length))}
+  function find(){var raw=norm(q.value),w=raw.toLowerCase().replace(/\s/g,'');out.innerHTML='';if(!w){return}
+    if(!idx)build();var g={},order=[];
+    idx.forEach(function(it){var hay=it.t.toLowerCase().replace(/\s/g,'');if(hay.indexOf(w)<0)return;if(!g[it.id]){g[it.id]={head:0,rows:[]};order.push(it.id)}
+      if(it.head)g[it.id].head=Math.max(g[it.id].head,it.head);else if(g[it.id].rows.length<3)g[it.id].rows.push(it)});
+    var pos={};order.forEach(function(id,i){pos[id]=i});order.sort(function(a,b){return (g[b].head-g[a].head)||(pos[a]-pos[b])});
+    if(!order.length){out.innerHTML='<p class="sx-no"><b>“'+esc(raw)+'”</b> 에 맞는 내용을 찾지 못했습니다.<br>다른 말로 찾아 보시거나 전화로 물어보세요.</p><a class="sx-tel" href="'+((document.querySelector('.bb a[data-bb="tel"]')||{}).href||'#')+'">전화로 물어보기</a>';return}
+    var h='<p class="sx-cnt"><b>'+order.length+'</b>곳에서 찾았습니다. 누르면 그 쪽으로 갑니다.</p>';
+    order.slice(0,12).forEach(function(id){var rows=g[id].rows;
+      h+='<button type="button" class="sx-it" data-id="'+id+'" data-n="-1"><b>'+mark(P[id][0],raw.toLowerCase())+'</b>'+(rows.length?'':'<span>이 쪽 보기</span>')+'<i aria-hidden="true">›</i></button>';
+      rows.forEach(function(r){h+='<button type="button" class="sx-it sub" data-id="'+id+'" data-n="'+idx.indexOf(r)+'"><span>'+mark(r.show,raw.toLowerCase())+'</span><i aria-hidden="true">›</i></button>'})});
+    out.innerHTML=h}
+  function hide(){on=false;ov.hidden=true;document.body.classList.remove('sx-on');btn.classList.remove('on');if(last&&last.focus)try{last.focus({preventScroll:true})}catch(_){}}
+  function close(){if(!on)return;if(window.VLG&&VLG.depth&&VLG.depth()>0)history.back();else hide()}
+  function open(){if(on)return;last=document.activeElement;on=true;ov.hidden=false;document.body.classList.add('sx-on');btn.classList.add('on');if(window.VLG)VLG.open('search');setTimeout(function(){try{q.focus()}catch(_){}} ,60)}
+  if(window.VLG)VLG.reg('search',function(){return on},hide);
+  btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();on?close():open()});
+  ov.querySelector('.sx-x').addEventListener('click',close);
+  ov.addEventListener('click',function(e){if(e.target===ov){close();return}var c=e.target.closest('.sx-c button');if(c){q.value=c.textContent;find();return}
+    var it=e.target.closest('.sx-it');if(it){var id=it.getAttribute('data-id'),n=+it.getAttribute('data-n');hideThenGo(id,n)}});
+  function hideThenGo(id,n){var wasLayer=window.VLG&&VLG.depth&&VLG.depth()>0;close();setTimeout(function(){var a=document.createElement('a');a.href='#'+id;a.style.display='none';a.addEventListener('click',function(e){e.preventDefault()});document.body.appendChild(a);a.click();document.body.removeChild(a);window.scrollTo(0,0);
+      var el=n>=0&&idx&&idx[n]?idx[n].el:null;if(!el)return;setTimeout(function(){if(!el.offsetParent)return;var y=el.getBoundingClientRect().top+window.scrollY-Math.round(window.innerHeight*.3);window.scrollTo(0,Math.max(0,y));el.classList.add('sx-hit');setTimeout(function(){el.classList.remove('sx-hit')},2600)},700)},wasLayer?320:30)}
+  ov.querySelector('.sx-f').addEventListener('submit',function(e){e.preventDefault();find();try{q.blur()}catch(_){}});
+  var tm;q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(find,180)});
+  document.addEventListener('keydown',function(e){if(on&&e.key==='Escape')close()});
 })();
