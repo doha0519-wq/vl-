@@ -2878,3 +2878,9 @@ body.sec-on #tour{display:none!important}
 
 /* v135 VL 로고: 윤곽선 안쪽도 같은 색으로 채움 */
 .vlm{fill:currentColor!important;stroke-width:.6!important}
+
+/* v136 본문 속 VL 글자를 로고 모양으로 */
+.vlx{position:relative;display:inline-block;white-space:nowrap;line-height:1;text-indent:0;letter-spacing:0}
+.vli{display:inline-block;height:.74em;width:auto;vertical-align:baseline;fill:currentColor;stroke:currentColor;stroke-width:.5;overflow:visible;margin:0 .05em 0 .02em}
+.vli path{vector-effect:non-scaling-stroke}
+.vlt{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

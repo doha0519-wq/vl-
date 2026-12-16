@@ -1051,3 +1051,19 @@ window.VLG=(function(){
   new IntersectionObserver(function(es){es.forEach(function(e){if(document.body.classList.contains('sec-on'))return;
     if(e.isIntersecting&&e.intersectionRatio>=.6){if(!fr)load();else play(true)}else if(fr){play(false);hide()}})},{threshold:[0,.6]}).observe(box);
 })();
+
+/* v136: 본문 속 "VL" 글자도 로고와 같은 모양으로 (글자는 숨겨 두어 검색·복사·읽어주기는 그대로) */
+(function(){
+  var svg='<svg class="vli" viewBox="60 55 960 700" aria-hidden="true" focusable="false"><path d="M75 80H185Q245 80 275 150L445 495Q465 535 500 525L535 488L405 740Z"/><path d="M575 740V150Q575 75 660 72H715V650Q715 725 775 740Z"/><path d="M825 740Q960 680 1005 535V740Z"/></svg>';
+  function walk(root){
+    if(!document.createTreeWalker)return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),a=[],n;
+    while((n=w.nextNode())){if(n.nodeValue.indexOf('VL')<0)continue;var p=n.parentNode;
+      if(!p||!p.closest||p.closest('script,style,svg,textarea,input,select,option,noscript,.vlx,#sx'))continue;a.push(n)}
+    a.forEach(function(n){var parts=n.nodeValue.split('VL'),f=document.createDocumentFragment();
+      parts.forEach(function(t,i){
+        if(i){var s=document.createElement('span');s.className='vlx';s.innerHTML=svg+'<span class="vlt">VL</span>';f.appendChild(s);if(t&&!/^\s/.test(t))t='\u2060'+t}
+        if(t)f.appendChild(document.createTextNode(t))});
+      n.parentNode.replaceChild(f,n)})}
+  try{walk(document.body)}catch(e){}
+})();
