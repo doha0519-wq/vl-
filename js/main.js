@@ -972,3 +972,9 @@ window.VLG=(function(){
   try{var mo=new MutationObserver(sync);mo.observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['class']});mo.observe(document.body,{attributes:true,attributeFilter:['class']})}catch(_){}
   var tk=0;window.addEventListener('scroll',function(){if(tk)return;tk=setTimeout(function(){tk=0;sync()},120)},{passive:true});
   sync()})();
+/* v106 누른 칸 표시: 손을 떼도 잠깐 색이 남아 어느 칸을 눌렀는지 보이게 */
+(function(){var S='.mn-c,.nw-c,.ty-card',t;
+  document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest(S);if(!c)return;
+    Array.prototype.forEach.call(document.querySelectorAll('.is-tap'),function(x){x.classList.remove('is-tap')});
+    c.classList.add('is-tap');clearTimeout(t);t=setTimeout(function(){c.classList.remove('is-tap')},1500)},true);
+})();
