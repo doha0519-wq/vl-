@@ -2906,9 +2906,7 @@ body.sec-on #tour{display:none!important}
 }
 .vlet{transition:opacity .25s,visibility .25s}
 body.past .vlet,body.sec-on .vlet{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-@media(min-width:901px) and (hover:hover) and (pointer:fine){
-  .hd-tel,.nav .foot a[href^="tel:"]{pointer-events:none!important;cursor:default!important}
-}
+
 
 .pg-plain,.pg-plain img{cursor:default!important}
 div.pg-map{display:block;width:100%}
@@ -2924,3 +2922,10 @@ div.pg-map{display:block;width:100%}
 
 /* v142 — 휴대폰은 세로 식단표 그림 안에 샐러드바가 들어 있어 아래 칸은 PC에서만 */
 @media(max-width:900px){#n-menu .sb-pc{display:none}}
+
+/* v143 — PC 상단 로고 둘레 여백 · PC에서 대표번호는 방문 예약으로 */
+@media(min-width:901px){
+  .hd .wrap{height:100px;padding-left:64px!important;padding-right:64px!important}
+  .hd.solid .wrap{height:88px}
+  .hd-logo{padding:10px 12px}
+}

@@ -1067,3 +1067,13 @@ window.VLG=(function(){
       n.parentNode.replaceChild(f,n)})}
   try{walk(document.body)}catch(e){}
 })();
+
+/* v143 — PC에서는 전화를 걸 수 없으므로 대표번호(상단·메뉴 창·하단 바)를 누르면 방문 예약으로 */
+(function(){var mq=window.matchMedia&&window.matchMedia('(min-width:901px) and (hover:hover) and (pointer:fine)');if(!mq)return;
+  document.addEventListener('click',function(e){if(!mq.matches)return;var t=e.target&&e.target.closest&&e.target.closest('.hd-tel,.nav a[href^="tel:"],.bb a[data-bb="tel"]');if(!t)return;
+    e.preventDefault();e.stopPropagation();
+    var nav=document.getElementById('nav'),mb=document.querySelector('.menu-btn');
+    if(nav&&mb&&mb.getAttribute('aria-expanded')==='true'){var x=nav.querySelector('button');if(x)x.click();else mb.click()}
+    var go=function(){var a=document.querySelector('.bb a[href="#visit"]')||document.querySelector('main a[href="#visit"]');if(a)a.click();else location.hash='#visit'};
+    setTimeout(go,60)},true);
+})();
