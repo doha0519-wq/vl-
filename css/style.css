@@ -3348,3 +3348,8 @@ button.vlet.vlet2,.hd.solid:not(.ondk) .vlet.vlet2{width:70px;height:46px}
 /* v212 — 히어로 카피 뒤 반투명 오버레이(60%) */
 .hcp::before{content:"";position:absolute;z-index:-1;top:-26px;bottom:-26px;left:-100vw;right:-100vw;background:rgba(12,10,8,.6);pointer-events:none}
 @media(max-width:900px){.hcp::before{top:-20px;bottom:-20px}}
+/* v214 — 카피 오버레이를 경계 없는 그라데이션으로 (가장자리 0% → 카피 부분 최대 60%) */
+.hcp::before{top:-110px;bottom:-110px;left:-100vw;right:-100vw;
+  background:linear-gradient(90deg,rgba(12,10,8,.6) 0,rgba(12,10,8,.5) calc(100vw + 560px),rgba(12,10,8,.12) calc(100vw + 1000px),rgba(12,10,8,0) calc(100vw + 1300px));
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 38%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 38%,#000 62%,transparent 100%)}
+@media(max-width:900px){.hcp::before{top:-80px;bottom:-80px;background:rgba(12,10,8,.55);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 32%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 32%,#000 70%,transparent 100%)}}
