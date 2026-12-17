@@ -553,10 +553,9 @@ window.VLG=(function(){
   function vals(n){return Array.prototype.slice.call(f.querySelectorAll('[name="'+n+'"]:checked')).map(function(x){return x.value})}
   function check(){var first=null;
     function t(box,bad){if(mark(box,bad)&&!first)first=box}
-    ['vrName','vrRes'].forEach(function(i){var el=$(i);t(el.closest('.vr-q'),!el.value.trim())});
+    ['vrName'].forEach(function(i){var el=$(i);t(el.closest('.vr-q'),!el.value.trim())});
     t(ph.closest('.vr-q'),!/^01[016789]-\d{3,4}-\d{4}$/.test(ph.value));
-    t($('vrPeople'),!vals('people').length);t($('vrPlan'),!vals('plan').length);t($('vrTypes'),!vals('types').length);
-    t(dt.closest('.vr-q'),!!dt.value&&dt.value<tomorrow());
+    var dbad=!!dt.value&&dt.value<tomorrow();if(dbad){var md=f.querySelector('.vr-more');if(md)md.open=true}t(dt.closest('.vr-q'),dbad);
     t($('vrAgree'),!vals('agree').length);
     return first}
   f.addEventListener('input',function(e){var b=e.target.closest('.vr-q');if(b&&b.classList.contains('bad'))mark(b,false)});
@@ -565,14 +564,14 @@ window.VLG=(function(){
     var bad=check();if(bad){try{bad.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){bad.scrollIntoView()}var x=bad.querySelector('input,select,textarea');if(x)try{x.focus({preventScroll:true})}catch(_){}return}
     var b=new URLSearchParams();
     b.append('name',$('vrName').value.trim());b.append('phone',ph.value);b.append('people',vals('people').join(', '));b.append('residence',$('vrRes').value.trim());
-    b.append('plan',vals('plan')[0]);b.append('types',vals('types').join(', '));b.append('visitDate',dt.value);b.append('visitTime',tm.value);
+    b.append('plan',vals('plan')[0]||'');b.append('types',vals('types').join(', '));b.append('visitDate',dt.value);b.append('visitTime',tm.value);
     var meal=!!(ml&&ml.checked),msg=$('vrMsg').value.trim();b.append('meal',meal?'식사 체험 신청':'');b.append('message',(meal?'[식사 체험 신청] ':'')+msg);b.append('agree','동의합니다');b.append('page',location.href);b.append('website',f.elements.website.value);
     busy=true;go.disabled=true;go.textContent='접수하는 중입니다…';
     fetch(URL_,{method:'POST',body:b}).then(function(r){return r.json()}).then(function(j){if(!j||j.result!=='ok')throw 0;
       if(window.VLconv)window.VLconv('lead');
       f.hidden=true;done.hidden=false;try{done.scrollIntoView({block:'center'});done.focus({preventScroll:true})}catch(_){}
     }).catch(function(){fail.hidden=false;try{fail.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){}
-    }).then(function(){busy=false;go.disabled=false;go.textContent='📩 방문 예약 접수하기'});
+    }).then(function(){busy=false;go.disabled=false;go.textContent='상담 신청하기'});
   });
 })();
 
