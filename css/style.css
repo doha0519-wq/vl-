@@ -3353,3 +3353,9 @@ button.vlet.vlet2,.hd.solid:not(.ondk) .vlet.vlet2{width:70px;height:46px}
   background:linear-gradient(90deg,rgba(12,10,8,.6) 0,rgba(12,10,8,.5) calc(100vw + 560px),rgba(12,10,8,.12) calc(100vw + 1000px),rgba(12,10,8,0) calc(100vw + 1300px));
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 38%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 38%,#000 62%,transparent 100%)}
 @media(max-width:900px){.hcp::before{top:-80px;bottom:-80px;background:rgba(12,10,8,.55);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 32%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 32%,#000 70%,transparent 100%)}}
+/* v215 — 모바일 세부페이지에서도 상단 메뉴 100% 투명 (PC v199/v200과 동일: 배경 없이 글씨색 자동 전환) */
+@media(max-width:900px){
+  body.scr .hd.solid,body.scr .hd.solid:not(.ondk),body.scr .hd.solid.ondk,body.sec-on .hd.solid:not(.ondk),body.sec-on .hd.solid.ondk,body.sec-on.scr .hd.solid:not(.ondk),body.svc-on .hd.solid:not(.ondk){background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .hd:not(.ondk) .hd-logo,.hd:not(.ondk) .hd-logo .hl-m,.hd:not(.ondk) .hd-logo .hl-w,.hd:not(.ondk) .hd-logo .hl-b,.hd:not(.ondk) .hd-tel,.hd:not(.ondk) .menu-btn{text-shadow:0 0 3px #fffdf8,0 0 8px #fffdf8,0 0 14px #fffdf8!important}
+  .hd:not(.ondk) .hd-logo .vlm{filter:drop-shadow(0 0 3px #fffdf8) drop-shadow(0 0 7px #fffdf8)!important}
+}
