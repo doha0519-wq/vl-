@@ -3345,3 +3345,6 @@ button.vlet.vlet2,.hd.solid:not(.ondk) .vlet.vlet2{width:70px;height:46px}
 @media (max-width:380px){.hd-logo .hl-b{font-size:10.5px;letter-spacing:.04em;line-height:1.3;margin-left:7px;padding-left:7px}.hd-logo .hl-b i{display:block}}
 /* v211 — 첫 화면 하단 흐르는 띠 배너 삭제 */
 .hero .figbar.fb-tk{display:none!important}
+/* v212 — 히어로 카피 뒤 반투명 오버레이(60%) */
+.hcp::before{content:"";position:absolute;z-index:-1;top:-26px;bottom:-26px;left:-100vw;right:-100vw;background:rgba(12,10,8,.6);pointer-events:none}
+@media(max-width:900px){.hcp::before{top:-20px;bottom:-20px}}
