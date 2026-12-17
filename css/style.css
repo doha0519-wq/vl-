@@ -3062,3 +3062,19 @@ body.svc-on .hd.solid:not(.ondk) .vlet2 .vlp-env{stroke:#f0d9a4!important}
 .ty-list .ty-card:hover .ty-go em{background:#1a1714;color:#eadbb9}
 .ty-list .ty-card.is-tap .ty-go em,.ty-list .ty-card:active .ty-go em{background:#1a1714;border-color:#e2bf78}
 @media (max-width:380px){.ty-list .ty-go b{font-size:20px}.ty-list .ty-go span{font-size:13.5px}.ty-list .ty-go em{font-size:14.5px;padding:8px 4px}}
+
+/* v183 — 소식(우편) 버튼: 전화번호 바로 앞으로, 봉투는 가로로 조금 더 길게 */
+.hd .wrap{grid-template-columns:auto 1fr auto}
+.hd .vlet.vlet2{justify-self:end;margin-right:10px}
+button.vlet.vlet2{width:94px}
+.vlet2 .vlp{width:56px}
+.vlet2 .vlp-env{width:52px}
+.vlet2 .vlp-bird{left:19px}
+@media (max-width:900px){
+  .hd .wrap{grid-template-columns:auto 1fr auto}
+  .hd .vlet.vlet2{margin-right:4px}
+  button.vlet.vlet2{width:76px}
+  .vlet2 .vlp{width:46px}
+  .vlet2 .vlp-env{width:43px}
+  .vlet2 .vlp-bird{left:15px}
+}
