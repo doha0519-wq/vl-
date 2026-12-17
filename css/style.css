@@ -3182,3 +3182,9 @@ button.vlet.vlet2,.hd.solid:not(.ondk) .vlet.vlet2{width:70px;height:46px}
 .hcp-s{font-family:"Gowun Batang",serif}
 @media (max-width:900px){.hcp-h{font-size:clamp(28px,9.4vw,46px);line-height:1.15}}
 @media (max-width:900px){.hcp-h{font-size:clamp(30px,10.8vw,52px)}}
+
+/* v192 — 카피 글꼴 고급스럽게: 노토 세리프(가는 명조 + 세미볼드), 영문 필기체 레터헤드 유지 */
+.hcp-h{font-family:"Noto Serif KR","Gowun Batang",serif;font-size:clamp(40px,4.4vw,68px);line-height:1.32;letter-spacing:.02em;text-shadow:0 2px 22px rgba(0,0,0,.5)}
+.hcp-h .l1{font-weight:300;color:#fff}.hcp-h .l2,.hcp-h b{font-weight:600}
+.hcp-s{font-family:"Noto Serif KR",serif;font-weight:400;letter-spacing:.02em}
+@media (max-width:900px){.hcp-h{font-size:clamp(20px,6.4vw,34px);letter-spacing:.01em}.hcp-s{font-size:13.5px}}
