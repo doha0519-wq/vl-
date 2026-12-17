@@ -3022,3 +3022,13 @@ div.pg-map{display:block;width:100%}
 .ty-t b.g{color:#7a5a2a}
 .ty-list .ty-go{margin-top:auto;min-height:52px}
 @media (max-width:640px){.ty-list{grid-template-columns:1fr;gap:14px}.ty-list .ty-im{height:210px}.ty-list .ty-n{font-size:26px}.ty-t b{font-size:18px}}
+/* 타입 목록 간소화: 평면도 + 'OO타입 자세히 보기' */
+.ty-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ty-list .ty-card{min-width:0}
+.ty-list .ty-i{padding:12px;gap:0}
+.ty-list .ty-go{flex-direction:column;gap:2px;min-height:0;padding:12px 10px;border-radius:16px;line-height:1.25;text-align:center}
+.ty-list .ty-go b{font-size:22px;font-weight:800;color:#fff}
+.ty-list .ty-go span{font-size:14.5px;font-weight:600;color:#cdbf9f}
+.ty-list .ty-go em{margin-top:4px;font-style:normal;font-size:16px;font-weight:800;color:#e6d5b3}
+@media (max-width:900px){.ty-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ty-list .ty-im{height:auto;aspect-ratio:1/1;padding:8px}.ty-list .ty-i{padding:8px}}
+@media (max-width:380px){.ty-list .ty-go b{font-size:19px}.ty-list .ty-go span{font-size:13px}.ty-list .ty-go em{font-size:14.5px}}
