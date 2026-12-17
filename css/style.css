@@ -3174,3 +3174,11 @@ button.vlet.vlet2,.hd.solid:not(.ondk) .vlet.vlet2{width:70px;height:46px}
   .hd .vlet.vlet2{margin-right:2px}
 }
 @media (max-width:900px){.vlet2 .vlp-n{width:6px;height:6px;right:-2px;top:-2px;box-shadow:0 0 0 1px #1a1714,0 0 6px rgba(224,83,58,.6)}}
+
+/* v191 — 카피 글꼴을 손편지 느낌(나눔손글씨 펜)으로 */
+.hcp-h{font-family:"Nanum Pen Script","Gowun Batang",cursive;font-size:clamp(56px,6.2vw,94px);line-height:1.12;letter-spacing:0;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.hcp-h .l1,.hcp-h .l2,.hcp-h b{font-weight:400}
+.hcp-h .l1{color:#f6f0e4}
+.hcp-s{font-family:"Gowun Batang",serif}
+@media (max-width:900px){.hcp-h{font-size:clamp(28px,9.4vw,46px);line-height:1.15}}
+@media (max-width:900px){.hcp-h{font-size:clamp(30px,10.8vw,52px)}}
