@@ -3268,3 +3268,7 @@ button.vlet.vlet2,.hd.solid:not(.ondk) .vlet.vlet2{width:70px;height:46px}
 .hd-logo .hl-b{white-space:nowrap;font-size:13px;letter-spacing:.1em}
 @media(max-width:900px){.hd-logo .hl-b{font-size:11.5px;letter-spacing:.06em}}
 @media(min-width:901px){.hd-logo .hl-b{font-size:15px}}
+/* v199 — PC: 스크롤 시 상단 메뉴 바탕 완전 투명 */
+@media(min-width:901px){
+  body.scr .hd.solid,body.scr .hd.solid:not(.ondk),body.scr .hd.solid.ondk,body.sec-on .hd.solid:not(.ondk),body.sec-on .hd.solid.ondk,body.svc-on .hd.solid:not(.ondk){background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
