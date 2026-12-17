@@ -2980,6 +2980,10 @@ div.pg-map{display:block;width:100%}
 /* v151 — 타입 상세: 바로가기·소제목 번호 대신 기호, 3D 평면도 */
 .tyd-j button b.pg-ic{width:34px;height:34px;background:none;border:2px solid #7a5a2a;color:#7a5a2a}
 .tyd-j button b.pg-ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
-.tyd-pl.tyd-3d{max-width:900px;background:#f7f3ec}
-.tyd-2d{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:900px;min-height:60px;margin:12px auto 0;padding:10px 16px;border:2px solid #d9ccb6;border-radius:999px;background:#fff;color:#1a1714;font-family:inherit;font-size:19px;font-weight:700;cursor:zoom-in}
-.tyd-2d:focus-visible{outline:4px solid #7a5a2a;outline-offset:3px}
+.tyd-pc{max-width:900px;margin:0 auto;border:2px solid #d9ccb6;border-radius:20px;overflow:hidden;background:#fff}
+.tyd-pc>button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
+.tyd-pc>button img{display:block;width:100%;height:auto}
+.tyd-pc>.tyd-2d{border-top:1px solid #ece4d6}
+.tyd-pc>button:focus-visible{outline:4px solid #7a5a2a;outline-offset:-4px}
+.tyd-pn{margin:0;padding:16px 20px;background:#f1eeea;color:#5d554b;font-size:17px;line-height:1.55;word-break:keep-all}
+.tyd-pc>.tyd-2d img{width:auto;max-width:100%;max-height:560px;margin:0 auto;padding:12px 0}
