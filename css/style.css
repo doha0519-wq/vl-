@@ -3195,3 +3195,67 @@ button.vlet.vlet2,.hd.solid:not(.ondk) .vlet.vlet2{width:70px;height:46px}
 /* v195 — 레터헤드 한글 '롯데호텔앤리조트' */
 .hcp-k{font-family:"Noto Serif KR",serif;font-size:18px;font-weight:600;letter-spacing:.28em}
 @media (max-width:900px){.hcp-k{font-size:13.5px;letter-spacing:.22em}}
+
+/* v196 — 상담(방문 예약) 폼 리디자인: 번호·이모지 카드, 큰 선택 타일, 간결한 문구 */
+.vrl .vr-intro.v2{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.vr-h2{margin:0;font-size:28px;font-weight:800;color:#1c1a17;letter-spacing:-.02em}
+.vr-call{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;padding:16px 20px;border-radius:16px;background:#1c1a17;color:#fff;text-decoration:none;box-shadow:0 8px 22px rgba(28,26,23,.18)}
+.vr-call span{font-size:16px;color:#e8d6ad}.vr-call b{font-size:28px;font-weight:800;letter-spacing:.01em;color:#fff}
+.vr-badges{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.vr-badges li{padding:7px 13px;border-radius:999px;background:#f1e8d6;color:#4a3a1c;font-size:15.5px;font-weight:700}
+.vr-lead{margin:0;font-size:17px;line-height:1.6;color:#4a443b}.vr-lead b{color:#7a5a22}
+.vr-form.v2{display:grid;gap:14px}
+.vrl .vr-form.v2 .vr-q{background:#fff;border:1px solid #e6dcc8;border-radius:18px;padding:20px 18px 18px;box-shadow:0 3px 12px rgba(28,26,23,.05)}
+.vr-form.v2 .vr-q>label:not(.vr-o),.vr-form.v2 .vr-q>legend{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;margin-bottom:12px;color:#1c1a17;float:none;width:100%;padding:0}
+.vr-form.v2 legend small,.vr-form.v2 label small{margin-left:auto;font-size:13.5px;font-weight:700;color:#7a5a22;background:#f6efe1;padding:3px 10px;border-radius:999px}
+.vr-no{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#1c1a17;color:#f0d9a4;font-style:normal;font-size:14px;font-weight:800}
+.vr-em{font-size:22px;line-height:1}
+.vr-form.v2 .vr-s{color:#c2412d}
+.vr-tiles{display:grid;gap:10px}.vr-tiles.c2{grid-template-columns:1fr 1fr}.vr-tiles.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vrl .vr-form.v2 .vr-t{position:relative;margin:0;padding:14px 8px;min-height:0;justify-content:center;text-align:center;border:2px solid #e2d8c4;border-radius:14px;background:#fcfaf5}
+.vr-form.v2 .vr-t input{position:absolute;opacity:0;width:1px;height:1px}
+.vr-form.v2 .vr-t>span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.vr-form.v2 .vr-t em{font-size:30px;line-height:1.1;color:inherit}
+.vr-form.v2 .vr-t strong{font-size:21px;font-weight:800;color:#1c1a17}
+.vr-form.v2 .vr-t strong small{font-size:14px;font-weight:700;margin-left:1px}
+.vr-form.v2 .vr-t>span>small{font-size:14.5px;color:#6b6356;font-weight:600}
+.vr-form.v2 .vr-ty em.pr{font-size:15px;font-weight:800;color:#7a5a22;margin-top:4px}
+.vrl .vr-form.v2 .vr-t:has(input:checked){border-color:#1c1a17;background:#1c1a17}
+.vr-form.v2 .vr-t:has(input:checked) strong,.vr-form.v2 .vr-t:has(input:checked)>span>small{color:#fff}
+.vr-form.v2 .vr-t:has(input:checked) em.pr{color:#f0d9a4}
+.vr-form.v2 .vr-t:has(input:checked)::after{content:"✓";position:absolute;top:6px;right:8px;width:20px;height:20px;border-radius:50%;background:#f0d9a4;color:#1c1a17;font-size:13px;font-weight:900;line-height:20px;text-align:center}
+.vr-form.v2 .vr-t:has(input:focus-visible){outline:3px solid #c9a04e;outline-offset:2px}
+.vr-tip{margin:10px 0 0;font-size:14.5px;color:#6b6356;font-weight:600}
+.vrl .vr-form.v2 .vr-meal{margin-top:12px;border-radius:14px;border:2px dashed #d8c9a8;background:#fffaf0}
+.vr-form.v2 .vr-meal>span{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:17px}
+.vr-form.v2 .vr-meal em{display:inline;font-size:22px}
+.vr-form.v2 .vr-meal small{flex-basis:100%;font-size:14.5px;color:#7a5a22;font-weight:700}
+.vr-form.v2 .vr-2{gap:10px}
+.vr-form.v2 .vr-f>span{font-size:15px;font-weight:700;color:#4a443b}
+.vr-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.vrl .vr-form.v2 .vr-ag{padding:14px 16px}
+.vrl .vr-form.v2 .vr-agl{margin:0;border:0;padding:6px 0;min-height:0;background:none}
+.vr-form.v2 .vr-agl>span{font-size:17.5px}.vr-form.v2 .vr-agl em{display:inline;font-size:20px;margin-right:4px}
+.vr-dt{margin-top:6px}.vr-dt summary{cursor:pointer;font-size:14.5px;color:#7a5a22;font-weight:700;list-style:none}
+.vr-dt summary::-webkit-details-marker{display:none}.vr-dt summary::after{content:" ›"}.vr-dt[open] summary::after{content:" ⌄"}
+.vr-dt .vr-pv{margin-top:8px;font-size:14.5px}
+.vr-form.v2 .vr-e{margin:10px 0 0;font-size:15.5px;font-weight:700;color:#c2412d}
+.vrl .vr-form.v2 .vr-q.bad{border-color:#e08b72;box-shadow:0 0 0 3px rgba(194,65,45,.12)}
+.vr-form.v2 .vr-go{margin-top:6px;width:100%;min-height:66px;border-radius:16px;font-size:21px;font-weight:800;letter-spacing:.01em}
+@media (max-width:420px){
+  .vr-h2{font-size:25px}.vr-call b{font-size:24px}.vr-call span{font-size:14.5px}
+  .vr-form.v2 .vr-q>label:not(.vr-o),.vr-form.v2 .vr-q>legend{font-size:18.5px}
+  .vr-form.v2 .vr-t strong{font-size:19px}.vr-form.v2 .vr-t em{font-size:26px}
+  .vr-tiles.c3{gap:7px}.vr-form.v2 .vr-ty strong{font-size:18px}.vr-form.v2 .vr-ty>span>small{font-size:12.5px}.vr-form.v2 .vr-ty em.pr{font-size:13.5px}
+  .vrl .vr-form.v2 .vr-q{padding:18px 14px 16px}
+}
+.vr-form.v2 .vr-q>legend{float:left}
+.vr-form.v2 .vr-q>legend+*{clear:both}
+.vr-form.v2 .vr-t small,.vr-form.v2 .vr-meal small{background:none;padding:0;margin:0;border-radius:0}
+.vr-form.v2 .vr-t strong small{font-size:14px;color:inherit}
+.vr-call{flex-wrap:nowrap}.vr-call b{white-space:nowrap}.vr-call span{white-space:nowrap}
+.vr-form.v2 .vr-meal>span{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.vr-form.v2 .vr-meal .ml{display:flex;align-items:center;gap:6px;font-weight:400}
+.vr-form.v2 .vr-meal small{flex-basis:auto}
+@media (max-width:420px){.vr-call{padding:14px 16px}.vr-call b{font-size:23px}.vr-call span{font-size:13.5px}}
+.vr-form.v2 legend small,.vr-form.v2 label:not(.vr-o) small{white-space:nowrap}.vr-form.v2 .vr-agl>span{font-size:16.5px}

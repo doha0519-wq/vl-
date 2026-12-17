@@ -558,7 +558,7 @@ window.VLG=(function(){
       if(window.VLconv)window.VLconv('lead');
       f.hidden=true;done.hidden=false;try{done.scrollIntoView({block:'center'});done.focus({preventScroll:true})}catch(_){}
     }).catch(function(){fail.hidden=false;try{fail.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){}
-    }).then(function(){busy=false;go.disabled=false;go.textContent='방문 예약 접수하기'});
+    }).then(function(){busy=false;go.disabled=false;go.textContent='📩 방문 예약 접수하기'});
   });
 })();
 
