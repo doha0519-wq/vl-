@@ -3147,3 +3147,16 @@ body.sec-on .hcp,body.scr .hcp{opacity:0;transition:opacity .4s}
 @media (max-width:900px){.hcp-h{font-size:clamp(25px,7.9vw,38px)}}
 .hcp-br{display:none}
 @media (max-width:900px){.hcp-br{display:inline}.hcp-h{font-size:clamp(30px,9.4vw,42px)}}
+
+/* v189 — 캠페인 카피 글꼴: 고운바탕(부드러운 명조) + 영문 필기체, 모바일도 2줄 */
+.hcp-h,.hcp-s{font-family:"Gowun Batang","Nanum Myeongjo",serif}
+.hcp-h{letter-spacing:-.02em;line-height:1.32}
+.hcp-h .l1{font-weight:400}.hcp-h .l2{font-weight:700}.hcp-h b{font-weight:700}
+.hcp-k{font-family:"Pinyon Script",cursive;font-size:30px;font-weight:400;letter-spacing:.01em;margin-bottom:14px;text-transform:none}
+.hcp-s{font-weight:400;letter-spacing:0}
+.hcp-h .l2{white-space:nowrap}
+@media (max-width:900px){
+  .hcp-k{font-size:23px;margin-bottom:8px}
+  .hcp-h{font-size:clamp(20px,6.6vw,34px)}
+  .hcp-s{font-size:14px}
+}
