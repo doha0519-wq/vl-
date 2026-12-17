@@ -2987,3 +2987,8 @@ div.pg-map{display:block;width:100%}
 .tyd-pc>button:focus-visible{outline:4px solid #7a5a2a;outline-offset:-4px}
 .tyd-pn{margin:0;padding:16px 20px;background:#f1eeea;color:#5d554b;font-size:17px;line-height:1.55;word-break:keep-all}
 .tyd-pc>.tyd-2d img{width:auto;max-width:100%;max-height:560px;margin:0 auto;padding:12px 0}
+/* v153 — 납부 계좌번호 표기 */
+.ct-dl dd.ct-acc{font-size:19px;font-weight:800;letter-spacing:0;white-space:nowrap}
+@media(max-width:380px){.ct-dl dd.ct-acc{font-size:17px}}
+@media(min-width:901px){.ct-dl dd.ct-acc{font-size:24px;letter-spacing:.02em}}
+@media(max-width:340px){.ct-dl>div{grid-template-columns:72px 1fr;gap:8px}.ct-dl dd.ct-acc{font-size:16px}}

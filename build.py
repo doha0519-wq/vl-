@@ -145,7 +145,7 @@ for k, v in {'%%SUITES%%': suites, **{f'%%{k}%%': reel(*v) for k, v in SHORTS.it
              '%%LD%%': '\n'.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (place_ld, org_ld, faq_ld)),
              '%%PHONE%%': PHONE, '%%APPLY%%': APPLY, '%%CHANNEL%%': CHANNEL, '%%URL%%': SITE_URL, '%%UPDATED%%': UPDATED}.items():
     page = page.replace(k, v)
-assert '%%' not in page and '809137' not in page
+assert '%%' not in page and page.count('809137') == 1  # 납부 계좌는 계약 안내 페이지 한 곳에만
 import hashlib  # 캐시 무효화: 파일이 바뀌면 주소 뒤 버전이 바뀜
 for f in ('css/style.css', 'js/main.js'):
     page = page.replace(f'"{f}"', f'"{f}?v={hashlib.md5(open(f, "rb").read()).hexdigest()[:8]}"')
