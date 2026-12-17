@@ -3000,3 +3000,8 @@ div.pg-map{display:block;width:100%}
 .tyd-sp svg{flex:none;width:22px;height:22px;fill:none;stroke:#7a5a2a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tyd-sp li:first-child{background:#1a1714;border-color:#1a1714;color:#eadbb9}.tyd-sp li:first-child svg{stroke:#eadbb9}
 @media (max-width:640px){.tyd-sp{gap:6px}.tyd-sp li{font-size:16px;padding:7px 12px 7px 9px}.tyd-sp svg{width:19px;height:19px}}
+.tyd-pc>.tyd-3d{position:relative}
+.tyd-pc>.tyd-3d::after{content:"";position:absolute;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:#1a1714 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eadbb9' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/30px no-repeat;box-shadow:0 0 0 0 rgba(234,219,185,.75),0 6px 18px rgba(0,0,0,.28);animation:tydMag 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes tydMag{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(122,90,42,.45),0 6px 18px rgba(0,0,0,.28)}50%{transform:scale(1.08) rotate(-8deg);box-shadow:0 0 0 12px rgba(122,90,42,0),0 6px 18px rgba(0,0,0,.28)}}
+@media (max-width:640px){.tyd-pc>.tyd-3d::after{width:48px;height:48px;right:12px;bottom:12px;background-size:25px}}
+@media (prefers-reduced-motion:reduce){.tyd-pc>.tyd-3d::after{animation:none}}
