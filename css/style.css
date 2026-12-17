@@ -3259,3 +3259,8 @@ button.vlet.vlet2,.hd.solid:not(.ondk) .vlet.vlet2{width:70px;height:46px}
 .vr-form.v2 .vr-meal small{flex-basis:auto}
 @media (max-width:420px){.vr-call{padding:14px 16px}.vr-call b{font-size:23px}.vr-call span{font-size:13.5px}}
 .vr-form.v2 legend small,.vr-form.v2 label:not(.vr-o) small{white-space:nowrap}.vr-form.v2 .vr-agl>span{font-size:16.5px}
+/* v197 — 상단 로고 옆 표기 한글 '롯데호텔 앤리조트' */
+.hd-logo .hl-b{font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.12em;line-height:1.45}
+.hd-logo .hl-b i{display:block}
+@media(max-width:900px){.hd-logo .hl-b{font-size:10.5px;letter-spacing:.08em}}
+.mn-br{letter-spacing:.24em}
