@@ -654,7 +654,7 @@ window.VLG=(function(){
     function pulse(x,y,col,r0,r1,dur,w){if(!an)return '';
       return '<circle cx="'+x+'" cy="'+y+'" r="'+r0+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"><animate attributeName="r" values="'+r0+';'+r1+'" dur="'+dur+'s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="'+dur+'s" repeatCount="indefinite"/></circle>'}
     function exit(x,y,col){return pulse(x,y,col,14,40,2.2,5)+'<circle cx="'+x+'" cy="'+y+'" r="15" fill="'+col+'" stroke="#fff" stroke-width="5"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="#fff"/>'}
-    var BL='#1f86cc',GD='#c9a04e',PU='#7a4fa6',R1='M1116 301H1160V731H752V724',R2='M883 1062V745H734V724';
+    var BL='#1f86cc',GD='#c9a04e',PU='#7a4fa6',R1='M1116 301L1004 548L890 676',R2='M883 1062V745H734V724';
     return '<svg class="map-ov" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'+
       route('a',R1,BL,GD,5.6)+route('b',R2,PU,'#fff',4.6)+
       exit(1116,301,BL)+exit(883,1062,PU)+
@@ -676,6 +676,8 @@ window.VLG=(function(){
       '</svg>'}
   // 메뉴 안 약도
   [].forEach.call(document.querySelectorAll('.hm-sl-v img[src*="yakdo-vl"]'),function(im){im.insertAdjacentHTML('afterend',svg())});
+  // 오시는 길 페이지 약도 (v186: 지하철 도보 모션 다시 표시)
+  [].forEach.call(document.querySelectorAll('.pg-map img[src*="yakdo-vl"]'),function(im){im.insertAdjacentHTML('afterend',svg().replace('xMidYMid slice','xMidYMid meet'))});
   // 크게 보기 화면
   var lb=document.querySelector('.lb'),im=lb&&lb.querySelector('img');if(!lb||!im)return;
   var box=document.createElement('div');box.className='lb-map';box.hidden=true;lb.appendChild(box);var has=false;

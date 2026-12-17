@@ -3111,3 +3111,4 @@ button.vlet.vlet2,.hd.solid:not(.ondk) .vlet.vlet2,body.svc-on .hd.solid:not(.on
 @media (prefers-reduced-motion:reduce){.vlet2 .vlp-e,.vlet2 .vlp-n{animation:none}.vlet2 .vlp-d{animation:none;opacity:1}}
 .vlet2 .vlp-n{width:9px;height:9px;right:-3px;top:-3px;box-shadow:0 0 0 1.5px #1a1714,0 0 8px rgba(224,83,58,.7)}
 @media (max-width:900px){.vlet2 .vlp-n{width:8px;height:8px}}
+.pg-map{position:relative;overflow:hidden}
