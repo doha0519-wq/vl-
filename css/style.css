@@ -3032,3 +3032,25 @@ div.pg-map{display:block;width:100%}
 .ty-list .ty-go em{margin-top:4px;font-style:normal;font-size:16px;font-weight:800;color:#e6d5b3}
 @media (max-width:900px){.ty-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ty-list .ty-im{height:auto;aspect-ratio:1/1;padding:8px}.ty-list .ty-i{padding:8px}}
 @media (max-width:380px){.ty-list .ty-go b{font-size:19px}.ty-list .ty-go span{font-size:13px}.ty-list .ty-go em{font-size:14.5px}}
+/* 르웨스트 소식 버튼: 글자 대신 우편 + 날아와 앉는 비둘기 */
+button.vlet.vlet2{gap:0;padding:0;width:78px;height:52px;justify-content:center;overflow:visible}
+.vlet2 .vlp{position:relative;display:block;width:44px;height:30px}
+.vlet2 .vlp-env{position:absolute;left:0;bottom:0;width:40px;height:27px;fill:none;stroke:#f0d9a4;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;animation:vlpEnv 5.6s ease-in-out infinite}
+.vlet2 .vlp-fl{transform-origin:50% 12%;animation:vlpFl 5.6s ease-in-out infinite}
+.vlet2 .vlp-dot{fill:#d9573c;stroke:#1a1714;stroke-width:1.2;animation:vlpDot 5.6s ease-in-out infinite}
+.vlet2 .vlp-bird{position:absolute;left:14px;top:-12px;width:24px;height:18px;overflow:visible;animation:vlpBird 5.6s cubic-bezier(.45,.05,.35,1) infinite}
+.vlet2 .vlp-bird .b{fill:#f6efe2}
+.vlet2 .vlp-bird .w{fill:#cdbf9f;transform-origin:40% 95%;animation:vlpWing .26s ease-in-out infinite alternate}
+.vlet2 .vlp-bird .e{fill:#1a1714}
+@keyframes vlpBird{0%{transform:translate(46px,-26px) scale(.55) rotate(-12deg);opacity:0}8%{opacity:1}34%{transform:translate(0,0) scale(1) rotate(0)}66%{transform:translate(0,0) scale(1) rotate(0);opacity:1}90%{transform:translate(-50px,-30px) scale(.55) rotate(-16deg);opacity:0}100%{transform:translate(-50px,-30px) scale(.55);opacity:0}}
+@keyframes vlpWing{from{transform:scaleY(1)}to{transform:scaleY(-.45)}}
+@keyframes vlpEnv{0%,32%,44%,100%{transform:none}36%{transform:translateY(1.5px) scaleY(.96)}}
+@keyframes vlpFl{0%,40%,70%,100%{transform:none}48%,62%{transform:scaleY(-.5)}}
+@keyframes vlpDot{0%,36%{transform:scale(0);opacity:0}42%{transform:scale(1.25);opacity:1}48%,88%{transform:scale(1);opacity:1}96%,100%{transform:scale(0);opacity:0}}
+.vlet2 .vlp-dot{transform-box:fill-box;transform-origin:center}
+.vlet2 .vlp-fl,.vlet2 .vlp-bird .w{transform-box:fill-box}
+.vlet2:hover .vlp-env,.vlet2:active .vlp-env{stroke:#1a1714}
+body.svc-on .hd.solid:not(.ondk) .vlet2 .vlp-env{stroke:#f0d9a4!important}
+@media (max-width:900px){button.vlet.vlet2{width:64px;height:44px}.vlet2 .vlp{width:36px;height:25px}.vlet2 .vlp-env{width:33px;height:22px}.vlet2 .vlp-bird{left:11px;top:-11px;width:21px;height:16px}}
+@media (prefers-reduced-motion:reduce){.vlet2 .vlp-bird{animation:none;opacity:1;transform:none}.vlet2 .vlp-bird .w,.vlet2 .vlp-env,.vlet2 .vlp-fl{animation:none}.vlet2 .vlp-dot{animation:none;opacity:1}}
+.vlet2 .vlp-bird,.vlet2:hover .vlp-bird{stroke:none!important}
