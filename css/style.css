@@ -3264,3 +3264,7 @@ button.vlet.vlet2,.hd.solid:not(.ondk) .vlet.vlet2{width:70px;height:46px}
 .hd-logo .hl-b i{display:block}
 @media(max-width:900px){.hd-logo .hl-b{font-size:10.5px;letter-spacing:.08em}}
 .mn-br{letter-spacing:.24em}
+/* v198 — 로고 옆 '롯데호텔앤리조트' 한 줄 가로 표기 */
+.hd-logo .hl-b{white-space:nowrap;font-size:13px;letter-spacing:.1em}
+@media(max-width:900px){.hd-logo .hl-b{font-size:11.5px;letter-spacing:.06em}}
+@media(min-width:901px){.hd-logo .hl-b{font-size:15px}}
