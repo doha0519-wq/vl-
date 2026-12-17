@@ -3143,3 +3143,7 @@ body.sec-on .hcp,body.scr .hcp{opacity:0;transition:opacity .4s}
 .hero::before{background:linear-gradient(90deg,rgba(10,9,8,.74) 0%,rgba(10,9,8,.46) 36%,rgba(10,9,8,0) 64%)}
 @media (max-width:900px){.hero::before{background:linear-gradient(180deg,rgba(10,9,8,0) 28%,rgba(10,9,8,.6) 55%,rgba(10,9,8,.4) 82%,rgba(10,9,8,0) 100%)}}
 @media (max-width:520px){.hcp-s i:nth-of-type(2){display:none}.hcp-s span:last-child{display:block;margin-top:2px}}
+@media (max-width:520px){.hcp-s span:last-child{display:inline;margin-top:0}}
+@media (max-width:900px){.hcp-h{font-size:clamp(25px,7.9vw,38px)}}
+.hcp-br{display:none}
+@media (max-width:900px){.hcp-br{display:inline}.hcp-h{font-size:clamp(30px,9.4vw,42px)}}
