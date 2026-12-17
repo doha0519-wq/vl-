@@ -3005,3 +3005,20 @@ div.pg-map{display:block;width:100%}
 @keyframes tydMag{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(122,90,42,.45),0 6px 18px rgba(0,0,0,.28)}50%{transform:scale(1.08) rotate(-8deg);box-shadow:0 0 0 12px rgba(122,90,42,0),0 6px 18px rgba(0,0,0,.28)}}
 @media (max-width:640px){.tyd-pc>.tyd-3d::after{width:48px;height:48px;right:12px;bottom:12px;background-size:25px}}
 @media (prefers-reduced-motion:reduce){.tyd-pc>.tyd-3d::after{animation:none}}
+/* 타입 목록 카드: 위 평면도, 아래 행·열 맞춘 정보 */
+.ty-list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.ty-list .ty-card{display:flex;flex-direction:column;border-radius:20px}
+.ty-list .ty-im{display:flex;align-items:center;justify-content:center;height:230px;padding:12px;border-right:0;border-bottom:1px solid #ece4d6}
+.ty-list .ty-im img{width:auto;max-width:100%;max-height:100%;height:auto;object-fit:contain}
+.ty-list .ty-i{display:flex;flex-direction:column;gap:10px;flex:1;padding:16px 18px 18px}
+.ty-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ty-list .ty-n{font-size:28px}
+.ty-ar{font-size:17px;font-weight:700;color:#7a5a2a;white-space:nowrap}
+.ty-s{font-size:16px;font-weight:600;color:#4a433b;word-break:keep-all}
+.ty-t{display:flex;flex-direction:column;border-top:1px solid #ece4d6}
+.ty-t .r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid #ece4d6}
+.ty-t i{font-style:normal;font-size:16px;font-weight:600;color:#4a433b}
+.ty-t b{font-size:19px;font-weight:800;color:#1a1714;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ty-t b.g{color:#7a5a2a}
+.ty-list .ty-go{margin-top:auto;min-height:52px}
+@media (max-width:640px){.ty-list{grid-template-columns:1fr;gap:14px}.ty-list .ty-im{height:210px}.ty-list .ty-n{font-size:26px}.ty-t b{font-size:18px}}
