@@ -3272,3 +3272,13 @@ button.vlet.vlet2,.hd.solid:not(.ondk) .vlet.vlet2{width:70px;height:46px}
 @media(min-width:901px){
   body.scr .hd.solid,body.scr .hd.solid:not(.ondk),body.scr .hd.solid.ondk,body.sec-on .hd.solid:not(.ondk),body.sec-on .hd.solid.ondk,body.svc-on .hd.solid:not(.ondk){background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 }
+
+/* v200 — PC: 투명한 상단 메뉴, 아래 화면 밝기에 따라 글씨색 전환 + 가장자리 번짐으로 항상 또렷하게 */
+@media(min-width:901px){
+  .hd .hd-logo,.hd .hd-logo .hl-m,.hd .hd-logo .hl-w,.hd .hd-logo .hl-b,.hd .hd-tel,.hd .menu-btn{transition:color .35s,text-shadow .35s,filter .35s}
+  .hd:not(.ondk) .hd-logo,.hd:not(.ondk) .hd-logo .hl-m,.hd:not(.ondk) .hd-logo .hl-w,.hd:not(.ondk) .hd-logo .hl-b,.hd:not(.ondk) .hd-tel,.hd:not(.ondk) .menu-btn{color:#2a1d06!important;animation:none;text-shadow:0 0 3px #fffdf8,0 0 8px #fffdf8,0 0 16px #fffdf8!important}
+  .hd:not(.ondk) .hd-logo .vlm,.hd:not(.ondk) .hd-tel svg,.hd:not(.ondk) .menu-btn{filter:drop-shadow(0 0 3px #fffdf8) drop-shadow(0 0 8px #fffdf8)!important}
+  .hd.ondk .hd-logo,.hd.ondk .hd-logo .hl-m,.hd.ondk .hd-logo .hl-w,.hd.ondk .hd-logo .hl-b,.hd.ondk .hd-tel,.hd.ondk .menu-btn{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.6)!important}
+  .hd.ondk .hd-logo .vlm,.hd.ondk .hd-tel svg,.hd.ondk .menu-btn{filter:drop-shadow(0 1px 3px rgba(0,0,0,.85))!important}
+  body:not(.sec-on) .hd:not(.solid):not(.ondk) .hd-logo{opacity:0}
+}

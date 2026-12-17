@@ -53,7 +53,21 @@ window.VLG=(function(){
     if(!touchDev)par()}
   // 휴대폰: 메뉴 바 배경이 투명하므로 아래 화면이 어두우면 글씨를 밝게
   var dkSecs=$$('.hero,.sec.dark,.band,.cta,.ft,.sv-hero,.vr-full,.lf-fr,.lf-mi,#tour'),mqM=window.matchMedia('(max-width:900px)');
-  function hdDark(){var p=hd.offsetHeight/2,dk=false;
+  // PC: 메뉴 바 바탕이 투명 → 로고·전화번호 바로 아래 화면을 실제로 읽어 어두우면 밝은 글씨, 밝으면 어두운 글씨
+  function pcLum(x,y){var els=document.elementsFromPoint(x,y);
+    for(var i=0;i<els.length;i++){var e=els[i];if(hd.contains(e))continue;var t=e.tagName;
+      if(t==='IMG'||t==='VIDEO'||t==='CANVAS'||t==='PICTURE'||t==='IFRAME')return 0;
+      var cs=getComputedStyle(e);if(cs.position==='fixed'&&!e.closest('main'))continue;
+      var bi=cs.backgroundImage,src=(bi&&bi!=='none')?bi:cs.backgroundColor;
+      if(bi&&bi.indexOf('url(')>-1)return 0;
+      var m=/rgba?\(([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s\/]+([\d.]+))?/.exec(src);
+      if(!m||(m[4]!==undefined&&parseFloat(m[4])<.5))continue;
+      return .299*m[1]+.587*m[2]+.114*m[3]}
+    return 255}
+  function pcDk(){var y=hd.offsetHeight/2,dk=false,q=[hd.querySelector('.hd-logo'),hd.querySelector('.hd-tel')];
+    for(var i=0;i<q.length;i++){if(!q[i])continue;var r=q[i].getBoundingClientRect();if(!r.width)continue;if(pcLum(r.left+r.width/2,y)<150)dk=true}
+    return dk}
+  function hdDark(){if(!mqM.matches){hd.classList.toggle('ondk',pcDk());return}var p=hd.offsetHeight/2,dk=false;
     for(var i=0;i<dkSecs.length;i++){var r=dkSecs[i].getBoundingClientRect();if(r.top<=p&&r.bottom>p){dk=true;break}}hd.classList.toggle('ondk',dk)}
   // 스크롤 이벤트마다 계산하지 않고 화면 1프레임에 한 번만 → 끊김 방지
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
