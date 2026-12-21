@@ -3378,3 +3378,111 @@ button.vlet.vlet2,.hd.solid:not(.ondk) .vlet.vlet2{width:70px;height:46px}
 @media(max-width:340px){
   .mn-c em,.nw-c em{font-size:14px;letter-spacing:-.05em}
 }
+/* v218 — 상담·방문 예약 폼 간소화: 칸마다 있던 카드·아이콘을 없애고 한 장의 카드에 담음 (안내 글·전화 버튼도 한 줄씩으로) */
+.vrl .vr-intro.v4{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 24px;padding:34px 4px 20px;border-bottom:0}
+.vr-intro.v4 .vr-kk{display:none}
+.vr-intro.v4 .vr-h2{grid-column:1;grid-row:1;font-size:30px;line-height:1.3}
+.vr-intro.v4 .vr-lead{grid-column:1;grid-row:2;margin:0;font-size:18px;line-height:1.55;color:#3d372f;word-break:keep-all}
+.vr-intro.v4 .vr-lead br{display:none}
+.vr-intro.v4 .vr-call{grid-column:2;grid-row:1/span 2;width:auto;gap:14px;padding:12px 20px;border-radius:14px;background:#fff;border:1.5px solid #1c1a17;box-shadow:none}
+.vr-intro.v4 .vr-call span{font-size:16px;letter-spacing:0;color:#5a4a2c;font-weight:600}
+.vr-intro.v4 .vr-call span::before{background:#7a5a22}
+.vr-intro.v4 .vr-call b{font-size:25px;color:#1c1a17}
+.vr-intro.v4 .vr-badges{grid-column:1/-1;grid-row:3;gap:0;margin-top:4px}
+.vr-intro.v4 .vr-badges li{padding:0;border:0;border-radius:0;background:none;font-size:15.5px;font-weight:600;color:#6a5a3c}
+.vr-intro.v4 .vr-badges li::before{display:none}
+.vr-intro.v4 .vr-badges li+li::before{content:"·";display:inline;position:static;width:auto;height:auto;margin:0 8px;border-radius:0;background:none}
+#vrForm.v4{grid-template-columns:1fr 1fr;gap:18px 14px;padding:26px 26px 28px;background:#fff;border:1px solid #e0d6c2;border-radius:20px;box-shadow:0 6px 24px rgba(28,26,23,.06)}
+#vrForm.v4>*{grid-column:1/-1;min-width:0}
+#vrForm.v4>.vr-q:has(#vrName){grid-column:1}
+#vrForm.v4>.vr-q:has(#vrPhone){grid-column:2}
+#vrForm.v4 .vr-q{margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+#vrForm.v4 .vr-gi{display:none}
+#vrForm.v4 .vr-q>label:not(.vr-o),#vrForm.v4 .vr-q>legend:not(.vr-sr){display:block;margin:0 0 8px;padding:0;font-size:18px;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:#1c1a17}
+#vrForm.v4 .vr-q>legend:not(.vr-sr){float:left;width:100%}
+#vrForm.v4 .vr-q>legend+*{clear:both}
+#vrForm .vr-q>legend.vr-sr{float:none;width:1px;margin:0;padding:0}
+#vrForm.v4 legend small{margin-left:8px;padding:0;background:none;border-radius:0;font-size:14.5px;font-weight:600;color:#7a6f5e}
+#vrForm.v4 input[type=text],#vrForm.v4 input[type=tel],#vrForm.v4 input[type=date],#vrForm.v4 select{min-height:56px;padding:12px 16px;font-size:19px;border:1.5px solid #cfc4ae;border-radius:12px}
+#vrForm.v4 select{background-position:calc(100% - 22px) 24px,calc(100% - 15px) 24px;padding-right:40px}
+#vrForm.v4 input:focus,#vrForm.v4 select:focus{border-color:#7a5a22}
+#vrForm.v4 .vr-q.bad input[type=text],#vrForm.v4 .vr-q.bad input[type=tel],#vrForm.v4 .vr-q.bad input[type=date]{border-color:#b3261e;box-shadow:inset 0 0 0 1px #b3261e}
+#vrForm.v4 .vr-e{margin:8px 0 0;font-size:16px}
+#vrForm.v4 .vr-q.bad .vr-agl input{outline:2px solid #b3261e;outline-offset:2px}
+#vrForm.v4 .vr-more{margin-top:2px;border:0;border-top:1px solid #ebe3d2;border-radius:0;background:none;overflow:visible}
+#vrForm.v4 .vr-more>summary{gap:10px;padding:16px 0 0;border:0;font-size:17px;line-height:1.4;color:#3d372f}
+#vrForm.v4 .vr-more>summary small{order:1;margin:0;padding:3px 10px;font-size:13.5px;background:#f6efe1;border:0;color:#7a5a22}
+#vrForm.v4 .vr-more>summary>span:not(.vr-mp){order:2;flex:1;min-width:0}
+#vrForm.v4 .vr-mp{order:3;width:28px;height:28px;background:#f1e8d6}
+#vrForm.v4 .vr-mp::before,#vrForm.v4 .vr-mp::after{background:#1c1a17;height:2px;margin-top:-1px}
+#vrForm.v4 .vr-mi{gap:18px;padding:20px 0 2px}
+#vrForm.v4 .vr-tiles{gap:8px}
+#vrForm.v4 .vr-t{min-height:52px;padding:6px 10px;border:1.5px solid #d6ccb8;border-radius:12px;background:#fff}
+#vrForm.v4 .vr-t>span{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 7px}
+#vrForm.v4 .vr-t strong{font-size:18px;font-weight:700}
+#vrForm.v4 .vr-t>span>small{font-size:15px;font-weight:500;color:#6b6356}
+#vrForm.v4 .vr-ty{padding:9px 4px 8px}
+#vrForm.v4 .vr-ty>span{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:1px}
+#vrForm.v4 .vr-ty em.pr{margin-top:1px;font-size:15px}
+#vrForm.v4 .vr-t:has(input:checked){border-color:#1c1a17;background:#1c1a17}
+#vrForm.v4 .vr-t:has(input:checked) strong,#vrForm.v4 .vr-t:has(input:checked)>span>small{color:#fff}
+#vrForm.v4 .vr-t:has(input:checked) em.pr{color:#f0d9a4}
+#vrForm.v4 .vr-t:has(input:checked)::after{top:4px;right:5px;width:16px;height:16px;background-size:10px}
+#vrForm.v4 .vr-tip{margin:8px 0 0;font-size:14.5px}
+#vrForm.v4 .vr-2{grid-template-columns:1fr 1fr;gap:8px}
+#vrForm.v4 .vr-f>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#vrForm.v4 .vr-meal{min-height:0;margin:12px 0 0;padding:0;gap:10px;border:0;border-radius:0;background:none;box-shadow:none}
+#vrForm.v4 .vr-meal input{width:24px;height:24px}
+#vrForm.v4 .vr-meal>span{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-size:17px}
+#vrForm.v4 .vr-meal small{font-size:15px;font-weight:600;color:#7a5a22}
+#vrForm.v4 .vr-mn{margin:8px 0 0;font-size:15.5px}
+#vrForm.v4 .vr-ag{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding-top:16px;border-top:1px solid #ebe3d2}
+#vrForm.v4 .vr-agl{flex:1 1 auto;min-height:0;margin:0;padding:0;gap:10px;box-shadow:none}
+#vrForm.v4 .vr-agl input{width:24px;height:24px}
+#vrForm.v4 .vr-agl>span{font-size:17px;gap:4px}
+#vrForm.v4 .vr-dt{margin:0}
+#vrForm.v4 .vr-dt summary{font-size:15px}
+#vrForm.v4 .vr-dt[open],#vrForm.v4 .vr-ag .vr-e{flex-basis:100%}
+#vrForm.v4 .vr-go{min-height:62px;margin-top:2px;border:0;border-radius:14px;background:#1c1a17;color:#fff;font-size:21px;letter-spacing:0;box-shadow:none}
+#vrForm.v4 .vr-go:hover{background:#3a2c14}
+@media(min-width:701px){
+  #vrForm.v4 .vr-mi{gap:14px}
+  #vrForm.v4 .vr-mi>div.vr-q{display:grid;grid-template-columns:124px 1fr;align-items:center}
+  #vrForm.v4 .vr-mi>div.vr-q>label{margin:0}
+  #vrForm.v4 .vr-mi>div.vr-q>.vr-e{grid-column:2}
+  #vrForm.v4 .vr-mi>fieldset.vr-q>legend{width:124px;margin:0;padding-top:13px}
+  #vrForm.v4 .vr-mi>fieldset.vr-q>legend small{display:block;margin:2px 0 0}
+  #vrForm.v4 .vr-mi>fieldset.vr-q>legend+*{clear:none}
+  #vrForm.v4 .vr-mi>fieldset.vr-q>*:not(legend){margin-left:124px}
+}
+@media(max-width:700px){
+  .vrl .vr-intro.v4{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:26px 0 16px}
+  .vr-intro.v4 .vr-h2{font-size:26px}
+  .vr-intro.v4 .vr-lead{font-size:17px}
+  .vr-intro.v4 .vr-call{order:3;justify-content:space-between;margin-top:6px;padding:12px 16px}
+  .vr-intro.v4 .vr-call b{font-size:24px}
+  .vr-intro.v4 .vr-badges{order:4;margin-top:2px}
+  .vr-intro.v4 .vr-badges li{font-size:15px}
+  .vr-intro.v4 .vr-badges li+li::before{margin:0 6px}
+  #vrForm.v4{grid-template-columns:1fr;gap:16px;padding:20px 16px 22px;border-radius:18px}
+  #vrForm.v4>.vr-q:has(#vrName),#vrForm.v4>.vr-q:has(#vrPhone){grid-column:1}
+  #vrForm.v4 .vr-more>summary{font-size:16px}
+  #vrForm.v4 .vr-mi{gap:16px;padding-top:18px}
+  #vrForm.v4 .vr-t>span{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:0}
+  #vrForm.v4 .vr-t{min-height:60px}
+  #vrForm.v4 .vr-tiles.c3{gap:6px}
+  #vrForm.v4 .vr-ty strong{font-size:17px}
+  #vrForm.v4 .vr-ty>span>small{font-size:13.5px;letter-spacing:-.03em}
+  #vrForm.v4 .vr-ty em.pr{font-size:14.5px}
+  #vrForm.v4 .vr-agl>span{font-size:16px}
+}
+@media(max-width:380px){
+  #vrForm.v4{padding:18px 13px 20px}
+  #vrForm.v4 .vr-2{grid-template-columns:1fr}
+  #vrForm.v4 .vr-t>span>small{font-size:14px}
+  #vrForm.v4 .vr-ty>span>small{font-size:12.5px}
+  #vrForm.v4 .vr-more>summary{font-size:15px;gap:8px}
+}
+@media(max-width:340px){
+  #vrForm.v4 .vr-ty>span>small{font-size:12px;letter-spacing:-.06em}
+}
