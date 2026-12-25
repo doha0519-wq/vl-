@@ -1,3 +1,5 @@
+/* 자동완성·붙여넣기 번호 정리: +82 10-1234-5678 → 01012345678 */
+window.VLtel=function(v){var d=String(v||'').replace(/\D/g,'');if(/^0082/.test(d))d=d.slice(2);if(/^820?1\d{8,9}$/.test(d))d='0'+d.slice(2).replace(/^0/,'');else if(/^1[016789]\d{7,8}$/.test(d)&&d.length>=9)d='0'+d;return d.slice(0,11)};
 // VL르웨스트 안내 — 인트로·히어로 필름 위치 자막·실제 비용 계산기·갤러리·탭·모션·글자 크기
 window.VLG=(function(){
   // 열린 창마다 뒤로가기 한 칸 (열 때 손가락으로 누른 순간에만 기록 → 크롬이 건너뛰지 않음)
@@ -547,7 +549,7 @@ window.VLG=(function(){
     L.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=(ml&&ml.checked)?(v==='16:00'?'오후 4시 (16:00)':'오후 5시 (17:00)'):v;tm.appendChild(o)});
     tm.value=L.indexOf(keep)>-1?keep:'';if(mn)mn.hidden=!(ml&&ml.checked)}
   times();if(ml)ml.addEventListener('change',times);
-  ph.addEventListener('input',function(){var d=ph.value.replace(/\D/g,'').slice(0,11);
+  ph.addEventListener('input',function(){var d=window.VLtel(ph.value);
     ph.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.length<11?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7)});
   function mark(box,bad){var e=box.querySelector('.vr-e');box.classList.toggle('bad',bad);if(e)e.hidden=!bad;return bad}
   function vals(n){return Array.prototype.slice.call(f.querySelectorAll('[name="'+n+'"]:checked')).map(function(x){return x.value})}
@@ -1111,7 +1113,7 @@ window.VLG=(function(){
   var URL_='https://script.google.com/macros/s/AKfycbxMDlRB4PNLtyFxepKD2jPlbIzJ8m4BGzJbm7BemIs6In_9erInn_JxeQkNzqC5BoBAGg/exec';
   var ph=document.getElementById('hqPhone'),go=document.getElementById('hqGo'),ag=document.getElementById('hqAgree'),m=document.getElementById('hqMsg'),busy=false;
   function say(t,bad){m.innerHTML=t;m.classList.toggle('bad',!!bad);m.hidden=!t}
-  ph.addEventListener('input',function(){var d=ph.value.replace(/\D/g,'').slice(0,11);
+  ph.addEventListener('input',function(){var d=window.VLtel(ph.value);
     ph.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.length<11?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);say('')});
   ag.addEventListener('change',function(){say('')});
   f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
@@ -1130,16 +1132,16 @@ window.VLG=(function(){
 
 /* v220 PC: 빠른 상담 카드. 첫 화면은 펼침, 아래로 내려가면 버튼으로 접힘 */
 (function(){var f=document.getElementById('hqForm'),go=document.getElementById('hqGo');if(!f||!go||!window.matchMedia)return;
-  var home=f.parentNode,next=f.nextSibling,row=f.querySelector('.hq-r'),more=f.querySelector('.hq-p'),ph=document.getElementById('hqPhone'),mq=window.matchMedia('(min-width:901px)'),pick=null;
-  var x=document.createElement('button');x.type='button';x.className='hq-x';x.textContent='접기';x.setAttribute('aria-label','빠른 상담 접기');f.appendChild(x);
+  var home=f.parentNode,next=f.nextSibling,row=f.querySelector('.hq-r'),more=f.querySelector('.hq-p'),ag=f.querySelector('.hq-a'),msg=document.getElementById('hqMsg'),ph=document.getElementById('hqPhone'),mq=window.matchMedia('(min-width:901px)'),pick=null;
+  var x=document.createElement('button');x.type='button';x.className='hq-x';x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';x.title='접기';x.setAttribute('aria-label','빠른 상담 접기');f.appendChild(x);
   var tab=document.createElement('button');tab.type='button';tab.className='hq-tab';tab.setAttribute('aria-controls','hqForm');
-  tab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2L21 14.5v3A2.5 2.5 0 0 1 18.5 20C10.5 20 4 13.5 4 5.5A2.5 2.5 0 0 1 6.5 3z"/></svg>빠른 상담';
+  tab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2L21 14.5v3A2.5 2.5 0 0 1 18.5 20C10.5 20 4 13.5 4 5.5A2.5 2.5 0 0 1 6.5 3z"/></svg>빠른 상담<svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14.5l6-6 6 6"/></svg>';
   function draw(){if(!mq.matches)return;
     var top=!document.body.classList.contains('sec-on')&&(window.scrollY||0)<window.innerHeight*.4,roomy=window.innerWidth>=1200&&window.innerHeight>=640;
     var open=pick!==null?pick:(f.contains(document.activeElement)||(ph.value&&!go.hidden&&!f.classList.contains('hq-off'))||(top&&roomy));
     f.classList.toggle('hq-off',!open);tab.classList.toggle('on',!open);tab.setAttribute('aria-expanded',open?'true':'false')}
-  function place(){if(mq.matches){f.classList.add('hq-fix');f.insertBefore(go,more);document.body.appendChild(f);document.body.appendChild(tab);draw()}
-    else{f.classList.remove('hq-fix','hq-off');tab.classList.remove('on');row.appendChild(go);home.insertBefore(f,next)}}
+  function place(){if(mq.matches){f.classList.add('hq-fix');ph.placeholder='휴대폰 번호를 입력해 주세요';f.insertBefore(more,ag.nextSibling);f.insertBefore(msg,more.nextSibling);f.insertBefore(go,msg.nextSibling);document.body.appendChild(f);document.body.appendChild(tab);draw()}
+    else{f.classList.remove('hq-fix','hq-off');tab.classList.remove('on');ph.placeholder='010-0000-0000';row.appendChild(go);f.insertBefore(msg,ag);f.insertBefore(more,ag.nextSibling);home.insertBefore(f,next)}}
   x.addEventListener('click',function(){pick=false;draw();tab.focus()});
   tab.addEventListener('click',function(){pick=true;draw();ph.focus()});
   window.addEventListener('scroll',draw,{passive:true});window.addEventListener('resize',draw);
