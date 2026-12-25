@@ -1122,8 +1122,28 @@ window.VLG=(function(){
     busy=true;go.disabled=true;go.textContent='접수 중';say('');
     fetch(URL_,{method:'POST',body:b}).then(function(r){return r.json()}).then(function(j){if(!j||j.result!=='ok')throw 0;
       if(window.VLconv)window.VLconv('lead');
-      f.querySelector('.hq-r').hidden=true;f.querySelector('.hq-a').hidden=true;f.querySelector('.hq-p').hidden=true;say('접수했습니다. '+ph.value+' 번호로 전화드리겠습니다.');
+      f.querySelector('.hq-r').hidden=true;f.querySelector('.hq-a').hidden=true;f.querySelector('.hq-p').hidden=true;go.hidden=true;say('접수했습니다. '+ph.value+' 번호로 전화드리겠습니다.');
     }).catch(function(){say('접수가 되지 않았습니다. <a href="tel:1666-9389">1666-9389</a>로 전화 주세요.',true)
     }).then(function(){busy=false;go.disabled=false;go.textContent='전화 받기'});
   });
+})();
+
+/* v220 PC: 빠른 상담 카드. 첫 화면은 펼침, 아래로 내려가면 버튼으로 접힘 */
+(function(){var f=document.getElementById('hqForm'),go=document.getElementById('hqGo');if(!f||!go||!window.matchMedia)return;
+  var home=f.parentNode,next=f.nextSibling,row=f.querySelector('.hq-r'),more=f.querySelector('.hq-p'),ph=document.getElementById('hqPhone'),mq=window.matchMedia('(min-width:901px)'),pick=null;
+  var x=document.createElement('button');x.type='button';x.className='hq-x';x.textContent='접기';x.setAttribute('aria-label','빠른 상담 접기');f.appendChild(x);
+  var tab=document.createElement('button');tab.type='button';tab.className='hq-tab';tab.setAttribute('aria-controls','hqForm');
+  tab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2L21 14.5v3A2.5 2.5 0 0 1 18.5 20C10.5 20 4 13.5 4 5.5A2.5 2.5 0 0 1 6.5 3z"/></svg>빠른 상담';
+  function draw(){if(!mq.matches)return;
+    var top=!document.body.classList.contains('sec-on')&&(window.scrollY||0)<window.innerHeight*.4,roomy=window.innerWidth>=1200&&window.innerHeight>=640;
+    var open=pick!==null?pick:(f.contains(document.activeElement)||(ph.value&&!go.hidden&&!f.classList.contains('hq-off'))||(top&&roomy));
+    f.classList.toggle('hq-off',!open);tab.classList.toggle('on',!open);tab.setAttribute('aria-expanded',open?'true':'false')}
+  function place(){if(mq.matches){f.classList.add('hq-fix');f.insertBefore(go,more);document.body.appendChild(f);document.body.appendChild(tab);draw()}
+    else{f.classList.remove('hq-fix','hq-off');tab.classList.remove('on');row.appendChild(go);home.insertBefore(f,next)}}
+  x.addEventListener('click',function(){pick=false;draw();tab.focus()});
+  tab.addEventListener('click',function(){pick=true;draw();ph.focus()});
+  window.addEventListener('scroll',draw,{passive:true});window.addEventListener('resize',draw);
+  new MutationObserver(draw).observe(document.body,{attributes:true,attributeFilter:['class']});
+  if(mq.addEventListener)mq.addEventListener('change',place);else mq.addListener(place);
+  place();
 })();
