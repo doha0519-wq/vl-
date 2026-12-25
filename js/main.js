@@ -1130,36 +1130,37 @@ window.VLG=(function(){
   });
 })();
 
-/* 빠른 상담 카드. PC: 오른쪽 아래 카드(아래로 내려가면 버튼으로 접힘) / 모바일: 첫 화면은 제목 위 카드, 아래로 내려가면 버튼 → 아래에서 올라오는 카드 */
+/* 빠른 상담 카드. PC: 오른쪽 아래 카드 / 모바일: 오른쪽 끝에 붙은 카드, 화살표로 옆으로 접힘. 첫 화면은 펼침, 다른 화면은 접힘 */
 (function(){var f=document.getElementById('hqForm'),go=document.getElementById('hqGo');if(!f||!go||!window.matchMedia)return;
-  var home=f.parentNode,next=f.nextSibling,row=f.querySelector('.hq-r'),more=f.querySelector('.hq-p'),ag=f.querySelector('.hq-a'),msg=document.getElementById('hqMsg'),ph=document.getElementById('hqPhone'),mq=window.matchMedia('(min-width:901px)'),pick=null;
+  var more=f.querySelector('.hq-p'),ag=f.querySelector('.hq-a'),msg=document.getElementById('hqMsg'),ph=document.getElementById('hqPhone'),mq=window.matchMedia('(min-width:901px)'),B=document.body,pick=null,was=null;
   var x=document.createElement('button');x.type='button';x.className='hq-x';x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';x.title='접기';x.setAttribute('aria-label','빠른 상담 접기');f.appendChild(x);
-  var tab=document.createElement('button');tab.type='button';tab.className='hq-tab';tab.setAttribute('aria-controls','hqForm');
-  tab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2L21 14.5v3A2.5 2.5 0 0 1 18.5 20C10.5 20 4 13.5 4 5.5A2.5 2.5 0 0 1 6.5 3z"/></svg>빠른 상담<svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14.5l6-6 6 6"/></svg>';
-  document.body.appendChild(tab);
-  function flag(open){tab.classList.toggle('on',!open);tab.setAttribute('aria-expanded',open?'true':'false')}
-  function inline(){if(f.parentNode!==home)home.insertBefore(f,next);f.classList.remove('hq-sheet')}
-  function draw(){var top=!document.body.classList.contains('sec-on')&&(window.scrollY||0)<window.innerHeight*.4,foc=f.contains(document.activeElement);
-    if(mq.matches){var roomy=window.innerWidth>=1200&&window.innerHeight>=640,open=pick!==null?pick:(foc||(ph.value&&!go.hidden&&!f.classList.contains('hq-off'))||(top&&roomy));
-      f.classList.toggle('hq-off',!open);flag(open);return}
-    var sheet=f.classList.contains('hq-sheet');
-    if(top&&!(sheet&&foc)){pick=null;inline();flag(true);return}
-    if(!sheet&&foc){flag(true);return}
-    if(pick){if(!sheet){f.classList.add('hq-sheet');document.body.appendChild(f)}}else inline();
-    flag(!!pick);
-    /* 누르는 칸이 모인 메뉴·소식 화면에서는 버튼이 칸을 가리지 않게 숨김 */
-    if(!pick&&!document.body.classList.contains('sec-on')){var y=window.innerHeight-130;if(Array.prototype.some.call(document.querySelectorAll('main>section'),function(s){if(s.id!=='menu'&&s.id!=='news')return false;var r=s.getBoundingClientRect();return r.height>0&&r.top<y&&r.bottom>y}))tab.classList.remove('on')}}
-  function place(){pick=null;f.classList.remove('hq-off','hq-sheet');
-    if(mq.matches){f.classList.add('hq-fix');ph.placeholder='휴대폰 번호를 입력해 주세요';f.insertBefore(more,ag.nextSibling);f.insertBefore(msg,more.nextSibling);f.insertBefore(go,msg.nextSibling);document.body.appendChild(f)}
-    else{f.classList.remove('hq-fix');ph.placeholder='휴대폰 번호 입력';row.appendChild(go);f.insertBefore(msg,ag);f.insertBefore(more,ag.nextSibling);inline()}
-    draw()}
-  x.addEventListener('click',function(){pick=false;x.blur();draw();try{tab.focus({preventScroll:true})}catch(e){}});
-  tab.addEventListener('click',function(){pick=true;draw();try{ph.focus({preventScroll:true})}catch(e){}});
-  window.addEventListener('scroll',draw,{passive:true});window.addEventListener('resize',draw);
-  f.addEventListener('focusout',function(){setTimeout(draw,0)});
-  new MutationObserver(draw).observe(document.body,{attributes:true,attributeFilter:['class']});
-  if(mq.addEventListener)mq.addEventListener('change',place);else mq.addListener(place);
+  var tab=document.createElement('button');tab.type='button';tab.className='hq-tab';tab.setAttribute('aria-controls','hqForm');tab.setAttribute('aria-label','빠른 상담 열기');
+  tab.innerHTML='<svg class="tel" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2L21 14.5v3A2.5 2.5 0 0 1 18.5 20C10.5 20 4 13.5 4 5.5A2.5 2.5 0 0 1 6.5 3z"/></svg><span></span><svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14.5l6-6 6 6"/></svg>';
+  var lab=tab.querySelector('span'),cp=document.querySelector('#top .hcp');
+  f.insertBefore(more,ag.nextSibling);f.insertBefore(msg,more.nextSibling);f.insertBefore(go,msg.nextSibling);B.appendChild(f);B.appendChild(tab);
+  function tog(e,c,v){if(e.classList.contains(c)!==v)e.classList.toggle(c,v)}
+  /* 모바일 메뉴·소식 화면에서는 버튼이 누르는 칸의 글자를 가리지 않게 숨김 */
+  function tiles(){if(B.classList.contains('sec-on'))return false;var y=window.innerHeight-130;return ['menu','news'].some(function(i){var s=document.getElementById(i);if(!s)return false;var r=s.getBoundingClientRect();return r.height>0&&r.top<y&&r.bottom>y})}
+  function draw(){var top=!B.classList.contains('sec-on')&&(window.scrollY||0)<window.innerHeight*.4,pc=mq.matches,foc=pc?f.contains(document.activeElement)&&document.activeElement!==x:document.activeElement===ph,open;
+    if(pc)open=pick!==null?pick:(foc||(ph.value&&!go.hidden&&!f.classList.contains('hq-off'))||(top&&window.innerWidth>=1200&&window.innerHeight>=640));
+    else{if(was!==null&&was!==top&&pick&&!foc)pick=null;was=top;
+      open=pick!==null?pick:(foc||(top&&window.innerHeight>=560&&!B.classList.contains('hm-open')))}
+    open=!!open;tog(f,'hq-off',!open);tog(tab,'on',!open&&!(!pc&&tiles()));tab.setAttribute('aria-expanded',open?'true':'false');
+    if(!pc)B.style.setProperty('--hqh',Math.max(0,Math.min(f.offsetHeight,window.innerHeight-184-(cp?cp.offsetHeight:0)))+'px');tog(B,'hq-open',open&&!pc)}
+  function place(){var pc=mq.matches;pick=null;was=null;tog(f,'hq-fix',pc);tog(f,'hq-side',!pc);
+    ph.placeholder=pc?'휴대폰 번호를 입력해 주세요':'휴대폰 번호 입력';
+    lab.innerHTML=pc?'빠른 상담':'<i>빠른</i><i>상담</i>';tab.insertBefore(tab.querySelector('.up'),pc?null:lab);draw();lift()}
   /* 휴대폰 자판이 올라오면 카드도 자판 위로 */
-  var vv=window.visualViewport;if(vv){var lift=function(){var k=Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop)),up=!mq.matches&&vv.scale<1.05&&k>120;f.classList.toggle('hq-kb',up);f.style.setProperty('--kb',up?k+'px':'0px')};vv.addEventListener('resize',lift);vv.addEventListener('scroll',lift)}
+  var vv=window.visualViewport;
+  function lift(){if(mq.matches){tog(f,'hq-kb',false);return}var foc=document.activeElement===ph,k=vv?Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop)):0,ok=!vv||vv.scale<1.05;
+    f.style.setProperty('--kb',(k>120?k:0)+'px');tog(f,'hq-kb',foc&&ok&&(k>120||window.innerHeight<460))}
+  x.addEventListener('click',function(){pick=false;x.blur();draw();try{tab.focus({preventScroll:true})}catch(e){}});
+  tab.addEventListener('click',function(){pick=true;draw();if(mq.matches)try{ph.focus({preventScroll:true})}catch(e){}});
+  window.addEventListener('scroll',draw,{passive:true});window.addEventListener('resize',function(){draw();lift()});
+  f.addEventListener('focusin',lift);f.addEventListener('focusout',function(){setTimeout(function(){draw();lift()},0)});
+  if(vv){vv.addEventListener('resize',lift);vv.addEventListener('scroll',lift)}
+  if(window.ResizeObserver)new ResizeObserver(draw).observe(f);
+  new MutationObserver(draw).observe(B,{attributes:true,attributeFilter:['class']});
+  if(mq.addEventListener)mq.addEventListener('change',place);else mq.addListener(place);
   place();
 })();
