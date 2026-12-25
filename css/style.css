@@ -3557,4 +3557,41 @@ body .hq.hq-fix.hq-off{display:none}
 body:has(#visit.show) .hq.hq-fix,body:has(#visit.show) .hq-tab{display:none}
 }
 @media (min-width:901px) and (prefers-reduced-motion:reduce){body .hq.hq-fix{animation:none}}
+/* v222 모바일: PC와 같은 흰 카드 */
+@media (max-width:900px){
+body .hq{box-sizing:border-box;width:100%;max-width:460px;margin:0 0 22px;padding:14px 14px 12px;background:#fff;color:#1c1712;border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.32)}
+.hq .hq-l{margin:0 0 10px;font-size:16px;line-height:1.4;color:#5b5145;text-shadow:none}
+.hq .hq-l b{display:inline;margin-right:8px;font-size:21px;color:#1c1712;letter-spacing:-.03em}
+.hq .hq-r{height:54px;gap:8px;background:none}
+.hq .hq-r input{padding:0 12px;border:1.5px solid #9a8660;border-radius:12px;background:#fbf9f4;font-size:20px;letter-spacing:-.01em}
+.hq .hq-r input::placeholder{font-size:18px;color:#6e655a;letter-spacing:-.03em}
+.hq .hq-r input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #fbf9f4 inset;-webkit-text-fill-color:#1c1712}
+.hq .hq-r input:focus{border-color:#1c1712;outline:3px solid #e2bf78;outline-offset:0}
+.hq .hq-r button{padding:0 15px;border-radius:12px;background:#1f1a15;color:#f3dfb4;font-size:18.5px;letter-spacing:-.02em}
+.hq .hq-a{align-items:flex-start;gap:10px;min-height:48px;margin:12px 0 0;font-size:16px;line-height:24px;word-break:keep-all;color:#3a332b;text-shadow:none}
+.hq .hq-a input{width:24px;height:24px;accent-color:#7a5a2a}
+.hq .hq-a span{max-width:238px}
+.hq .hq-p{position:relative;margin:-34px 0 0;font-size:15.5px;line-height:24px;color:#5b5145;text-shadow:none;pointer-events:none}
+.hq .hq-p summary{width:max-content;margin-left:auto;padding:10px 2px 10px 12px;pointer-events:auto}
+.hq .hq-p u{text-underline-offset:3px}
+.hq .hq-p p{margin:0 0 4px;padding:10px 12px;border-radius:10px;background:#f6f1e6;line-height:1.5;word-break:keep-all;pointer-events:auto}
+.hq .hq-m{margin:10px 0 0;font-size:16.5px;word-break:keep-all;text-shadow:none}
+.hq .hq-m.bad{color:#a8281a}
+.hq :focus-visible,.hq-tab:focus-visible{outline:3px solid #7a5a2a;outline-offset:2px}
+body .hq.hq-sheet{position:fixed;left:12px;right:12px;bottom:calc(var(--bb) + 12px + env(safe-area-inset-bottom));z-index:88;width:auto;margin:0 auto;padding:16px 16px 12px;pointer-events:auto;box-shadow:0 14px 44px rgba(0,0,0,.4),0 0 0 1px rgba(28,23,18,.08);animation:hqin2 .25s ease-out}
+body .hq.hq-sheet.hq-kb{bottom:calc(var(--kb) + 8px);z-index:96}
+@keyframes hqin2{from{opacity:0;transform:translateY(14px)}}
+.hq-sheet .hq-l{padding:0 50px 0 0;margin-bottom:12px}
+.hq-sheet .hq-l b{display:block;margin:0}
+.hq-sheet .hq-x{display:flex;align-items:center;justify-content:center;position:absolute;top:14px;right:14px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#f3ecdd;color:#1c1712}
+.hq-x svg,.hq-tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hq-tab{position:fixed;right:12px;bottom:calc(var(--bb) + 12px + env(safe-area-inset-bottom));z-index:88;align-items:center;gap:7px;height:50px;padding:0 14px 0 15px;border:0;border-radius:25px;background:#e2bf78;color:#1c1712;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;font-size:17.5px;font-weight:700;letter-spacing:-.02em;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.hq-tab.on{display:flex}
+.hq-tab .up{width:18px;height:18px;stroke-width:2.4}
+body:has(#visit.show) .hq-sheet,body:has(#visit.show) .hq-tab{display:none}
+}
+/* 세로가 짧은 폰: 상단 메뉴와 겹치지 않게 위에서부터 배치 */
+@media (max-width:900px) and (max-height:760px){#top .hcp{top:82px;bottom:auto;transform:none}}
+@media (max-width:345px){.hq .hq-r{gap:6px}.hq .hq-r input{padding:0 9px;font-size:17px}.hq .hq-r input::placeholder{font-size:15.5px}.hq .hq-r button{padding:0 10px;font-size:17px}.hq .hq-l b{display:block}}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){body .hq.hq-sheet{animation:none}}
 @media print{.hq,.hq-tab{display:none!important}}
