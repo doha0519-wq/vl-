@@ -1105,3 +1105,25 @@ window.VLG=(function(){
     var go=function(){var a=document.querySelector('.bb a[href="#visit"]')||document.querySelector('main a[href="#visit"]');if(a)a.click();else location.hash='#visit'};
     setTimeout(go,60)},true);
 })();
+
+/* 첫 화면 빠른 상담: 전화번호 한 칸 → 방문 예약과 같은 웹앱으로 접수 */
+(function(){var f=document.getElementById('hqForm');if(!f)return;
+  var URL_='https://script.google.com/macros/s/AKfycbxMDlRB4PNLtyFxepKD2jPlbIzJ8m4BGzJbm7BemIs6In_9erInn_JxeQkNzqC5BoBAGg/exec';
+  var ph=document.getElementById('hqPhone'),go=document.getElementById('hqGo'),ag=document.getElementById('hqAgree'),m=document.getElementById('hqMsg'),busy=false;
+  function say(t,bad){m.innerHTML=t;m.classList.toggle('bad',!!bad);m.hidden=!t}
+  ph.addEventListener('input',function(){var d=ph.value.replace(/\D/g,'').slice(0,11);
+    ph.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.length<11?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);say('')});
+  ag.addEventListener('change',function(){say('')});
+  f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
+    if(!/^01[016789]-\d{3,4}-\d{4}$/.test(ph.value)){say('휴대폰 번호를 다시 확인해 주세요',true);ph.focus();return}
+    if(!ag.checked){say('동의 칸을 눌러 체크해 주세요',true);ag.focus();return}
+    var b=new URLSearchParams();
+    b.append('name','빠른상담');b.append('phone',ph.value);b.append('message','[첫 화면 빠른 상담] 전화 요청');b.append('agree','동의합니다');b.append('page',location.href);b.append('website',f.elements.website.value);
+    busy=true;go.disabled=true;go.textContent='접수 중';say('');
+    fetch(URL_,{method:'POST',body:b}).then(function(r){return r.json()}).then(function(j){if(!j||j.result!=='ok')throw 0;
+      if(window.VLconv)window.VLconv('lead');
+      f.querySelector('.hq-r').hidden=true;f.querySelector('.hq-a').hidden=true;f.querySelector('.hq-p').hidden=true;say('접수했습니다. '+ph.value+' 번호로 전화드리겠습니다.');
+    }).catch(function(){say('접수가 되지 않았습니다. <a href="tel:1666-9389">1666-9389</a>로 전화 주세요.',true)
+    }).then(function(){busy=false;go.disabled=false;go.textContent='전화 받기'});
+  });
+})();
