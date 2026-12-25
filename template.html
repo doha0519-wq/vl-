@@ -100,7 +100,7 @@
   <div class="hcp" aria-label="VL르웨스트 캠페인">
     <form class="hq" id="hqForm" novalidate aria-label="빠른 상담 신청">
       <label class="hq-l" for="hqPhone"><b>빠른 상담</b> 전화번호만 남겨 주세요</label>
-      <div class="hq-r"><input id="hqPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" aria-describedby="hqMsg"><button type="submit" id="hqGo">전화 받기</button></div>
+      <div class="hq-r"><input id="hqPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="20" placeholder="010-0000-0000" aria-describedby="hqMsg"><button type="submit" id="hqGo">전화 받기</button></div>
       <p class="hq-m" id="hqMsg" role="status" hidden></p>
       <label class="hq-a"><input id="hqAgree" name="agree" type="checkbox" aria-describedby="hqMsg"><span>상담 전화를 위한 전화번호 수집에 동의합니다</span></label>
       <details class="hq-p"><summary><u>자세히 보기</u></summary><p>수집 항목: 전화번호 · 목적: 상담 전화 · 보유기간: 신청 후 1년 이내. 동의하지 않으셔도 1666-9389로 상담받으실 수 있습니다.</p></details>
@@ -364,7 +364,7 @@
       <div class="vr-q"><label for="vrName"><b class="vr-gi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></b>성함 <span class="vr-s">*</span></label>
         <input id="vrName" name="name" type="text" autocomplete="name" maxlength="30" required placeholder="예) 홍길동"><p class="vr-e" hidden>성함을 적어 주세요</p></div>
       <div class="vr-q"><label for="vrPhone"><b class="vr-gi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.8" width="10" height="18.4" rx="2.2"/><path d="M10.5 18h3"/></svg></b>연락처 <span class="vr-s">*</span></label>
-        <input id="vrPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" required placeholder="010-0000-0000"><p class="vr-e" hidden>휴대폰 번호를 확인해 주세요 (예: 010-1234-5678)</p></div>
+        <input id="vrPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="20" required placeholder="010-0000-0000"><p class="vr-e" hidden>휴대폰 번호를 확인해 주세요 (예: 010-1234-5678)</p></div>
       <details class="vr-more">
         <summary><span class="vr-mp" aria-hidden="true"></span><span><b>더 알려 주시면</b> 상담이 빨라져요</span><small>선택</small></summary>
         <div class="vr-mi">
