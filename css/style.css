@@ -3598,5 +3598,22 @@ body.hq-open #top .hcp{bottom:calc(var(--hqh,250px) + 34px)}
 @media (max-height:420px){#top .hcp-k{display:none}}
 body.hq-open #top .scroll-cue{opacity:0}
 }
+/* v224 모바일 카드 크기 축소 */
+@media (max-width:900px){
+body .hq.hq-side{width:min(250px,calc(100vw - 58px));padding:12px 13px 13px 17px;border-radius:18px 0 0 18px}
+.hq-side .hq-l{margin-bottom:8px;font-size:15px;line-height:1.35}
+.hq-side .hq-l b{font-size:20px;line-height:1.25}
+.hq-side .hq-r{height:46px}
+.hq-side .hq-r input{padding:0 12px;border-radius:10px;font-size:19px}
+.hq-side .hq-r input::placeholder{font-size:16.5px}
+.hq-side .hq-a{gap:8px;min-height:42px;margin-top:9px;font-size:15px;line-height:21px}
+.hq-side .hq-a input{width:22px;height:22px}
+.hq-side .hq-p{margin:-29px 0 5px;font-size:14.5px;line-height:21px}
+.hq-side .hq-m{margin:2px 0 7px;font-size:15.5px}
+.hq-side #hqGo{height:46px;border-radius:10px;font-size:18px}
+.hq-side .hq-x{top:13px;left:-31px;width:44px;height:44px}
+.hq-tab{width:46px;padding:7px 0 9px;font-size:15px}
+.hq-tab svg{width:23px;height:23px}
+}
 @media (max-width:900px) and (prefers-reduced-motion:reduce){body .hq.hq-side,body .hq.hq-side.hq-off,#top .hcp{transition:none}}
 @media print{.hq,.hq-tab{display:none!important}}
