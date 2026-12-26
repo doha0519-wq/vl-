@@ -3639,3 +3639,14 @@ body .hq.hq-side{width:min(250px,calc(100vw - 58px));padding:12px 13px 13px 17px
 .ins-n{margin:14px 0 0;font-size:16px;line-height:1.55;color:#5c544a}
 @media (max-width:900px){.ins-b{min-height:42px;font-size:16px;padding:0 14px 0 11px}.ins-top{right:14px;top:calc(68px + env(safe-area-inset-top))}#menu .ins-mn{right:14px;top:14px}}
 @media (max-width:900px){.hd,.hd .wrap{pointer-events:none}.hd .hd-logo,.hd .vlet,.hd .hd-tel{pointer-events:auto}}
+
+/* ===== v227: 빠른 상담 카드의 카카오톡 Q&A 버튼 (채널 채팅) ===== */
+.hq-k{display:none}
+.hq-side .hq-k,.hq-fix .hq-k{display:block;position:absolute;z-index:1;border-radius:14px;-webkit-tap-highlight-color:transparent}
+.hq-k svg{display:block;width:100%;height:100%}
+.hq-k text{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
+.hq-side .hq-k{top:9px;right:12px;width:57px;height:48px}
+.hq-fix .hq-k{top:16px;right:70px;width:57px;height:48px;transition:transform .2s}
+.hq-fix .hq-k:hover{transform:translateY(-2px)}
+.hq-side .hq-l{padding-right:62px}
+.hq-fix .hq-l{padding-right:112px}
