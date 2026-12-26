@@ -1,0 +1,57 @@
+{
+ "id": "/",
+ "name": "VL르웨스트 입주상담",
+ "short_name": "르웨스트 상담",
+ "description": "마곡 VL르웨스트 입주 상담 안내. 평면도, 비용, 식단표, 방문 예약",
+ "lang": "ko",
+ "dir": "ltr",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#1a1714",
+ "theme_color": "#1a1714",
+ "icons": [
+  {
+   "src": "/img/app/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/img/app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/img/app/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "주간 식단표",
+   "url": "/#n-menu",
+   "icons": [
+    {
+     "src": "/img/app/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "방문 예약",
+   "url": "/#visit",
+   "icons": [
+    {
+     "src": "/img/app/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}
