@@ -1164,3 +1164,49 @@ window.VLG=(function(){
   if(mq.addEventListener)mq.addEventListener('change',place);else mq.addListener(place);
   place();
 })();
+
+/* 앱 설치: 설치 창을 띄울 수 있는 브라우저는 바로 띄우고, 나머지는 기기에 맞는 방법을 안내 */
+(function(){var d=document.getElementById('ins');if(!d)return;
+  var c=d.querySelector('.ins-c'),p=d.querySelector('.ins-p'),last=null,H=document.documentElement,ua=navigator.userAgent||'';
+  function app(){return !!(navigator.standalone||(window.matchMedia&&(matchMedia('(display-mode:standalone)').matches||matchMedia('(display-mode:minimal-ui)').matches)))}
+  function mark(){H.classList.toggle('is-app',app())}
+  mark();
+  if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+  var ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/i.test(ua),
+      inapp=/NAVER\(|KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps|Threads|Barcelona/i.test(ua)||(and&&/; wv\)/.test(ua)),
+      sam=/SamsungBrowser/i.test(ua),ff=/Firefox|FxiOS/i.test(ua),mac=/Macintosh/.test(ua)&&/Safari/.test(ua)&&!/Chrome|Chromium|Edg/.test(ua);
+  var share='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
+  function ol(a){return '<ol>'+a.map(function(x){return '<li><span>'+x+'</span></li>'}).join('')+'</ol>'}
+  function note(t){return '<p class="ins-n">'+t+'</p>'}
+  var done='이미 설치하셨다면 홈 화면의 <b>르웨스트 상담</b> 아이콘을 눌러 주세요.';
+  function body(){
+    if(window.VLbip)return '<button type="button" class="ins-go" data-go>설치하기</button>'+note('버튼을 누른 뒤 나오는 창에서 <b>설치</b>를 한 번 더 눌러 주세요.');
+    if(ios&&inapp)return ol(['아래 버튼으로 주소를 복사해 주세요','<b>사파리</b>를 열고 주소창에 붙여넣어 주세요','열린 화면에서 <b>앱 설치</b>를 다시 눌러 주세요'])+'<button type="button" class="ins-go" data-copy style="margin-top:14px">주소 복사하기</button>';
+    if(ios)return ol(['화면 아래나 위의 <b>공유</b> '+share+' 버튼을 눌러 주세요','목록에서 <b>홈 화면에 추가</b>를 눌러 주세요','오른쪽 위 <b>추가</b>를 누르면 끝입니다'])+note('공유 버튼이 안 보이면 <b>···</b> 버튼을 먼저 눌러 주세요.');
+    if(and&&inapp)return '<a class="ins-go" href="intent://'+location.host+'/?install=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.origin+'/?install=1')+';end">크롬에서 열고 설치하기</a>'+note('지금 보시는 앱 안에서는 설치할 수 없어 크롬으로 엽니다.');
+    if(sam)return ol(['화면 아래 <b>≡</b> 버튼을 눌러 주세요','<b>현재 페이지 추가</b>를 눌러 주세요','<b>홈 화면</b>을 고르고 <b>추가</b>를 눌러 주세요'])+note(done);
+    if(and)return ol(['화면 오른쪽 위 <b>⋮</b> 버튼을 눌러 주세요','<b>홈 화면에 추가</b>를 눌러 주세요','<b>설치</b>를 누르면 끝입니다'])+note(done);
+    if(mac)return ol(['화면 맨 위 <b>파일</b> 메뉴를 눌러 주세요','<b>Dock에 추가</b>를 눌러 주세요','<b>추가</b>를 누르면 끝입니다']);
+    if(ff)return ol(['<b>크롬</b>이나 <b>엣지</b>로 이 홈페이지를 열어 주세요','<b>앱 설치</b> 버튼을 다시 눌러 주세요']);
+    return ol(['주소창 오른쪽 끝의 <b>설치</b> 아이콘을 눌러 주세요','나오는 창에서 <b>설치</b>를 누르면 끝입니다'])+note('아이콘이 안 보이면 브라우저 메뉴에서 <b>설치</b>를 찾아 주세요. 이미 설치하셨다면 바탕 화면이나 시작 메뉴에서 여실 수 있습니다.')}
+  function is(){return !d.hidden}
+  function shut(){if(d.hidden)return;d.hidden=true;document.body.style.overflow='';if(last&&last.offsetParent)try{last.focus({preventScroll:true})}catch(e){}}
+  function close(){shut();if(window.VLG)VLG.release()}
+  function open(el){last=el||null;c.innerHTML=body();d.hidden=false;document.body.style.overflow='hidden';try{p.focus({preventScroll:true})}catch(e){}if(window.VLG)VLG.open('ins')}
+  function ask(){var e=window.VLbip;if(!e)return;window.VLbip=null;
+    try{e.prompt();e.userChoice.then(function(r){if(r&&r.outcome==='accepted'&&is())c.innerHTML=note('설치하고 있습니다. 잠시 뒤 홈 화면에서 <b>르웨스트 상담</b> 아이콘을 찾아 주세요.');else if(is())c.innerHTML=body()}).catch(function(){})}catch(x){if(is())c.innerHTML=body()}}
+  if(window.VLG)VLG.reg('ins',is,shut);
+  document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-ins]');if(!t)return;e.preventDefault();e.stopPropagation();
+    var nav=t.closest('.nav');if(nav){var x=nav.querySelector('.x');if(x)x.click();setTimeout(function(){window.VLbip?ask():open(null)},420);return}
+    window.VLbip?ask():open(t)},true);
+  d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.ins-x')){close();return}
+    if(e.target.closest('[data-go]')){ask();return}
+    var b=e.target.closest('[data-copy]');if(b){var u=location.origin+'/?install=1',ok=function(){b.textContent='복사했습니다'},no=function(){var i=document.createElement('textarea');i.value=u;i.style.cssText='position:fixed;opacity:0';d.appendChild(i);i.select();try{document.execCommand('copy');ok()}catch(_){}i.remove()};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,no);else no()}});
+  document.addEventListener('keydown',function(e){if(!is())return;if(e.key==='Escape'){close();return}
+    if(e.key==='Tab'){var a=d.querySelectorAll('button,a[href]'),f=a[0],l=a[a.length-1];if(!d.contains(document.activeElement)||(e.shiftKey&&(document.activeElement===f||document.activeElement===p))){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}}});
+  window.addEventListener('vlbip',function(){if(is())c.innerHTML=body()});
+  window.addEventListener('appinstalled',function(){window.VLbip=null;if(is())c.innerHTML=note('설치했습니다. 홈 화면의 <b>르웨스트 상담</b> 아이콘으로 여실 수 있습니다.')});
+  /* 다른 앱에서 크롬·사파리로 넘어온 경우 안내 창을 바로 엶 */
+  if(/[?&]install=1/.test(location.search)&&!app()){try{history.replaceState(history.state,'',location.pathname+location.hash)}catch(e){}setTimeout(function(){open(null)},900)}
+})();
