@@ -3617,3 +3617,25 @@ body .hq.hq-side{width:min(250px,calc(100vw - 58px));padding:12px 13px 13px 17px
 }
 @media (max-width:900px) and (prefers-reduced-motion:reduce){body .hq.hq-side,body .hq.hq-side.hq-off,#top .hcp{transition:none}}
 @media print{.hq,.hq-tab{display:none!important}}
+
+/* ===== v226: 앱 설치 (홈 화면에 추가) ===== */
+.ins-b{position:absolute;z-index:30;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 17px 0 13px;border:1.5px solid #e2bf78;border-radius:999px;background:rgba(26,23,20,.86);color:#f6e4bb;font-family:var(--sans);font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.ins-b svg,.ins-f svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ins-b:hover{background:#1a1714;color:#fff}.ins-b:focus-visible,.ins-f:focus-visible,.ins button:focus-visible,.ins a:focus-visible{outline:3px solid #b08a4a;outline-offset:3px}
+.ins-top{right:160px;top:106px}#menu{position:relative}@media (min-width:901px){#menu .ins-mn{display:none}}
+.ft2 .ft-ins{margin:0 0 26px}.ins-f{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border:1.5px solid #cfb282;border-radius:999px;background:none;color:#f0ddb4;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.ins{position:fixed;inset:0;z-index:700;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(20,17,14,.62)}
+.ins[hidden],.is-app [data-ins],.is-app .ins-li,.is-app .ft-ins{display:none!important}
+.ins-p{position:relative;box-sizing:border-box;width:100%;max-width:440px;max-height:100%;overflow:auto;padding:30px 24px 24px;border-radius:24px;background:#faf7f0;color:#1a1714;text-align:center;font-family:var(--sans);outline:0}
+.ins-p>img{display:block;margin:8px auto 14px;border-radius:20px;width:84px;height:84px}
+.ins-p h3{margin:0;font-family:inherit;font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.ins-s{margin:6px 0 18px;font-size:18px;line-height:1.5;color:#4a433b}
+.ins-x{position:absolute;right:14px;top:14px;min-height:44px;padding:0 14px;border:2px solid #1a1714;border-radius:999px;background:#fff;color:#1a1714;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.ins-c ol{list-style:none;margin:0;padding:0;text-align:left;counter-reset:s}
+.ins-c li{counter-increment:s;display:flex;align-items:center;gap:13px;margin-top:9px;padding:13px 15px;border:2px solid #d9ccb6;border-radius:16px;background:#fff;font-size:18.5px;line-height:1.45;font-weight:600}
+.ins-c li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:#eadbb9;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ins-c li b{font-weight:800;color:#7a5a22}.ins-c li svg{width:22px;height:22px;vertical-align:-5px;fill:none;stroke:#7a5a22;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ins-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin:0 0 4px;border:0;border-radius:16px;background:#1a1714;color:#f6e4bb;font:inherit;font-size:21px;font-weight:800;text-decoration:none;cursor:pointer}
+.ins-n{margin:14px 0 0;font-size:16px;line-height:1.55;color:#5c544a}
+@media (max-width:900px){.ins-b{min-height:42px;font-size:16px;padding:0 14px 0 11px}.ins-top{right:14px;top:calc(68px + env(safe-area-inset-top))}#menu .ins-mn{right:14px;top:14px}}
+@media (max-width:900px){.hd,.hd .wrap{pointer-events:none}.hd .hd-logo,.hd .vlet,.hd .hd-tel{pointer-events:auto}}
