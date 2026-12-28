@@ -53,5 +53,11 @@
     }
    ]
   }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://xn--vl-rc2iu0tyug3sbwqg18c16iby4a.com/manifest.webmanifest"
+  }
  ]
 }
