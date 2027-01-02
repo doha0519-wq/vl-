@@ -3650,9 +3650,30 @@ body .hq.hq-side{width:min(250px,calc(100vw - 58px));padding:12px 13px 13px 17px
 .hq-fix .hq-k:hover{transform:translateY(-2px)}
 .hq-side .hq-l{padding-right:62px}
 .hq-fix .hq-l{padding-right:112px}
-/* 방문 예약 선택 항목: 접지 않고 항상 펼쳐 둠 */
-#vrForm.v4 .vr-mh{display:flex;align-items:center;gap:10px;padding:16px 0 0;font-size:17px;line-height:1.4;color:#3d372f}
-#vrForm.v4 .vr-mh b{color:#7a5a22}
-#vrForm.v4 .vr-mh small{flex:none;padding:3px 10px;font-size:13.5px;font-weight:700;background:#f6efe1;color:#7a5a22;border-radius:999px}
-@media(max-width:600px){#vrForm.v4 .vr-mh{font-size:16px}}
-@media(max-width:360px){#vrForm.v4 .vr-mh{font-size:15px;gap:8px}}
+/* v230 방문 예약: 선택 항목은 항상 펼침, 주 글씨와 보조 글씨 크기 차이를 크게 */
+#vrForm.v4 .vr-mh{padding:18px 0 0;font-size:16px;font-weight:700;line-height:1.4;color:#7a5a22}
+#vrForm.v4 .vr-q>label:not(.vr-o),#vrForm.v4 .vr-q>legend:not(.vr-sr){font-size:19px;font-weight:800}
+#vrForm.v4 legend small{font-size:15px;font-weight:500;color:#5c544a}
+#vrForm.v4 .vr-t{min-height:58px}
+#vrForm.v4 .vr-t strong{font-size:22px;font-weight:800;line-height:1.3}
+#vrForm.v4 .vr-ty{padding:14px 6px 13px}
+#vrForm.v4 .vr-ty>span{gap:3px}
+#vrForm.v4 .vr-ty strong{font-size:30px;line-height:1.15;letter-spacing:-.02em}
+#vrForm.v4 .vr-ty strong small{margin-left:2px;font-size:17px;font-weight:700}
+#vrForm.v4 .vr-ty>span>small{font-size:16px;font-weight:500;line-height:1.4;color:#5c544a}
+#vrForm.v4 .vr-ty em.pr{margin-top:0;font-size:17px;font-weight:700;line-height:1.4}
+#vrForm.v4 .vr-meal{margin-top:16px}
+#vrForm.v4 .vr-meal strong{font-size:22px;font-weight:800}
+#vrForm.v4 .vr-meal small{font-size:16px;font-weight:500;color:#5c544a}
+#vrForm.v4 .vr-t:has(input:checked)>span>small{color:#fff}
+@media(min-width:701px){#vrForm.v4 .vr-mi{gap:18px}#vrForm.v4 .vr-mi>fieldset.vr-q>legend{padding-top:15px}}
+@media(max-width:700px){
+  #vrForm.v4 .vr-t{min-height:54px}
+  #vrForm.v4 .vr-tiles.c3{grid-template-columns:1fr;gap:8px}
+  #vrForm.v4 .vr-ty{padding:10px 34px 10px 16px}
+  #vrForm.v4 .vr-ty>span{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 12px;width:100%;text-align:right}
+  #vrForm.v4 .vr-ty strong{grid-row:1/3;font-size:29px;text-align:left}
+  #vrForm.v4 .vr-ty>span>small{font-size:16px;letter-spacing:-.02em}
+  #vrForm.v4 .vr-ty em.pr{font-size:17px;letter-spacing:-.01em}
+  #vrForm.v4 .vr-ty:has(input:checked)::after{top:50%;right:10px;margin-top:-8px}
+}
