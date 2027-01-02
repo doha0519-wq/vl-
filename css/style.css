@@ -3650,3 +3650,9 @@ body .hq.hq-side{width:min(250px,calc(100vw - 58px));padding:12px 13px 13px 17px
 .hq-fix .hq-k:hover{transform:translateY(-2px)}
 .hq-side .hq-l{padding-right:62px}
 .hq-fix .hq-l{padding-right:112px}
+/* 방문 예약 선택 항목: 접지 않고 항상 펼쳐 둠 */
+#vrForm.v4 .vr-mh{display:flex;align-items:center;gap:10px;padding:16px 0 0;font-size:17px;line-height:1.4;color:#3d372f}
+#vrForm.v4 .vr-mh b{color:#7a5a22}
+#vrForm.v4 .vr-mh small{flex:none;padding:3px 10px;font-size:13.5px;font-weight:700;background:#f6efe1;color:#7a5a22;border-radius:999px}
+@media(max-width:600px){#vrForm.v4 .vr-mh{font-size:16px}}
+@media(max-width:360px){#vrForm.v4 .vr-mh{font-size:15px;gap:8px}}
