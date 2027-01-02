@@ -375,8 +375,8 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
         <input id="vrName" name="name" type="text" autocomplete="name" maxlength="30" required placeholder="예) 홍길동"><p class="vr-e" hidden>성함을 적어 주세요</p></div>
       <div class="vr-q"><label for="vrPhone"><b class="vr-gi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.8" width="10" height="18.4" rx="2.2"/><path d="M10.5 18h3"/></svg></b>연락처 <span class="vr-s">*</span></label>
         <input id="vrPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="20" required placeholder="010-0000-0000"><p class="vr-e" hidden>휴대폰 번호를 확인해 주세요 (예: 010-1234-5678)</p></div>
-      <details class="vr-more">
-        <summary><span class="vr-mp" aria-hidden="true"></span><span><b>더 알려 주시면</b> 상담이 빨라져요</span><small>선택</small></summary>
+      <div class="vr-more" role="group" aria-labelledby="vrMoreT">
+        <div class="vr-mh" id="vrMoreT"><small>선택</small><span><b>더 알려 주시면</b> 상담이 빨라져요</span></div>
         <div class="vr-mi">
       <fieldset class="vr-q" id="vrPeople"><legend><b class="vr-gi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c0-3.2 2.7-5.3 6-5.3s6 2.1 6 5.3"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.5 14.4c2.6.1 4.5 1.8 4.5 4.4"/></svg></b>입주 인원</legend>
         <div class="vr-tiles c2">
@@ -404,7 +404,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
         <p class="vr-tip">방문은 하루 전까지 예약해 주세요</p>
         <p class="vr-e" hidden>방문 날짜는 내일부터 고를 수 있어요</p></fieldset>
         </div>
-      </details>
+      </div>
       <input type="hidden" id="vrMsg" name="message" value="">
       <fieldset class="vr-q vr-ag" id="vrAgree"><legend class="vr-sr">개인정보 수집 및 이용 동의</legend>
         <label class="vr-o vr-agl"><input type="checkbox" name="agree" value="동의합니다"><span><b class="vr-gi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></b><strong>개인정보 수집·이용 동의</strong> <span class="vr-s">*</span></span></label>
